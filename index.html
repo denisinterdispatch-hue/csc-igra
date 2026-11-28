@@ -186,10 +186,10 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
 .lbEmpty{color:var(--muted);text-align:center}
 .rankHint{color:var(--gold2);font-size:13px;font-weight:800;margin:0}
 .campLink{color:var(--gold2);font-weight:800}
-.onlineBox{display:grid;gap:10px;background:linear-gradient(#18293C,#122030);border:1px solid rgba(61,147,240,.45);border-radius:18px;padding:14px;max-width:460px;margin:0 auto;width:100%}
+.onlineBox{box-sizing:border-box;display:grid;gap:10px;background:linear-gradient(#18293C,#122030);border:1px solid rgba(61,147,240,.45);border-radius:18px;padding:14px;max-width:460px;margin:0 auto;width:100%}
 .onlineBox>b{font:800 18px var(--display);color:#8CC4FF}
-.onBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.onBtns .btn,.onBtns .ghost{justify-content:center;padding:13px 10px;font-size:15px}
+.onBtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.onBtns .btn,.onBtns .ghost{justify-content:center;padding:13px 8px;font-size:15px;min-width:0;white-space:nowrap}
 .btn.blue{background:linear-gradient(#66B0FF,#2F7FDB);color:#06203F;box-shadow:0 6px 0 #1B4F8F,0 12px 24px rgba(0,0,0,.35)}
 .authLine{font-size:13px;font-weight:700;color:var(--muted);margin:0}
 .authLine button{background:none;border:0;color:var(--gold2);font:800 13px var(--body);text-decoration:underline;cursor:pointer;padding:0 2px}
