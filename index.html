@@ -65,8 +65,17 @@ h1 em{font-style:normal;color:var(--gold)}
 @media (max-width:860px){#game{grid-template-columns:minmax(0,1fr)}}
 .topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.topbar .brand img.c{height:44px}
-.topbar .brand img.v{height:26px}
+.topbar .brand img.c{height:62px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.topbar .brand img.v{height:38px}
+@media (max-width:560px){.topbar .brand b{display:none}}
+.emb{width:30px;height:30px;border-radius:50%;border:2px solid;display:grid;place-items:center;background:rgba(10,18,28,.85);flex:none}
+.emb svg{width:72%;height:72%}
+.emb.big{width:40px;height:40px;box-shadow:0 0 14px rgba(255,210,122,.25)}
+.base .tent svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 6px currentColor)}
+.base .lbl svg.li{width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:4px}
+.plaque{position:absolute;left:34%;top:88.5%;width:23%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:7%;padding:1.4% 2%;border-radius:12px;background:rgba(10,18,28,.78);border:2px solid rgba(244,166,42,.7);box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.plaque img{width:34%;height:auto}
+.plaque img.v{width:52%}
 .topbar .brand b{font:800 20px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrapBoard{position:relative}
 .scene{perspective:1200px;perspective-origin:50% 0%;padding-top:2%}
@@ -213,7 +222,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
   </div>
   <div class="panel">
     <div class="box" aria-live="polite">
-      <div class="turn"><span class="chip" id="turnChip"></span><b id="turnName">Planinari</b></div>
+      <div class="turn"><span class="emb big" id="turnChip"></span><b id="turnName">Planinari</b></div>
       <p id="msg">Baci kocku!</p>
       <div class="dicerow">
         <div class="diceScene"><div class="cube" id="cube">
@@ -287,6 +296,14 @@ const TEAMS=[
   {name:"Strijelci",hex:"#EF5A44",dark:"#A52B1C",base:[91.4,90.6],pos:"bot r"},
   {name:"Ribolovci",hex:"#F7C928",dark:"#B0870A",base:[8.6,90.6],pos:"bot l"},
 ];
+// team emblems (24x24, drawn in the given colour): planina, kajak, strijela, riba
+const EMB=[
+  c=>`<path d="M1.5 20.5 8.5 7.5l4 6 2.5-3.5 7.5 10.5z" fill="${c}"/><path d="M8.5 7.5l2.2 3.3H6.6z" fill="#fff" opacity=".85"/>`,
+  c=>`<path d="M1.5 15.5c5 3.2 16 3.2 21 0-5-1.6-16-1.6-21 0z" fill="${c}"/><path d="M4 4.5 20 19.5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><ellipse cx="4.2" cy="4.6" rx="1.6" ry="3" transform="rotate(-45 4.2 4.6)" fill="${c}"/><ellipse cx="19.8" cy="19.4" rx="1.6" ry="3" transform="rotate(-45 19.8 19.4)" fill="${c}"/>`,
+  c=>`<path d="M3.5 20.5 18 6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 3.5h7v7z" fill="${c}"/><path d="M3.5 20.5l-1-4.2M3.5 20.5l4.2 1M6 18l-1-4M6 18l4 1" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`,
+  c=>`<path d="M2 12c3.5-5.5 10.5-6.5 15 0-4.5 6.5-11.5 5.5-15 0z" fill="${c}"/><path d="M16.5 12l5.5-5v10z" fill="${c}"/><circle cx="6.5" cy="11" r="1.3" fill="#0A121C"/>`
+];
+const embSvg=(t,c,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${EMB[t](c)}</svg>`;
 const SLOTS=[[-3.3,-3.3],[3.3,-3.3],[-3.3,3.3],[3.3,3.3]];
 const $=id=>document.getElementById(id);
 const plane=$('plane');
@@ -294,14 +311,35 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let S,busy=false,muted=false,preset="human,cpu,cpu,cpu",cardT=null,toastT=null,fxParts=[],flies=[];
 
 /* ---------- sound (tiny synth, starts after a tap) ---------- */
-let AC=null;
-function snd(type){
-  if(muted) return; try{
-  AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime;
-  const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
-  const P={roll:[220,90,.06,'square',.25],hop:[520,700,.05,'sine',.12],capture:[180,60,.35,'sawtooth',.25],home:[660,990,.3,'triangle',.25],win:[523,1046,.6,'triangle',.3],six:[880,1320,.15,'sine',.18]}[type];
-  o.type=P[3];o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[2]);g.gain.setValueAtTime(P[4],t);g.gain.exponentialRampToValueAtTime(.001,t+P[2]+.05);o.start(t);o.stop(t+P[2]+.08);
+// All sounds are synthesised here (no audio files, no third-party music).
+let AC=null,MASTER=null,ECHO=null,NOISE=null,fireTimer=null,hopN=0;
+function ac(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.85;MASTER.connect(AC.destination);
+    ECHO=AC.createDelay();ECHO.delayTime.value=.13;const fb=AC.createGain();fb.gain.value=.28;const wet=AC.createGain();wet.gain.value=.35;ECHO.connect(fb);fb.connect(ECHO);ECHO.connect(wet);wet.connect(MASTER);
+    const len=AC.sampleRate*1.5;NOISE=AC.createBuffer(1,len,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}
+  if(AC.state==='suspended')AC.resume();return AC;
+}
+function tone(t,f,dur,gain,type='sine',f2,echo){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MASTER);if(echo)g.connect(ECHO);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,gain,fType,freq,q=1,f2){const s=AC.createBufferSource();s.buffer=NOISE;s.playbackRate.value=.8+Math.random()*.4;const f=AC.createBiquadFilter();f.type=fType;f.frequency.setValueAtTime(freq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t,Math.random());s.stop(t+dur+.02)}
+const PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
+function snd(type,arg){
+  if(muted)return;try{ac();const t=AC.currentTime+.01;
+  if(type==='roll'){ // dice rattling in the cup, tumbling, then a wooden clack on the table
+    let x=0,gap=.035;for(let k=0;k<13;k++){noise(t+x,.03,.5-k*.025,'bandpass',1800+Math.random()*2600,6);if(k%3===0)tone(t+x,300+Math.random()*200,.04,.06,'triangle');x+=gap;gap*=1.13}
+    noise(t+.98,.09,.7,'lowpass',900,1);tone(t+.98,150,.16,.35,'sine',70);noise(t+1.07,.04,.25,'bandpass',2600,5)}
+  else if(type==='result'){const n=arg||1;tone(t,PENTA[n-1],.35,.22,'triangle',null,true);tone(t,PENTA[n-1]*2,.25,.06,'sine',null,true)}
+  else if(type==='six'){[1046.5,1318.5,1568,2093].forEach((f,k)=>tone(t+k*.07,f,.45,.16,'sine',null,true));noise(t,.5,.05,'highpass',6000,1)}
+  else if(type==='hop'){hopN=(hopN+1)%6;tone(t,700+hopN*60,.06,.22,'triangle');noise(t,.025,.18,'bandpass',3200,4)}
+  else if(type==='capture'){noise(t,.45,.55,'bandpass',3500,2,250);tone(t+.05,110,.4,.4,'sine',45);tone(t+.02,520,.25,.1,'sawtooth',130)}
+  else if(type==='home'){[523.25,659.25,783.99,1046.5].forEach((f,k)=>tone(t+k*.09,f,.5,.18,'triangle',null,true))}
+  else if(type==='win'){[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.62],[1046.5,.75]].forEach(([f,d])=>{tone(t+d,f,.5,.2,'triangle',null,true);tone(t+d,f/2,.5,.08,'sine')});[523.25,659.25,783.99].forEach(f=>tone(t+.95,f,1.4,.12,'triangle',null,true))}
+  else if(type==='start'){[783.99,1046.5,1318.5].forEach((f,k)=>tone(t+k*.08,f,.4,.14,'sine',null,true))}
   }catch(e){}
+}
+// gentle campfire crackle in the background while the game screen is open
+function fire(on){
+  clearTimeout(fireTimer);if(!on||muted||reduce)return;
+  const pop=()=>{try{ac();const t=AC.currentTime;const big=Math.random()<.15;noise(t,big?.06:.02,big?.12:.035+Math.random()*.04,'highpass',big?1500:2500+Math.random()*3000,1)}catch(e){}fireTimer=setTimeout(pop,60+Math.random()*(Math.random()<.2?600:220))};pop();
 }
 
 /* ---------- state ---------- */
@@ -314,7 +352,9 @@ function pawnSVG(t){
   const c=TEAMS[t];
   return `<svg viewBox="0 0 40 60" aria-hidden="true"><defs><radialGradient id="g${t}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="${c.hex}"/><stop offset="1" stop-color="${c.dark}"/></radialGradient></defs>
   <ellipse cx="20" cy="54" rx="15" ry="5" fill="${c.dark}"/><path d="M6 54 C8 42 14 38 15 30 L25 30 C26 38 32 42 34 54 Z" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/>
-  <ellipse cx="20" cy="30" rx="8.5" ry="3" fill="${c.dark}"/><circle cx="20" cy="18" r="10" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="14.5" r="3" fill="#fff" opacity=".7"/></svg>`;
+  <ellipse cx="20" cy="30" rx="8.5" ry="3" fill="${c.dark}"/><circle cx="20" cy="18" r="10.5" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/>
+  <g transform="translate(13.2,11.2) scale(.57)">${EMB[t]('#fff')}</g>
+  <g transform="translate(14,37) scale(.5)" opacity=".9">${EMB[t]('#fff')}</g></svg>`;
 }
 const ICON={
   mountain:'<svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 6 2-3 7 10z" fill="#3A1D04"/><path d="M9 7l2 3H7z" fill="#fff"/></svg>',
@@ -346,7 +386,9 @@ function drawBoard(){
   const cf=document.createElement('div');cf.className='campfire';cf.style.left=B.center[0]+'%';cf.style.top=B.center[1]+'%';plane.appendChild(cf);
   const gl=document.createElement('div');gl.className='goal';gl.style.left=B.center[0]+'%';gl.style.top=(B.center[1]+7.2)+'%';gl.textContent='CILJ';plane.appendChild(gl);
   TEAMS.forEach((tm,t)=>{if(S.players[t]==='off')return;const b=document.createElement('div');b.className='base '+tm.pos;b.style.left=tm.base[0]+'%';b.style.top=tm.base[1]+'%';b.style.color=tm.hex;
-    b.innerHTML='<div class="tent">'+ICON.tent+'</div>'+[[27,27],[73,27],[27,73],[73,73]].map(([x,y])=>'<i class="slot" style="left:'+x+'%;top:'+y+'%"></i>').join('')+'<span class="lbl">⛺ '+tm.name+'</span>';plane.appendChild(b)});
+    b.innerHTML='<div class="tent">'+embSvg(t,tm.hex)+'</div>'+[[27,27],[73,27],[27,73],[73,73]].map(([x,y])=>'<i class="slot" style="left:'+x+'%;top:'+y+'%"></i>').join('')+'<span class="lbl">'+embSvg(t,tm.hex,'li')+tm.name+'</span>';plane.appendChild(b)});
+  // printed plaque with both logos on the board (dark sea area, south-west)
+  const pl=document.createElement('div');pl.className='plaque';pl.innerHTML='<img src="csc_logo.png" alt="Children\'s Summer Camp"><img class="v" src="vk_logo.png" alt="Agencija VK">';plane.appendChild(pl);
   const fb=document.createElement('div');fb.className='firebill';fb.style.left=B.center[0]+'%';fb.style.top=B.center[1]+'%';fb.innerHTML='<canvas id="fire" width="120" height="160"></canvas>';plane.appendChild(fb);
   S.pieces.forEach((arr,t)=>{if(S.players[t]==='off')return;arr.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='pawn';p.id='p'+t+i;p.setAttribute('aria-label',TEAMS[t].name+' figura '+(i+1));p.innerHTML='<div class="shadow"></div><div class="fig"><div class="hopper">'+pawnSVG(t)+'</div></div>';p.addEventListener('click',()=>pick(t,i));plane.appendChild(p)})});
   placeAll();sizeFx();
@@ -389,11 +431,11 @@ function say(t){$('msg').textContent=t}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function showCard(field){const l=B.labels[field];if(l<0)return;const d=B.dest[l],c=$('card');c.querySelector('small').textContent=d.c;c.querySelector('strong').textContent=d.n;c.querySelector('span').textContent=d.p;c.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>c.classList.remove('on'),2800)}
 function renderPanel(){
-  const t=S.turn;$('turnChip').style.background=TEAMS[t].hex;$('turnChip').style.color=TEAMS[t].hex;$('turnName').textContent=TEAMS[t].name+(S.players[t]==='cpu'?' · računar':'');
+  const t=S.turn;$('turnChip').style.borderColor=TEAMS[t].hex;$('turnChip').innerHTML=embSvg(t,TEAMS[t].hex);$('turnName').textContent=TEAMS[t].name+(S.players[t]==='cpu'?' · računar':'');
   $('rollBtn').disabled=busy||S.rolled||S.winner!==null||S.players[t]!=='human';
   const box=$('teams');box.innerHTML='';
   TEAMS.forEach((tm,k)=>{const row=document.createElement('div');row.className='team';const home=S.pieces[k].filter(r=>r>=40).length;
-    row.innerHTML='<span class="chip" style="background:'+tm.hex+';color:'+tm.hex+'"></span><label for="sel'+k+'">'+tm.name+'</label><span class="score">'+(S.players[k]==='off'?'–':home+'/4')+'</span>';
+    row.innerHTML='<span class="emb" style="border-color:'+tm.hex+'">'+embSvg(k,tm.hex)+'</span><label for="sel'+k+'">'+tm.name+'</label><span class="score">'+(S.players[k]==='off'?'–':home+'/4')+'</span>';
     const sel=document.createElement('select');sel.id='sel'+k;[['human','Igrač'],['cpu','Računar'],['off','Ne igra']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;if(S.players[k]===v)o.selected=true;sel.appendChild(o)});
     sel.addEventListener('change',()=>{const pl=S.players.slice();pl[k]=sel.value;if(pl.filter(x=>x!=='off').length<2){sel.value=S.players[k];say('Trebaju bar 2 tima.');return}newGame(pl)});
     row.appendChild(sel);box.appendChild(row)});
@@ -408,7 +450,7 @@ function roll(){
   setTimeout(finishRoll,reduce?50:1000);
 }
 function finishRoll(){
-  const t=S.turn;S.rolled=true;busy=false;if(S.dice===6)snd('six');
+  const t=S.turn;S.rolled=true;busy=false;if(S.dice===6)snd('six');else snd('result',S.dice);
   const m=moves(t,S.dice);m.forEach(x=>$('p'+t+x.i).classList.add('can'));
   if(!m.length){
     if(!onTrack(t)&&S.dice!==6&&S.tries<2){S.tries++;S.rolled=false;say('Pala je '+S.dice+'. Pokušaj '+(S.tries+1)+' od 3 za šesticu.');renderPanel();if(S.players[t]==='cpu')setTimeout(roll,700);return}
@@ -463,13 +505,14 @@ $('shareModal').addEventListener('click',e=>{if(e.target.id==='shareModal')$('sh
 
 /* ---------- navigation ---------- */
 document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');preset=b.dataset.p}));
-function startGame(players){$('intro').hidden=true;$('game').hidden=false;newGame(players);requestAnimationFrame(sizeFx)}
-$('playBtn').addEventListener('click',()=>{snd('six');startGame(preset.split(','))});
-$('menuBtn').addEventListener('click',()=>{$('game').hidden=true;$('intro').hidden=false;scrollTo(0,0)});
+function startGame(players){$('intro').hidden=true;$('game').hidden=false;newGame(players);requestAnimationFrame(sizeFx);fire(true)}
+$('playBtn').addEventListener('click',()=>{snd('start');startGame(preset.split(','))});
+$('menuBtn').addEventListener('click',()=>{$('game').hidden=true;$('intro').hidden=false;fire(false);scrollTo(0,0)});
 $('newBtn').addEventListener('click',()=>newGame());
 $('againBtn').addEventListener('click',()=>{$('winModal').hidden=true;newGame()});
 $('rollBtn').addEventListener('click',roll);
-$('muteBtn').addEventListener('click',()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-pressed',String(muted))});
+$('muteBtn').addEventListener('click',()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-pressed',String(muted));fire(!muted&&!$('game').hidden)});
+document.addEventListener('visibilitychange',()=>fire(!document.hidden&&!$('game').hidden));
 
 /* ---------- hot reload keeps a running game ---------- */
 function start(data){
