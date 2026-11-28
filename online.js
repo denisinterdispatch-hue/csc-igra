@@ -21,8 +21,9 @@ const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !new URLSe
 const cfg = LOCAL ? { apiKey: 'demo-key', authDomain: 'demo-csc-igra.firebaseapp.com', projectId: 'demo-csc-igra', databaseURL: 'http://127.0.0.1:9000?ns=demo-csc-igra-default-rtdb' } : FB_CONFIG;
 
 const RANDOM_WAIT = 60000;   // matchmaking: start after 60 s with 2-3 players
-const AWAY_AFTER = 10000;    // player offline this long on their turn -> computer plays for them
-const IDLE_AFTER = 45000;    // player online but not playing this long -> computer plays for them
+const AWAY_AFTER = 90000;    // player disconnected this long on their turn -> computer plays for them (screen lock / other app)
+const IDLE_AFTER = 75000;    // player online but not playing this long -> computer plays for them
+const WARN_BEFORE = 20000;   // countdown shown this long before the computer takes over
 const CAP = { f: 3, r: 6, c: 6 }; // scored games per day: same friends group / strangers / vs computer
 const TZ = 'Europe/Sarajevo';
 const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -314,6 +315,7 @@ function start() {
         if (busy || PEND > 0) { setTimeout(pump, 80); return; }
         if (S.winner !== null) { queue = []; return; }
         if (e.k === 'a') { queue.shift(); count++; lastEv = Date.now(); applyAway(e.s); continue; }
+        if (e.k === 'b') { queue.shift(); count++; lastEv = Date.now(); applyBack(e.s); continue; }
         if (e.s !== S.turn) { queue.shift(); count++; continue; } // stale / out of turn
         if (e.k === 'r') { if (S.rolled) { queue.shift(); count++; continue; } queue.shift(); count++; lastEv = Date.now(); roll(e.d); continue; }
         if (e.k === 'm') {
@@ -329,16 +331,46 @@ function start() {
     function applyAway(t) {
       if (S.players[t] === 'off' || S.players[t] === 'cpu') return;
       if (t === room.slot) toast('Predugo nisi igrao – računar igra umjesto tebe.'); else toast(who(t) + ' je izašao – računar igra umjesto njega.');
-      S.players[t] = 'cpu'; renderPanel();
+      S.players[t] = 'cpu'; renderPanel(); backBtn();
       if (S.turn === t) { if (!S.rolled) later(roll, 500); else { const m = moves(t, S.dice); if (m.length) later(() => cpuMove(m), 500); } }
     }
+    function applyBack(t) {
+      if (S.players[t] !== 'cpu' || !names[t]) return;
+      S.players[t] = t === room.slot ? 'human' : 'remote'; renderPanel(); backBtn();
+      if (t === room.slot) toast('Opet igraš ti! 🎲'); else toast(who(t) + ' se vratio u igru.');
+      if (S.turn === t && !S.rolled) say(t === room.slot ? 'Na redu: ti – baci kocku!' : 'Na redu: ' + who(t) + '…');
+    }
+    // big "back to the game" button for a player the computer is playing for
+    function backBtn() {
+      let b = document.getElementById('backBtn');
+      const show = NET && S.players[room.slot] === 'cpu' && S.winner === null;
+      if (!b) {
+        b = document.createElement('button'); b.id = 'backBtn'; b.className = 'btn'; b.type = 'button';
+        b.textContent = '🙋 Vrati se u igru';
+        b.style.cssText = 'position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;font-size:18px;padding:16px 26px;box-shadow:0 10px 30px rgba(0,0,0,.6)';
+        b.onclick = () => { send('b' + count + room.slot, { k: 'b', s: room.slot }); b.disabled = true; setTimeout(() => { b.disabled = false; }, 2500); };
+        document.body.appendChild(b);
+      }
+      b.hidden = !show;
+    }
+    room.unsub.push(() => { const b = document.getElementById('backBtn'); if (b) b.remove(); });
+    let warned = -1;
     room.watch = setInterval(() => {
       if (!NET || S.winner !== null || busy || PEND > 0 || queue.length) return;
       const t = S.turn, idle = Date.now() - lastEv;
+      // countdown before the computer takes over (shown on every phone)
+      if (S.players[t] === 'human' || S.players[t] === 'remote') {
+        const limit = (S.players[t] === 'remote' && !on['s' + t]) ? AWAY_AFTER : IDLE_AFTER;
+        const left = Math.ceil((limit - idle) / 1000);
+        if (idle > limit - WARN_BEFORE && left > 0) {
+          if (S.players[t] === 'human') { say('⏰ Tvoj red! Igraj – još ' + left + ' s, pa računar igra umjesto tebe.'); if (warned !== count) { warned = count; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { } } }
+          else say('Čekamo ' + who(t) + '… još ' + left + ' s');
+        }
+      }
       if (!isDriver()) return;
       if (S.players[t] === 'remote' && ((!on['s' + t] && idle > AWAY_AFTER) || idle > IDLE_AFTER)) send('a' + count + t, { k: 'a', s: t });
       else if (S.players[t] === 'cpu' && !S.rolled && idle > 2500) NET.wantRoll();
-      else if (S.players[t] === 'human' && idle > IDLE_AFTER + 15000) send('a' + count + t, { k: 'a', s: t });
+      else if (S.players[t] === 'human' && idle > IDLE_AFTER) send('a' + count + t, { k: 'a', s: t });
     }, 1000);
   }
 
