@@ -223,20 +223,16 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
   </div>
   <h1>Ne ljuti se<br><em>CSC kamp</em></h1>
   <p class="lead">Igrica <b>Agencije VK</b> i <b>Children's Summer Campa</b> iz Velike Kladuše. Vodi svoj tim stazom kroz Bosnu i Hercegovinu – preko Une, Kozare, Kravica i Lukomira – i prvi stigni do logorske vatre!</p>
-  <div class="presets" role="group" aria-label="Ko igra">
-    <button class="preset" aria-pressed="true" data-p="human,cpu,cpu,cpu">Ja protiv<br>računara<small>1 igrač</small></button>
-    <button class="preset" aria-pressed="false" data-p="human,human,off,off">Dvoje<br>na mobitelu<small>2 igrača</small></button>
-    <button class="preset" aria-pressed="false" data-p="human,human,human,human">Cijelo<br>društvo<small>4 igrača</small></button>
+  <div class="onlineBox" id="onlineBox" hidden>
+    <b>🌍 Igraj online – svako sa svog mobitela</b>
+    <small style="display:block;color:var(--muted);font-weight:600;margin:-2px 0 8px">2 do 4 igrača · napravi sobu i pošalji kod drugarima</small>
+    <div class="onBtns"><button class="btn" id="friendsBtn">👫 S prijateljima</button><button class="btn blue" id="randBtn">🎲 S nepoznatim</button></div>
+    <p class="authLine" id="authLine"></p>
   </div>
   <div class="introBtns">
-    <button class="btn" id="playBtn">▶ Igraj</button>
+    <button class="ghost" id="playBtn">🤖 Vježbaj protiv računara</button>
     <button class="ghost" id="lbBtn1">🏆 Najbolji igrači</button>
     <button class="ghost" id="shareBtn1">Podijeli igru</button>
-  </div>
-  <div class="onlineBox" id="onlineBox" hidden>
-    <b>🌍 Online – svako sa svog mobitela</b>
-    <div class="onBtns"><button class="btn blue" id="randBtn">🎲 S nepoznatim</button><button class="ghost" id="friendsBtn">👫 S prijateljima</button></div>
-    <p class="authLine" id="authLine"></p>
   </div>
   <p class="rankHint">🏆 Nagradna igra: skupljaj bodove, prijavi se i osvoji putovanje na Šatorsko jezero!</p>
   <p class="credit"><button type="button" class="ghost" id="bugBtn1" style="font-size:13px;padding:8px 14px;margin-bottom:8px">🐞 Prijavi problem u igri</button><br>Napravili: Agencija VK × Children's Summer Camp, Velika Kladuša<br>
@@ -557,7 +553,7 @@ function renderPanel(){
     row.innerHTML='<span class="emb" style="border-color:'+tm.hex+'">'+embSvg(k,tm.hex)+'</span><label for="sel'+k+'">'+(NET&&NET.names[k]?NET.names[k]+(k===NET.mySlot?' (ti)':''):tm.name)+'</label><span class="score">'+(S.players[k]==='off'?'–':((S.places||[]).includes(k)?['🥇','🥈','🥉'][S.places.indexOf(k)]+' ':'')+home+'/4')+'</span>';
     const sel=document.createElement('select');sel.id='sel'+k;[['human','Igrač'],['cpu','Računar'],['off','Ne igra']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;if(S.players[k]===v)o.selected=true;sel.appendChild(o)});
     sel.addEventListener('change',()=>{const pl=S.players.slice();pl[k]=sel.value;if(pl.filter(x=>x!=='off').length<2){sel.value=S.players[k];say('Trebaju bar 2 tima.');return}newGame(pl)});
-    if(NET)sel.hidden=true;
+    sel.hidden=true;
     row.appendChild(sel);box.appendChild(row)});
 }
 
