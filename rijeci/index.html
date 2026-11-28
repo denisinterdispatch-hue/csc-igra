@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3696911034106294" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Od rijeke do vrha – CSC kamp</title>
+<meta name="description" content="Pogodi rijeku i planinu Bosne i Hercegovine i penji se od kampa do vrha. Dvije riječi dnevno.">
+<meta property="og:title" content="Od rijeke do vrha – CSC kamp">
+<meta property="og:description" content="Pogodi rijeku i planinu BiH dana i penji se do vrha!">
+<meta property="og:image" content="https://denisinterdispatch-hue.github.io/csc-igra/rijeci/bg.jpg">
+<meta name="theme-color" content="#123a33">
+<style>
+:root{--g:#2f9e5b;--y:#e0a82e;--x:#5b6670;--ink:#10221d;--paper:#fffaf0;--deep:#123a33;--sky:#cfe9f2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* ---------- map ---------- */
+#map{position:relative;flex:1;overflow:hidden;background:linear-gradient(#bfe3ef 0%,#9cc9a3 35%,#4f8f5a 70%,#2e6b4b 100%)}
+#bg{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;transform:translateX(-50%);min-width:100%}
+#bg img{width:100%;height:100%;object-fit:cover;display:block}
+#bg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dot{fill:#fffaf0;stroke:#123a33;stroke-width:.25}
+.dot.done{fill:#2f9e5b}
+.dot.mile{fill:#e0a82e}
+#hiker{position:absolute;width:44px;height:44px;margin:-38px 0 0 -22px;display:grid;place-items:center;font-size:26px;background:#fffaf0;border:3px solid #e0a82e;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px #0006;transition:left 1.2s cubic-bezier(.45,.05,.3,1),top 1.2s cubic-bezier(.45,.05,.3,1);z-index:3}
+#hiker span{transform:rotate(45deg)}
+#hiker.hop{animation:hop .45s ease-out 3}
+@keyframes hop{50%{margin-top:-50px}}
+/* ---------- top bar ---------- */
+#top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(#0b2a24ee,#0b2a2400);z-index:5;color:#fff}
+#top img{height:34px;border-radius:8px;background:#fff;padding:2px}
+#top h1{margin:0;font-size:19px;line-height:1.05;letter-spacing:.3px;text-shadow:0 2px 6px #0008}
+#top h1 small{display:block;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.4px}
+.chip{margin-left:auto;background:#fffaf0;color:var(--deep);border-radius:999px;padding:6px 11px;font-weight:800;font-size:14px;box-shadow:0 3px 10px #0005;white-space:nowrap}
+#help{background:#ffffff22;border:1px solid #fff6;color:#fff;border-radius:50%;width:34px;height:34px;font-size:17px;font-weight:800}
+/* ---------- bottom cards ---------- */
+#dock{background:var(--paper);border-radius:22px 22px 0 0;margin-top:-22px;position:relative;z-index:4;padding:14px 14px calc(env(safe-area-inset-bottom) + 12px);box-shadow:0 -8px 24px #0004}
+#dock .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:0;border-radius:16px;padding:12px 10px;text-align:left;font:inherit;color:#fff;cursor:pointer;min-height:84px;position:relative;box-shadow:0 4px 0 #0003}
+.card b{display:block;font-size:17px}
+.card i{font-style:normal;font-size:12.5px;opacity:.92;display:block;margin-top:3px}
+.card.r{background:linear-gradient(135deg,#1f8fb3,#13627d)}
+.card.p{background:linear-gradient(135deg,#6f8a3a,#3f5a22)}
+.card.solved{filter:saturate(.6);}
+.card .st{position:absolute;top:9px;right:10px;font-size:20px}
+#next{font-size:12.5px;text-align:center;color:#4a5a55;margin:10px 0 0}
+#next a{color:#13627d;font-weight:700}
+/* ---------- puzzle sheet ---------- */
+.sheet{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet[hidden]{display:none}
+.panel{background:var(--paper);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:14px 10px calc(env(safe-area-inset-bottom) + 10px);max-height:100%;overflow:auto;animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.ph{display:flex;align-items:center;gap:8px;padding:0 4px 8px}
+.ph b{font-size:18px}
+.ph .x{margin-left:auto;border:0;background:#0001;border-radius:50%;width:34px;height:34px;font-size:18px}
+#clue{margin:0 4px 10px;padding:9px 11px;border-radius:12px;background:#eef6f2;font-size:14px;color:#24433a;min-height:20px}
+#clue button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+#board{display:grid;gap:5px;justify-content:center;margin:4px 0 10px}
+.rw{display:grid;gap:5px}
+.t{width:var(--ts);height:var(--ts);border:2px solid #c9cfc9;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:calc(var(--ts)*.5);text-transform:uppercase;background:#fff;color:var(--ink)}
+.t.f{border-color:#7f8a86;animation:pop .1s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.t.g,.t.y,.t.x{color:#fff;border-color:transparent;animation:flip .5s both}
+.t.g{background:var(--g)}.t.y{background:var(--y)}.t.x{background:var(--x)}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.rw.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#kb{display:grid;gap:6px;user-select:none}
+.kr{display:flex;gap:4px;justify-content:center}
+.k{flex:1;max-width:42px;height:50px;border:0;border-radius:7px;background:#dfe5e1;font:700 16px system-ui,sans-serif;color:var(--ink);padding:0}
+.k.w{max-width:64px;flex:1.5;font-size:13px}
+.k.g{background:var(--g);color:#fff}.k.y{background:var(--y);color:#fff}.k.x{background:var(--x);color:#fff}
+#toast{position:fixed;top:18%;left:50%;transform:translateX(-50%);background:#10221d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:86%}
+#toast.on{opacity:1}
+.res{text-align:center;padding:4px 8px 8px}
+.res h2{margin:4px 0;font-size:24px}
+.res p{margin:6px 0;font-size:15px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font:800 16px system-ui,sans-serif;background:var(--deep);color:#fff;width:100%;margin-top:8px}
+.btn.o{background:#e0a82e;color:#10221d}
+.help p{margin:8px 4px;font-size:15px;line-height:1.4}
+.ex{display:inline-grid;width:26px;height:26px;place-items:center;border-radius:6px;color:#fff;font-weight:800;vertical-align:middle}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:40}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="map">
+    <div id="top">
+      <img src="../csc_logo.png" alt="CSC">
+      <h1>Od rijeke do vrha<small>RIJEKE I PLANINE BiH</small></h1>
+      <span class="chip" id="steps">⛰️ 0/30</span>
+      <button id="help" aria-label="Kako se igra">?</button>
+    </div>
+    <div id="bg"><img id="bgimg" src="bg.jpg" alt="" onerror="this.remove()"><svg id="trail" viewBox="0 0 100 150" preserveAspectRatio="none"></svg><div id="hiker"><span>🧒</span></div></div>
+  </div>
+  <div id="dock">
+    <div class="row">
+      <button class="card r" id="cardR"><span class="st" id="stR"></span><b>🌊 Rijeka dana</b><i id="txR">Pogodi rijeku</i></button>
+      <button class="card p" id="cardP"><span class="st" id="stP"></span><b>⛰️ Planina dana</b><i id="txP">Pogodi planinu</i></button>
+    </div>
+    <p id="next">Dvije nove riječi svaki dan u ponoć. · <a href="../">🎲 Ne ljuti se – CSC</a></p>
+  </div>
+</div>
+
+<div class="sheet" id="play" hidden><div class="panel">
+  <div class="ph"><b id="pTitle">🌊 Rijeka dana</b><span id="pLen" style="color:#5a6a65;font-size:13px"></span><button class="x" id="pClose" aria-label="Zatvori">✕</button></div>
+  <div id="clue"></div>
+  <div id="board"></div>
+  <div id="kb"></div>
+</div></div>
+
+<div class="sheet" id="result" hidden><div class="panel res" id="resBody"></div></div>
+
+<div class="sheet" id="helpS" hidden><div class="panel help">
+  <div class="ph"><b>Kako se igra?</b><button class="x" data-close="helpS">✕</button></div>
+  <p>Svaki dan su tu <b>dvije riječi</b>: jedna <b>rijeka</b> i jedna <b>planina</b> Bosne i Hercegovine.</p>
+  <p>Imaš <b>6 pokušaja</b>. Upiši riječ i pritisni <b>ENTER</b>. Boje ti pomažu:</p>
+  <p><span class="ex" style="background:var(--g)">D</span> slovo je na pravom mjestu<br>
+     <span class="ex" style="background:var(--y)">R</span> slovo postoji, ali na drugom mjestu<br>
+     <span class="ex" style="background:var(--x)">A</span> tog slova nema u riječi</p>
+  <p>Poslije 3. pokušaja možeš otvoriti <b>pomoć</b>.</p>
+  <p>Za svaku pogođenu riječ tvoj kamper se popne <b>jedan korak</b> od kampa na rijeci prema vrhu. Kad stigneš na vrh – kreće novi uspon! 🏕️ → ⛰️</p>
+  <button class="btn" data-close="helpS">Kreni!</button>
+</div></div>
+
+<div id="toast"></div>
+<canvas id="conf"></canvas>
+
+<script>
+// ---------- word lists (BiH) ----------
+// clue facts: general knowledge, to be checked by the client before the campaign (see NAPOMENE.txt)
+const RIJEKE=[
+ ['DRINA','Teče kroz Foču, Goražde i Višegrad.'],
+ ['VRBAS','Teče kroz Jajce i Banju Luku.'],
+ ['NERETVA','Teče kroz Konjic i Mostar, ispod Starog mosta.'],
+ ['BOSNA','Izvire na Vrelu Bosne kod Sarajeva, teče kroz Zenicu i Doboj.'],
+ ['UNA','Teče kroz Bihać i Bosansku Krupu.'],
+ ['MILJACKA','Teče kroz Sarajevo.'],
+ ['SANA','Teče kroz Ključ, Sanski Most i Prijedor.'],
+ ['PLIVA','U Jajcu pravi slap i ulijeva se u Vrbas.'],
+ ['BUNA','Izvire ispod velike stijene u Blagaju.'],
+ ['SAVA','Velika rijeka na sjevernoj granici BiH.'],
+ ['LAŠVA','Teče kroz Travnik.'],
+ ['TREBIŽAT','Na njoj su slapovi Kravica.'],
+ ['SPREČA','Na njoj je jezero Modrac.'],
+ ['RAMA','Na njoj je Ramsko jezero.'],
+ ['SUTJESKA','Teče kroz istoimeni nacionalni park, kroz Tjentište.'],
+ ['KRIVAJA','Ulijeva se u Bosnu kod Zavidovića.'],
+ ['UNAC','Pritoka Une koja teče kroz Drvar.'],
+ ['VRBANJA','Teče kroz Kotor Varoš i ulijeva se u Vrbas.'],
+ ['BREGAVA','Teče kroz Stolac.'],
+ ['JALA','Teče kroz Tuzlu.'],
+ ['UKRINA','Teče kroz Derventu.'],
+ ['ŽELJEZNICA','Teče od Trnova prema Ilidži.']
+];
+const PLANINE=[
+ ['MAGLIĆ','Najviši vrh Bosne i Hercegovine.'],
+ ['IGMAN','Olimpijska planina kod Sarajeva, 1984.'],
+ ['JAHORINA','Olimpijska planina kod Pala.'],
+ ['BJELAŠNICA','Olimpijska planina, susjed Igmana.'],
+ ['TREBEVIĆ','Iznad Sarajeva, do nje vozi žičara.'],
+ ['VLAŠIĆ','Iznad Travnika, poznat po siru.'],
+ ['PRENJ','Kamena planina između Konjica, Jablanice i Mostara.'],
+ ['KOZARA','Nacionalni park kod Prijedora.'],
+ ['VELEŽ','Planina iznad Mostara.'],
+ ['ZELENGORA','Planina s gorskim jezerima u NP Sutjeska.'],
+ ['ROMANIJA','Planina kod Sokoca.'],
+ ['VRANICA','Na njoj je Prokoško jezero.'],
+ ['TRESKAVICA','Planina južno od Sarajeva, kod Trnova.'],
+ ['ČVRSNICA','Planina u Hercegovini, iznad Jablanice.'],
+ ['MAJEVICA','Planina sjeverno od Tuzle.'],
+ ['DINARA','Po njoj su Dinaridi dobili ime.'],
+ ['GRMEČ','Velika planina u Bosanskoj krajini.'],
+ ['VOLUJAK','Na granici s Crnom Gorom, odmah do Maglića.'],
+ ['KLEKOVAČA','Planina kod Drvara.'],
+ ['CINCAR','Planina iznad Livanjskog polja.'],
+ ['KONJUH','Planina kod Kladnja.'],
+ ['OZREN','Planina kod Doboja.']
+];
+const TOTAL=30, TRIES=6, START='2026-11-28';
+const PATH=[[50,141],[38,132],[60,122],[40,111],[62,100],[42,89],[60,78],[44,67],[58,56],[45,45],[56,34],[48,23],[50,12]]; // % of image (100x150), camp → summit
+
+// ---------- helpers ----------
+const $=id=>document.getElementById(id);
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sarajevo'}).format(new Date());
+const dayN=d=>Math.round((Date.parse(d)-Date.parse(START))/864e5);
+function pickFor(list,salt,d){ // fixed shuffle so every list item comes before any repeats
+  const n=list.length,k=dayN(d),cycle=Math.floor(k/n),i=((k%n)+n)%n;
+  const idx=[...Array(n).keys()];let s=(cycle+1)*9301+salt;
+  for(let j=n-1;j>0;j--){s=(s*1103515245+12345)%2147483648;const r=s%(j+1);[idx[j],idx[r]]=[idx[r],idx[j]];}
+  return list[idx[i]];
+}
+const KEY='cscUspon1';
+let DB=JSON.parse(localStorage.getItem(KEY)||'{"steps":0,"days":{}}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+function rec(d,c){DB.days[d]=DB.days[d]||{};return DB.days[d][c]=DB.days[d][c]||{g:[],end:0,win:0,hint:0};}
+function toast(t,ms=1600){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);}
+function score(guess,ans){const a=[...ans],g=[...guess],r=Array(g.length).fill('x'),left={};
+  a.forEach((c,i)=>{if(g[i]===c)r[i]='g';else left[c]=(left[c]||0)+1});
+  g.forEach((c,i)=>{if(r[i]!=='g'&&left[c]){r[i]='y';left[c]--}});return r;}
+
+// ---------- map ----------
+function along(t){ // t 0..1 along PATH by length
+  const seg=[];let L=0;for(let i=1;i<PATH.length;i++){const l=Math.hypot(PATH[i][0]-PATH[i-1][0],PATH[i][1]-PATH[i-1][1]);seg.push(l);L+=l;}
+  let d=t*L;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const f=Math.min(1,d/seg[i]);return[PATH[i][0]+(PATH[i+1][0]-PATH[i][0])*f,PATH[i][1]+(PATH[i+1][1]-PATH[i][1])*f]}d-=seg[i];}
+}
+function drawTrail(){
+  const s=$('trail');let h='';
+  const pos=DB.steps%TOTAL;const done=DB.steps>0&&pos===0?TOTAL:pos;
+  for(let i=0;i<=TOTAL;i++){const[x,y]=along(i/TOTAL);const m=i%5===0;
+    h+=`<circle class="dot ${i<=done?'done':''} ${m?'mile':''}" cx="${x}" cy="${y}" r="${m?1.25:.8}"/>`;}
+  s.innerHTML=h;placeHiker();
+}
+function placeHiker(){const pos=DB.steps%TOTAL;const done=DB.steps>0&&pos===0?TOTAL:pos;const[x,y]=along(done/TOTAL);
+  const hk=$('hiker');hk.style.left=x+'%';hk.style.top=(y/150*100)+'%';
+  $('steps').textContent=`⛰️ ${done}/${TOTAL}`+(DB.steps>=TOTAL?` · 🏔️${Math.floor(DB.steps/TOTAL)}`:'');
+  // keep hiker in view on short screens: shift background vertically
+  const bg=$('bg'),map=$('map');const top=y/150*bg.offsetHeight;const vh=map.offsetHeight;
+  bg.style.top=Math.min(0,Math.max(vh-bg.offsetHeight,vh*.55-top))+'px';
+}
+
+// ---------- cards ----------
+let D=today();
+function cards(){D=today();
+  for(const[c,el,st,tx,list,salt] of [['r','cardR','stR','txR',RIJEKE,17],['p','cardP','stP','txP',PLANINE,71]]){
+    const w=pickFor(list,salt,D)[0],r=rec(D,c);
+    $(st).textContent=r.end?(r.win?'✅':'❌'):'';
+    $(tx).textContent=r.end?(r.win?`Pogođeno: ${w}`:`Bilo je: ${w}`):(r.g.length?`Pokušaj ${r.g.length+1}/6 · ${[...w].length} slova`:`${[...w].length} slova · Igraj!`);
+    $(el).classList.toggle('solved',!!r.end);
+  }
+  const a=rec(D,'r').end&&rec(D,'p').end;
+  $('next').innerHTML=(a?'Gotovo za danas! Nove riječi za <b id="cd"></b>. · ':'Dvije nove riječi svaki dan u ponoć. · ')+'<a href="../">🎲 Ne ljuti se – CSC</a>';
+}
+setInterval(()=>{const c=$('cd');if(today()!==D){cards();return}if(!c)return;
+  const now=new Date(),z=new Date(now.toLocaleString('en-US',{timeZone:'Europe/Sarajevo'}));
+  const s=86400-(z.getHours()*3600+z.getMinutes()*60+z.getSeconds());c.textContent=`${String(s/3600|0).padStart(2,'0')}:${String(s%3600/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;},1000);
+
+// ---------- puzzle ----------
+let cur=null; // {c,ans,cl,r,typed}
+const ROWS=[[...'ERTZUIOPŠĐ'],[...'ASDFGHJKLČĆ'],['ENTER',...'ŽCVBNM','⌫']];
+function open(c){const list=c==='r'?RIJEKE:PLANINE,[ans,cl]=pickFor(list,c==='r'?17:71,D),r=rec(D,c);
+  cur={c,ans:[...ans],cl,r,typed:[]};
+  if(r.end){showResult(false);return}
+  $('pTitle').textContent=c==='r'?'🌊 Rijeka dana':'⛰️ Planina dana';$('pLen').textContent=`· ${cur.ans.length} slova`;
+  const n=cur.ans.length,ts=Math.min(56,Math.floor((Math.min(innerWidth,520)-24-(n-1)*5)/n));
+  $('board').style.setProperty('--ts',ts+'px');renderBoard();renderKb();renderClue();$('play').hidden=false;
+}
+function renderClue(){const r=cur.r,e=$('clue');
+  if(r.hint)e.innerHTML='💡 '+cur.cl;
+  else if(r.g.length>=3){e.innerHTML='<button id="hintB">💡 Otvori pomoć</button>';$('hintB').onclick=()=>{r.hint=1;save();renderClue()};}
+  else e.textContent=(cur.c==='r'?'Rijeka':'Planina')+' u Bosni i Hercegovini. Pomoć se otvara poslije 3. pokušaja.';}
+function renderBoard(anim){const b=$('board'),n=cur.ans.length;b.innerHTML='';
+  for(let i=0;i<TRIES;i++){const row=document.createElement('div');row.className='rw';row.style.gridTemplateColumns=`repeat(${n},var(--ts))`;
+    const g=cur.r.g[i],sc=g&&score([...g],cur.ans),live=i===cur.r.g.length&&!cur.r.end;
+    for(let j=0;j<n;j++){const t=document.createElement('div');t.className='t';
+      if(g){t.textContent=[...g][j];t.classList.add(sc[j]);if(anim&&i===cur.r.g.length-1)t.style.animationDelay=j*.12+'s';else t.style.animation='none';}
+      else if(live&&cur.typed[j]){t.textContent=cur.typed[j];t.classList.add('f');}
+      row.appendChild(t);}
+    if(live)row.id='liveRow';b.appendChild(row);}
+}
+function renderKb(){const st={};for(const g of cur.r.g){const s=score([...g],cur.ans);[...g].forEach((c,i)=>{const o=st[c];if(s[i]==='g'||(s[i]==='y'&&o!=='g')||!o)st[c]=s[i];});}
+  $('kb').innerHTML=ROWS.map(r=>'<div class="kr">'+r.map(k=>`<button class="k ${k.length>1?'w':''} ${st[k]||''}" data-k="${k}">${k}</button>`).join('')+'</div>').join('');}
+$('kb').addEventListener('click',e=>{const k=e.target.closest('.k');if(k)press(k.dataset.k)});
+addEventListener('keydown',e=>{if($('play').hidden)return;if(e.key==='Enter')press('ENTER');else if(e.key==='Backspace')press('⌫');
+  else if(/^[a-zčćšđž]$/i.test(e.key))press(e.key.toUpperCase());});
+function press(k){if(!cur||cur.r.end)return;const n=cur.ans.length;
+  if(k==='⌫'){cur.typed.pop();renderBoard();return}
+  if(k==='ENTER'){if(cur.typed.length<n){shake();toast(`Treba ${n} slova`);return}
+    const g=cur.typed.join('');cur.r.g.push(g);cur.typed=[];const win=g===cur.ans.join('');
+    if(win||cur.r.g.length>=TRIES){cur.r.end=1;cur.r.win=win?1:0;if(win)DB.steps++;}
+    save();renderBoard(true);renderKb();renderClue();
+    if(cur.r.end)setTimeout(()=>{$('play').hidden=true;showResult(true)},cur.ans.length*120+700);
+    else if(cur.r.g.length===3&&!cur.r.hint)toast('💡 Pomoć je otključana');
+    return}
+  if(cur.typed.length<n){cur.typed.push(k);renderBoard();}
+}
+function shake(){const r=$('liveRow');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}}
+$('pClose').onclick=()=>{$('play').hidden=true;cards()};
+
+// ---------- result ----------
+function grid(r,ans){return r.g.map(g=>score([...g],ans).map(s=>s==='g'?'🟩':s==='y'?'🟨':'⬜').join('')).join('\n');}
+function showResult(fresh){const r=cur.r,w=cur.ans.join(''),cat=cur.c==='r'?'Rijeka':'Planina';
+  const summit=fresh&&r.win&&DB.steps%TOTAL===0;
+  $('resBody').innerHTML=`<h2>${r.win?(summit?'🏔️ Osvojio si vrh!':'🎉 Bravo!'):'Skoro!'}</h2>
+   <p>${cat} dana: <b style="font-size:20px">${w}</b></p><p style="color:#4a5a55">${cur.cl}</p>
+   <p>${r.win?(fresh?(summit?'Stigao si na vrh! Sljedeća riječ kreće novi uspon.':'Penješ se jedan korak više! ⬆️'):`Pogođeno iz ${r.g.length}. pokušaja.`):'Ovaj put bez koraka – sutra nova prilika!'}</p>
+   <button class="btn o" id="shareB">📤 Podijeli rezultat</button>
+   <button class="btn" id="okB">${other()?'Sljedeća: '+(cur.c==='r'?'⛰️ Planina dana':'🌊 Rijeka dana'):'Na mapu'}</button>`;
+  $('result').hidden=false;
+  $('shareB').onclick=()=>{const t=`Od rijeke do vrha – CSC kamp\n${cat} dana ${r.win?r.g.length:'X'}/6\n${grid(r,cur.ans)}\n⛰️ ${DB.steps%TOTAL||(DB.steps?TOTAL:0)}/${TOTAL}\n${location.href.split('?')[0]}`;
+    if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('Kopirano ✔'));};
+  $('okB').onclick=()=>{$('result').hidden=true;cards();const o=other();if(o)open(o);};
+  if(fresh&&r.win){setTimeout(()=>{drawTrail();const h=$('hiker');h.classList.remove('hop');void h.offsetWidth;h.classList.add('hop');},150);confetti(summit?220:90);}
+  cards();
+}
+function other(){const o=cur.c==='r'?'p':'r';return rec(D,o).end?null:o;}
+
+// ---------- confetti ----------
+function confetti(n){const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const P=[...Array(n)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:['#2f9e5b','#e0a82e','#1f8fb3','#e4572e','#fffaf0'][Math.random()*5|0],r:Math.random()*6+3,a:Math.random()*6}));
+  let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();}
+    if(++f<110)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height);})();}
+
+// ---------- wiring ----------
+$('cardR').onclick=()=>open('r');$('cardP').onclick=()=>open('p');
+$('help').onclick=()=>$('helpS').hidden=false;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true;localStorage.setItem(KEY+'h','1')});
+addEventListener('resize',placeHiker);
+$('bgimg')?.addEventListener('load',placeHiker);
+cards();drawTrail();
+if(!localStorage.getItem(KEY+'h'))$('helpS').hidden=false;
+</script>
+</body>
+</html>
