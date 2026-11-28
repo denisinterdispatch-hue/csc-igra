@@ -385,8 +385,16 @@ function start() {
     return Object.values(tot).sort((a, b) => b.w - a.w).slice(0, 10);
   }
 
+  // bug reports: write-only for players, organiser reads them in the Firebase console (Realtime Database > reports)
+  async function report(m, em, ctx) {
+    await ensureUser();
+    const c = ctx || {};
+    const cut = (v, n) => String(v || '').slice(0, n);
+    await push(ref(db, 'reports'), { m: cut(m, 1500), e: cut(em, 80), u: user.uid, n: registered() ? pubName(profile.f, profile.l) : cut(($('onNick').value || '').trim(), 16),
+      scr: cut(c.scr, 20), ua: cut(c.ua, 300), mode: cut(c.mode, 20), room: cut(c.room, 4), turn: cut(c.turn, 2), pl: cut(c.pl, 40), v: '2026-11-28', ts: serverTimestamp() });
+  }
   window.ONLINE = {
-    registered, top, leave,
+    registered, top, leave, report,
     localWin() { if (registered()) saveResult('c', 1, 1, 'local', '', ''); }
   };
   $('onlineBox').hidden = false;

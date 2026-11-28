@@ -239,7 +239,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <p class="authLine" id="authLine"></p>
   </div>
   <p class="rankHint">🏆 Nagradna igra: skupljaj bodove, prijavi se i osvoji putovanje na Šatorsko jezero!</p>
-  <p class="credit">Napravili: Agencija VK × Children's Summer Camp, Velika Kladuša<br>
+  <p class="credit"><button type="button" class="ghost" id="bugBtn1" style="font-size:13px;padding:8px 14px;margin-bottom:8px">🐞 Prijavi problem u igri</button><br>Napravili: Agencija VK × Children's Summer Camp, Velika Kladuša<br>
     <a href="https://www.cscvk.com/" target="_blank" rel="noopener">cscvk.com</a> · <a href="https://www.instagram.com/d.karajic/" target="_blank" rel="noopener">@d.karajic</a> · <a href="https://www.instagram.com/agencija.vk/" target="_blank" rel="noopener">@agencija.vk</a></p>
 </section>
 
@@ -286,6 +286,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
       <h2>Timovi</h2>
       <div class="teams" id="teams"></div>
       <div class="row"><button class="ghost" id="newBtn">Nova igra</button><button class="ghost" id="menuBtn">Početni ekran</button></div>
+      <div class="row"><button class="ghost" id="bugBtn2" style="font-size:13px">🐞 Prijavi problem</button></div>
     </div>
     <div class="box">
       <h2>Pravila</h2>
@@ -370,6 +371,17 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
 </div>
 
 <!-- leaderboard modal -->
+<div class="modal" id="bugModal" hidden>
+  <form class="sheet" id="bugForm" novalidate role="dialog" aria-modal="true" aria-labelledby="bugTitle">
+    <h3 id="bugTitle">🐞 Prijavi problem</h3>
+    <p>Nešto ne radi? Napiši nam šta si radio i šta se desilo. Podatke o mobitelu i igri dodajemo sami.</p>
+    <label class="field">Šta se desilo?<textarea id="bugText" maxlength="1500" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;padding:10px;font:inherit;background:#0b131d;color:inherit;border:1px solid #ffffff22" placeholder="npr. U online sobi s prijateljima kocka se nije bacila kad sam kliknuo…"></textarea></label>
+    <label class="field">Tvoj email (ako želiš odgovor – nije obavezno)<input id="bugMail" type="email" maxlength="80" autocomplete="email" inputmode="email"></label>
+    <button class="btn" id="bugSend" type="submit">Pošalji prijavu</button>
+    <span class="formMsg" id="bugMsg" role="status"></span>
+    <button class="ghost" type="button" id="bugClose">Zatvori</button>
+  </form>
+</div>
 <div class="modal" id="lbModal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
     <h3 id="lbTitle">🏆 Najbolji igrači</h3>
@@ -378,9 +390,9 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
       <span>👥 3 igrača: 🥇 3 · 🥈 1 bod</span>
       <span>👥 2 igrača: pobjeda 2 boda</span>
       <span>🤖 Pobjeda protiv računara: 1 bod</span>
-      <small>Boduju se online partije i igra protiv računara, samo za prijavljene (ime, prezime, email). Ako se partija prekine, boduju se samo već osvojena mjesta. Dnevno se boduju najviše 3 partije iste ekipe prijatelja, 6 partija s nepoznatim i 6 protiv računara.</small>
+      <small>Boduju se online partije i igra protiv računara, samo za prijavljene. Ako se partija prekine, boduju se samo već osvojena mjesta. Dnevno se boduju najviše 3 partije iste ekipe prijatelja, 6 partija s nepoznatim i 6 protiv računara.</small>
     </div>
-    <div class="prizes"><b>Nagrade Agencije VK nakon 30 dana</b><span>🥇 besplatno putovanje za 1 osobu na Šatorsko jezero</span><span>🥈 50 % popusta na putovanje</span><span>🥉 25 % popusta na putovanje</span><small id="lbPeriod"></small></div>
+    <div class="prizes"><b>Nagrade Agencije VK</b><span>🥇 besplatno putovanje za 1 osobu na Šatorsko jezero</span><span>🥈 50 % popusta na putovanje na Šatorsko jezero</span><span>🥉 25 % popusta na putovanje na Šatorsko jezero</span><span>🎫 dobitnici dobijaju karticu koja garantuje nagradu – putovanje je 2027. godine</span><small id="lbPeriod"></small></div>
     <ol class="lbList" id="lbList"></ol>
     <button class="btn" id="closeLb">Zatvori</button>
   </div>
@@ -637,6 +649,25 @@ async function openLb(){
   try{lbRender(await window.ONLINE.top())}catch(e){console.warn(e);$('lbList').innerHTML='<p class="lbEmpty">Lista se trenutno ne može učitati. Pokušaj kasnije.</p>'}
 }
 ['lbBtn1','lbBtn2'].forEach(id=>$(id).addEventListener('click',openLb));
+/* ---------- bug report ---------- */
+function openBug(){$('bugMsg').textContent='';$('bugMsg').className='formMsg';$('bugSend').disabled=false;$('bugText').value='';const p=JSON.parse(localStorage.getItem('cscLogin')||'{}');$('bugMail').value=p.e||'';$('bugModal').hidden=false;setTimeout(()=>$('bugText').focus(),50)}
+['bugBtn1','bugBtn2'].forEach(id=>$(id).addEventListener('click',openBug));
+$('bugClose').addEventListener('click',()=>{$('bugModal').hidden=true});
+$('bugModal').addEventListener('click',e=>{if(e.target.id==='bugModal')$('bugModal').hidden=true});
+$('bugForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('bugText').value.trim(),em=$('bugMail').value.trim(),out=$('bugMsg');
+  const say_=(t,ok)=>{out.textContent=t;out.className='formMsg '+(ok?'ok':'err')};
+  if(m.length<5)return say_('Opiši problem s par riječi.');
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return say_('Email nije ispravan (ili ga ostavi prazno).');
+  if(!window.ONLINE||!window.ONLINE.report)return say_('Prijava trenutno ne radi – provjeri internet pa probaj ponovo.');
+  const ctx={scr:innerWidth+'x'+innerHeight,ua:navigator.userAgent.slice(0,300),
+    mode:$('game').hidden?'pocetna':(NET?'online':'na mobitelu'),room:(NET&&NET.code)||'',
+    turn:S&&S.players?String(S.turn):'',pl:S&&S.players?S.players.join(','):''};
+  $('bugSend').disabled=true;say_('Šaljem…',true);
+  try{await window.ONLINE.report(m,em,ctx);say_('Hvala! Prijava je poslana. 🙌',true);setTimeout(()=>{$('bugModal').hidden=true},1600)}
+  catch(err){console.warn(err);$('bugSend').disabled=false;say_('Slanje nije uspjelo – provjeri internet pa probaj ponovo.')}
+});
+
 function closeLb(){$('lbModal').hidden=true}
 $('closeLb').addEventListener('click',closeLb);
 $('lbModal').addEventListener('click',e=>{if(e.target.id==='lbModal')closeLb()});
