@@ -119,7 +119,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
   <p><span class="ex" style="background:var(--g)">D</span> slovo je na pravom mjestu<br>
      <span class="ex" style="background:var(--y)">R</span> slovo postoji, ali na drugom mjestu<br>
      <span class="ex" style="background:var(--x)">A</span> tog slova nema u riječi</p>
-  <p>Poslije 3. pokušaja možeš otvoriti <b>pomoć</b>.</p>
+  <p>Odmah dobiješ <b>pomoć</b> i prvo slovo. Poslije 2. pokušaja otkriva se zadnje slovo, a poslije 4. još jedno.</p>
   <p>Za svaku pogođenu riječ tvoj kamper se popne <b>jedan korak</b> od kampa na rijeci prema vrhu. Kad stigneš na vrh – kreće novi uspon! 🏕️ → ⛰️</p>
   <button class="btn" data-close="helpS">Kreni!</button>
 </div></div>
@@ -133,50 +133,29 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 const RIJEKE=[
  ['DRINA','Teče kroz Foču, Goražde i Višegrad.'],
  ['VRBAS','Teče kroz Jajce i Banju Luku.'],
- ['NERETVA','Teče kroz Konjic i Mostar, ispod Starog mosta.'],
- ['BOSNA','Izvire na Vrelu Bosne kod Sarajeva, teče kroz Zenicu i Doboj.'],
- ['UNA','Teče kroz Bihać i Bosansku Krupu.'],
- ['MILJACKA','Teče kroz Sarajevo.'],
- ['SANA','Teče kroz Ključ, Sanski Most i Prijedor.'],
- ['PLIVA','U Jajcu pravi slap i ulijeva se u Vrbas.'],
- ['BUNA','Izvire ispod velike stijene u Blagaju.'],
+ ['NERETVA','Teče kroz Mostar, ispod Starog mosta.'],
+ ['BOSNA','Po njoj je cijela zemlja dobila ime.'],
+ ['UNA','Teče kroz Bihać, zelena i brza.'],
+ ['MILJACKA','Mala rijeka koja teče kroz Sarajevo.'],
+ ['SANA','Teče kroz Sanski Most i Prijedor.'],
  ['SAVA','Velika rijeka na sjevernoj granici BiH.'],
- ['LAŠVA','Teče kroz Travnik.'],
- ['TREBIŽAT','Na njoj su slapovi Kravica.'],
- ['SPREČA','Na njoj je jezero Modrac.'],
- ['RAMA','Na njoj je Ramsko jezero.'],
- ['SUTJESKA','Teče kroz istoimeni nacionalni park, kroz Tjentište.'],
- ['KRIVAJA','Ulijeva se u Bosnu kod Zavidovića.'],
- ['UNAC','Pritoka Une koja teče kroz Drvar.'],
- ['VRBANJA','Teče kroz Kotor Varoš i ulijeva se u Vrbas.'],
- ['BREGAVA','Teče kroz Stolac.'],
- ['JALA','Teče kroz Tuzlu.'],
- ['UKRINA','Teče kroz Derventu.'],
- ['ŽELJEZNICA','Teče od Trnova prema Ilidži.']
+ ['PLIVA','U Jajcu pravi poznati slap.'],
+ ['BUNA','Izvire ispod velike stijene u Blagaju.'],
+ ['TREBIŽAT','Na njoj su slapovi Kravica.']
 ];
 const PLANINE=[
- ['MAGLIĆ','Najviši vrh Bosne i Hercegovine.'],
  ['IGMAN','Olimpijska planina kod Sarajeva, 1984.'],
- ['JAHORINA','Olimpijska planina kod Pala.'],
+ ['JAHORINA','Olimpijska planina kod Pala, puna skijaša.'],
  ['BJELAŠNICA','Olimpijska planina, susjed Igmana.'],
  ['TREBEVIĆ','Iznad Sarajeva, do nje vozi žičara.'],
  ['VLAŠIĆ','Iznad Travnika, poznat po siru.'],
- ['PRENJ','Kamena planina između Konjica, Jablanice i Mostara.'],
  ['KOZARA','Nacionalni park kod Prijedora.'],
+ ['MAGLIĆ','Najviši vrh Bosne i Hercegovine.'],
  ['VELEŽ','Planina iznad Mostara.'],
- ['ZELENGORA','Planina s gorskim jezerima u NP Sutjeska.'],
+ ['PRENJ','Kamena planina između Konjica i Mostara.'],
  ['ROMANIJA','Planina kod Sokoca.'],
- ['VRANICA','Na njoj je Prokoško jezero.'],
- ['TRESKAVICA','Planina južno od Sarajeva, kod Trnova.'],
- ['ČVRSNICA','Planina u Hercegovini, iznad Jablanice.'],
- ['MAJEVICA','Planina sjeverno od Tuzle.'],
- ['DINARA','Po njoj su Dinaridi dobili ime.'],
- ['GRMEČ','Velika planina u Bosanskoj krajini.'],
- ['VOLUJAK','Na granici s Crnom Gorom, odmah do Maglića.'],
- ['KLEKOVAČA','Planina kod Drvara.'],
- ['CINCAR','Planina iznad Livanjskog polja.'],
- ['KONJUH','Planina kod Kladnja.'],
- ['OZREN','Planina kod Doboja.']
+ ['ZELENGORA','Planina s gorskim jezerima u NP Sutjeska.'],
+ ['DINARA','Po njoj su Dinaridi dobili ime.']
 ];
 const TOTAL=30, TRIES=6, START='2026-11-28';
 const PATH=[[45.9,127],[33.2,115.2],[34.2,110.4],[48.8,104.5],[63.5,100.6],[58.6,95.7],[39,91.8],[24.4,86.9],[29.3,83],[50.8,79.1],[67.4,75.2],[65.4,71.3],[53.7,68.4],[39.1,65.4],[33.7,62.5],[35.2,60.1],[48.8,57.1],[65.4,54.2],[69.8,51.8],[65.4,48.8],[53.7,46.4],[39.1,44.1],[33.7,42],[39.1,39.1],[50.8,36.6],[61.5,34.2],[67.4,32.2],[65.4,30.5],[56.6,29.3],[44.9,27.5],[43,25.6],[48.8,23.4],[62.5,21],[69.8,18.6],[65.4,16.6],[57.6,14.6],[60.5,12.7],[66.4,10.5],[64,8.8]]; // % of image (100x150), camp → summit
@@ -194,7 +173,8 @@ function pickFor(list,salt,d){ // fixed shuffle so every list item comes before 
 const KEY='cscUspon1';
 let DB=JSON.parse(localStorage.getItem(KEY)||'{"steps":0,"days":{}}');
 const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
-function rec(d,c){DB.days[d]=DB.days[d]||{};return DB.days[d][c]=DB.days[d][c]||{g:[],end:0,win:0,hint:0};}
+function rec(d,c){DB.days[d]=DB.days[d]||{};const w=pickFor(c==='r'?RIJEKE:PLANINE,c==='r'?17:71,d)[0];let r=DB.days[d][c];
+  if(!r||r.a!==w)r=DB.days[d][c]={g:[],end:0,win:0,hint:0,a:w};return r;}
 function toast(t,ms=1600){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms);}
 function score(guess,ans){const a=[...ans],g=[...guess],r=Array(g.length).fill('x'),left={};
   a.forEach((c,i)=>{if(g[i]===c)r[i]='g';else left[c]=(left[c]||0)+1});
@@ -243,10 +223,11 @@ function open(c){const list=c==='r'?RIJEKE:PLANINE,[ans,cl]=pickFor(list,c==='r'
   const n=cur.ans.length,ts=Math.min(56,Math.floor((Math.min(innerWidth,520)-24-(n-1)*5)/n));
   $('board').style.setProperty('--ts',ts+'px');renderBoard();renderKb();renderClue();$('play').hidden=false;
 }
-function renderClue(){const r=cur.r,e=$('clue');
-  if(r.hint)e.innerHTML='💡 '+cur.cl;
-  else if(r.g.length>=3){e.innerHTML='<button id="hintB">💡 Otvori pomoć</button>';$('hintB').onclick=()=>{r.hint=1;save();renderClue()};}
-  else e.textContent=(cur.c==='r'?'Rijeka':'Planina')+' u Bosni i Hercegovini. Pomoć se otvara poslije 3. pokušaja.';}
+function renderClue(){const r=cur.r,a=cur.ans;
+  let h=`💡 ${cur.cl}<br>🔤 Počinje slovom <b>${a[0]}</b>`;
+  if(r.g.length>=2)h+=`, završava slovom <b>${a[a.length-1]}</b>`;
+  if(r.g.length>=4&&a.length>4)h+=`<br>➕ Treće slovo je <b>${a[2]}</b>`;
+  $('clue').innerHTML=h;}
 function renderBoard(anim){const b=$('board'),n=cur.ans.length;b.innerHTML='';
   for(let i=0;i<TRIES;i++){const row=document.createElement('div');row.className='rw';row.style.gridTemplateColumns=`repeat(${n},var(--ts))`;
     const g=cur.r.g[i],sc=g&&score([...g],cur.ans),live=i===cur.r.g.length&&!cur.r.end;
@@ -268,7 +249,7 @@ function press(k){if(!cur||cur.r.end)return;const n=cur.ans.length;
     if(win||cur.r.g.length>=TRIES){cur.r.end=1;cur.r.win=win?1:0;if(win)DB.steps++;}
     save();renderBoard(true);renderKb();renderClue();
     if(cur.r.end)setTimeout(()=>{$('play').hidden=true;showResult(true)},cur.ans.length*120+700);
-    else if(cur.r.g.length===3&&!cur.r.hint)toast('💡 Pomoć je otključana');
+    else if(cur.r.g.length===2||cur.r.g.length===4)toast('🔤 Nova pomoć – pogledaj gore');
     return}
   if(cur.typed.length<n){cur.typed.push(k);renderBoard();}
 }
