@@ -334,13 +334,16 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
 <div class="modal" id="loginModal" hidden>
   <form class="sheet" id="loginForm" novalidate role="dialog" aria-modal="true" aria-labelledby="lgTitle">
     <h3 id="lgTitle">🏆 Prijava za bodove</h3>
-    <p>Igrati mogu svi, a bodove dobijaju samo prijavljeni. Na email ti stiže link za prijavu, bez lozinke.</p>
-    <label class="field">Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label>
-    <label class="field">Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label>
+    <p>Igrati mogu svi, a bodove dobijaju samo prijavljeni.</p>
+    <div class="row2" style="margin:0 0 4px"><button type="button" class="btn" id="lgNewTab" aria-pressed="true">Novi igrač</button><button type="button" class="ghost" id="lgOldTab" aria-pressed="false">Već imam račun</button></div>
+    <label class="field lgNewOnly">Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label>
+    <label class="field lgNewOnly">Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label>
     <label class="field">Email (za djecu: email roditelja)<input id="lgEmail" type="email" maxlength="80" autocomplete="email" inputmode="email"></label>
-    <label class="ck" style="display:flex;gap:8px;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600"><input type="checkbox" id="lgOk" style="width:18px;height:18px;flex:none;accent-color:var(--gold)"><span>Slažem se da Agencija VK i Children's Summer Camp čuvaju ime, prezime i email radi nagradne igre i obavijesti o putovanjima i kampu. Za maloljetne pristanak daje roditelj/staratelj. Brisanje na zahtjev emailom.</span></label>
-    <span class="note">Na listi se vidi samo ime i prvo slovo prezimena (npr. „Emir K.“).</span>
-    <button class="btn" id="lgSend" type="submit">Pošalji link za prijavu</button>
+    <label class="field">Lozinka (bar 6 znakova)<input id="lgPass" type="password" maxlength="64" autocomplete="new-password"></label>
+    <label class="ck lgNewOnly" style="display:flex;gap:8px;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600"><input type="checkbox" id="lgOk" style="width:18px;height:18px;flex:none;accent-color:var(--gold)"><span>Slažem se da Agencija VK i Children's Summer Camp čuvaju ime, prezime i email radi nagradne igre i obavijesti o putovanjima i kampu. Za maloljetne pristanak daje roditelj/staratelj. Brisanje na zahtjev emailom.</span></label>
+    <span class="note lgNewOnly">Na listi se vidi samo ime i prvo slovo prezimena (npr. „Emir K.“).</span>
+    <button class="btn" id="lgSend" type="submit">Registruj se</button>
+    <button class="ghost" type="button" id="lgForgot" hidden style="font-size:13px">Zaboravio/la sam lozinku</button>
     <span class="formMsg" id="lgMsg" role="status"></span>
     <button class="ghost" type="button" id="lgClose">Zatvori</button>
   </form>

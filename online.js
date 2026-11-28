@@ -1,10 +1,10 @@
-// Online play for "Ne ljuti se – CSC kamp": sign-in by email link (name + surname + email),
+// Online play for "Ne ljuti se – CSC kamp": sign-in by email + password (new players also give name + surname),
 // rooms with friends (4-letter code / link), matchmaking with strangers, synced moves, points + leaderboard.
 // Backend: Firebase Authentication + Realtime Database (organiser's Firebase project).
 // Every phone runs the same game engine (index.html); rolls and piece choices travel as events,
 // so all phones apply the same moves in the same order.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
-import { getAuth, connectAuthEmulator, onAuthStateChanged, signInAnonymously, sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, connectAuthEmulator, onAuthStateChanged, signInAnonymously, isSignInWithEmailLink, signInWithEmailLink, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { getDatabase, connectDatabaseEmulator, ref, get, set, update, push, remove, onValue, onChildAdded, off, runTransaction, onDisconnect, serverTimestamp, query, orderByChild, startAt } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js';
 
 // Filled in once the organiser's Firebase project exists (Project settings > Your apps > Web app config).
@@ -58,27 +58,77 @@ function start() {
       $('loginBtn').onclick = openLogin;
     }
   }
+  // two modes: 'new' (name, surname, email, password, consent) and 'old' (email, password)
+  let lgMode = 'new';
+  function setLgMode(m) {
+    lgMode = m;
+    $('lgNewTab').className = m === 'new' ? 'btn' : 'ghost'; $('lgOldTab').className = m === 'old' ? 'btn' : 'ghost';
+    $('lgNewTab').setAttribute('aria-pressed', m === 'new'); $('lgOldTab').setAttribute('aria-pressed', m === 'old');
+    document.querySelectorAll('#loginForm .lgNewOnly').forEach(el => el.hidden = m !== 'new');
+    $('lgForgot').hidden = m !== 'old';
+    $('lgPass').autocomplete = m === 'new' ? 'new-password' : 'current-password';
+    $('lgSend').textContent = m === 'new' ? 'Registruj se' : 'Prijavi se';
+    $('lgSend').disabled = false; msg('lgMsg', '');
+  }
   function openLogin() {
     const p = JSON.parse(localStorage.getItem('cscLogin') || '{}');
-    $('lgFirst').value = p.f || ''; $('lgLast').value = p.l || ''; $('lgEmail').value = p.e || ''; $('lgOk').checked = false;
-    msg('lgMsg', ''); $('lgSend').disabled = false; $('loginModal').hidden = false;
+    $('lgFirst').value = p.f || ''; $('lgLast').value = p.l || ''; $('lgEmail').value = p.e || ''; $('lgPass').value = ''; $('lgOk').checked = false;
+    setLgMode(p.done ? 'old' : 'new'); $('loginModal').hidden = false;
   }
+  $('lgNewTab').onclick = () => setLgMode('new');
+  $('lgOldTab').onclick = () => setLgMode('old');
   $('lgClose').onclick = () => { $('loginModal').hidden = true; };
+  const authErr = c => ({
+    'auth/email-already-in-use': 'Ovaj email već ima račun – izaberi „Već imam račun“.',
+    'auth/invalid-credential': 'Pogrešan email ili lozinka.', 'auth/wrong-password': 'Pogrešan email ili lozinka.', 'auth/user-not-found': 'Pogrešan email ili lozinka.',
+    'auth/invalid-email': 'Upiši ispravan email.', 'auth/weak-password': 'Lozinka treba imati bar 6 znakova.',
+    'auth/too-many-requests': 'Previše pokušaja – pričekaj malo pa probaj ponovo.', 'auth/network-request-failed': 'Nema interneta – provjeri vezu.'
+  })[c] || 'Nije uspjelo – pokušaj ponovo.';
+  async function loadProfile(u) { const pr = (await get(ref(db, 'users/' + u.uid))).val(); if (user && user.uid === u.uid) profile = pr; return pr; }
   $('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
     const cl = v => v.trim().replace(/\s+/g, ' ');
-    const f = cl($('lgFirst').value), l = cl($('lgLast').value), em = $('lgEmail').value.trim();
-    if (f.length < 2) return msg('lgMsg', 'Upiši ime.');
-    if (l.length < 2) return msg('lgMsg', 'Upiši prezime.');
+    const f = cl($('lgFirst').value), l = cl($('lgLast').value), em = $('lgEmail').value.trim(), pw = $('lgPass').value;
+    if (lgMode === 'new') {
+      if (f.length < 2) return msg('lgMsg', 'Upiši ime.');
+      if (l.length < 2) return msg('lgMsg', 'Upiši prezime.');
+    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return msg('lgMsg', 'Upiši ispravan email.');
-    if (!$('lgOk').checked) return msg('lgMsg', 'Označi pristanak (za djecu – roditelj).');
-    $('lgSend').disabled = true; msg('lgMsg', 'Šaljem…', true);
-    localStorage.setItem('cscLogin', JSON.stringify({ f, l, e: em }));
+    if (pw.length < 6) return msg('lgMsg', 'Lozinka treba imati bar 6 znakova.');
+    if (lgMode === 'new' && !$('lgOk').checked) return msg('lgMsg', 'Označi pristanak (za djecu – roditelj).');
+    $('lgSend').disabled = true; msg('lgMsg', lgMode === 'new' ? 'Pravim račun…' : 'Prijavljujem…', true);
     try {
-      await sendSignInLinkToEmail(auth, em, { url: location.origin + location.pathname + '?prijava=1', handleCodeInApp: true });
-      msg('lgMsg', 'Link je poslan na ' + em + '. Otvori email na ovom mobitelu i klikni link.', true);
-    } catch (err) { console.warn(err); $('lgSend').disabled = false; msg('lgMsg', 'Slanje nije uspjelo – provjeri email i internet.'); }
+      let u;
+      if (lgMode === 'new') {
+        u = (await createUserWithEmailAndPassword(auth, em, pw)).user; user = u;
+        await set(ref(db, 'users/' + u.uid), { f, l, e: u.email, ok: true, ts: serverTimestamp() });
+      } else {
+        u = (await signInWithEmailAndPassword(auth, em, pw)).user; user = u;
+      }
+      const pr = await loadProfile(u);
+      localStorage.setItem('cscLogin', JSON.stringify({ f: pr ? pr.f : f, l: pr ? pr.l : l, e: em, done: true }));
+      if (!pr) { setLgMode('new'); $('lgEmail').value = em; msg('lgMsg', 'Prijavljen si, ali fali ime i prezime – upiši ih, istu lozinku i označi pristanak.'); return; }
+      renderAuth(); $('loginModal').hidden = true;
+      toast(lgMode === 'new' ? 'Račun napravljen – bodovi se računaju! 🏆' : 'Prijava uspjela – bodovi se računaju! 🏆');
+    } catch (err) {
+      // account exists but has no profile yet (e.g. created before): sign in and save the profile
+      if (err.code === 'auth/email-already-in-use' && lgMode === 'new') {
+        try {
+          const u = (await signInWithEmailAndPassword(auth, em, pw)).user; user = u;
+          if (!(await loadProfile(u))) { await set(ref(db, 'users/' + u.uid), { f, l, e: u.email, ok: true, ts: serverTimestamp() }); await loadProfile(u); }
+          localStorage.setItem('cscLogin', JSON.stringify({ f: profile.f, l: profile.l, e: em, done: true }));
+          renderAuth(); $('loginModal').hidden = true; toast('Prijava uspjela – bodovi se računaju! 🏆'); return;
+        } catch (e2) { /* wrong password -> show the normal message */ }
+      }
+      console.warn(err); $('lgSend').disabled = false; msg('lgMsg', authErr(err.code));
+    }
   });
+  $('lgForgot').onclick = async () => {
+    const em = $('lgEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return msg('lgMsg', 'Upiši svoj email pa klikni „Zaboravio/la sam lozinku“.');
+    try { await sendPasswordResetEmail(auth, em); msg('lgMsg', 'Ako taj email ima račun, stiže mu link za novu lozinku.', true); }
+    catch (err) { console.warn(err); msg('lgMsg', authErr(err.code)); }
+  };
   async function finishEmailLink() {
     if (!isSignInWithEmailLink(auth, location.href)) return;
     const p = JSON.parse(localStorage.getItem('cscLogin') || '{}');
@@ -93,8 +143,9 @@ function start() {
     } catch (err) { console.warn(err); toast('Link za prijavu ne važi više – pošalji novi.'); history.replaceState(null, '', location.pathname); }
   }
   onAuthStateChanged(auth, async u => {
-    user = u; profile = null;
-    if (u && !u.isAnonymous) { try { profile = (await get(ref(db, 'users/' + u.uid))).val(); } catch (e) { } }
+    if (!u || !user || u.uid !== user.uid) profile = null;
+    user = u;
+    if (u && !u.isAnonymous && !profile) { try { await loadProfile(u); } catch (e) { } }
     renderAuth();
   });
   async function ensureUser() { if (!auth.currentUser) await signInAnonymously(auth); user = auth.currentUser; return user; }
