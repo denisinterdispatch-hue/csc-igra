@@ -16,11 +16,11 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 /* ---------- map ---------- */
-#map{position:relative;flex:1;overflow:hidden;background:linear-gradient(#bfe3ef 0%,#9cc9a3 35%,#4f8f5a 70%,#2e6b4b 100%)}
-#bg{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;transform:translateX(-50%);min-width:100%}
+#map{position:relative;flex:1;overflow:hidden;background:#0b2a24}
+#bg{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 56px);height:calc(100% - env(safe-area-inset-top) - 56px + 22px);aspect-ratio:2/3;transform:translateX(-50%);min-width:100%}
 #bg img{width:100%;height:100%;object-fit:cover;display:block}
 #bg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.dot{fill:#fffaf0;stroke:#123a33;stroke-width:.25}
+.dot{fill:#fffaf0;stroke:#123a33;stroke-width:.3;opacity:.95}
 .dot.done{fill:#2f9e5b}
 .dot.mile{fill:#e0a82e}
 #hiker{position:absolute;width:44px;height:44px;margin:-38px 0 0 -22px;display:grid;place-items:center;font-size:26px;background:#fffaf0;border:3px solid #e0a82e;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px #0006;transition:left 1.2s cubic-bezier(.45,.05,.3,1),top 1.2s cubic-bezier(.45,.05,.3,1);z-index:3}
@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 #hiker.hop{animation:hop .45s ease-out 3}
 @keyframes hop{50%{margin-top:-50px}}
 /* ---------- top bar ---------- */
-#top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(#0b2a24ee,#0b2a2400);z-index:5;color:#fff}
+#top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;display:flex;align-items:center;gap:10px;background:#0b2a24;z-index:5;color:#fff}
 #top img{height:34px;border-radius:8px;background:#fff;padding:2px}
 #top h1{margin:0;font-size:19px;line-height:1.05;letter-spacing:.3px;text-shadow:0 2px 6px #0008}
 #top h1 small{display:block;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.4px}
@@ -179,7 +179,7 @@ const PLANINE=[
  ['OZREN','Planina kod Doboja.']
 ];
 const TOTAL=30, TRIES=6, START='2026-11-28';
-const PATH=[[50,141],[38,132],[60,122],[40,111],[62,100],[42,89],[60,78],[44,67],[58,56],[45,45],[56,34],[48,23],[50,12]]; // % of image (100x150), camp → summit
+const PATH=[[45.9,127],[33.2,115.2],[34.2,110.4],[48.8,104.5],[63.5,100.6],[58.6,95.7],[39,91.8],[24.4,86.9],[29.3,83],[50.8,79.1],[67.4,75.2],[65.4,71.3],[53.7,68.4],[39.1,65.4],[33.7,62.5],[35.2,60.1],[48.8,57.1],[65.4,54.2],[69.8,51.8],[65.4,48.8],[53.7,46.4],[39.1,44.1],[33.7,42],[39.1,39.1],[50.8,36.6],[61.5,34.2],[67.4,32.2],[65.4,30.5],[56.6,29.3],[44.9,27.5],[43,25.6],[48.8,23.4],[62.5,21],[69.8,18.6],[65.4,16.6],[57.6,14.6],[60.5,12.7],[66.4,10.5],[64,8.8]]; // % of image (100x150), camp → summit
 
 // ---------- helpers ----------
 const $=id=>document.getElementById(id);
@@ -215,9 +215,6 @@ function drawTrail(){
 function placeHiker(){const pos=DB.steps%TOTAL;const done=DB.steps>0&&pos===0?TOTAL:pos;const[x,y]=along(done/TOTAL);
   const hk=$('hiker');hk.style.left=x+'%';hk.style.top=(y/150*100)+'%';
   $('steps').textContent=`⛰️ ${done}/${TOTAL}`+(DB.steps>=TOTAL?` · 🏔️${Math.floor(DB.steps/TOTAL)}`:'');
-  // keep hiker in view on short screens: shift background vertically
-  const bg=$('bg'),map=$('map');const top=y/150*bg.offsetHeight;const vh=map.offsetHeight;
-  bg.style.top=Math.min(0,Math.max(vh-bg.offsetHeight,vh*.55-top))+'px';
 }
 
 // ---------- cards ----------
