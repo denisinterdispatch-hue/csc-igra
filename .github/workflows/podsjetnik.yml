@@ -1,0 +1,28 @@
+name: Dnevni podsjetnik (Od rijeke do vrha)
+on:
+  schedule:
+    - cron: '0 16 * * *'   # 17:00 in Sarajevo in winter (18:00 in summer)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Samo prebroji, ne šalji'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save --no-audit --no-fund web-push@3
+      - run: node tools/send-push.mjs
+        env:
+          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          BOT_REFRESH: ${{ secrets.BOT_REFRESH }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}

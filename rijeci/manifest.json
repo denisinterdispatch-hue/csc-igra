@@ -1,0 +1,15 @@
+{
+  "name": "Od rijeke do vrha – CSC kamp",
+  "short_name": "Rijeka do vrha",
+  "description": "Pogodi rijeku i planinu BiH dana i penji se od kampa do vrha.",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123a33",
+  "theme_color": "#123a33",
+  "lang": "bs",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

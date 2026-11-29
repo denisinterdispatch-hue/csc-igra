@@ -10,6 +10,10 @@
 <meta property="og:description" content="Pogodi rijeku i planinu BiH dana i penji se do vrha!">
 <meta property="og:image" content="https://denisinterdispatch-hue.github.io/csc-igra/rijeci/bg.jpg">
 <meta name="theme-color" content="#123a33">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rijeka do vrha">
 <style>
 :root{--g:#2f9e5b;--y:#e0a82e;--x:#5b6670;--ink:#10221d;--paper:#fffaf0;--deep:#123a33;--sky:#cfe9f2}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -44,6 +48,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 .card.p{background:linear-gradient(135deg,#6f8a3a,#3f5a22)}
 .card.solved{filter:saturate(.6);}
 .card .st{position:absolute;top:9px;right:10px;font-size:20px}
+.bellB{display:block;width:100%;margin-top:10px;border:2px dashed #e0a82e;background:#fff6df;color:#10221d;border-radius:14px;padding:10px;font:800 14.5px system-ui,sans-serif}
+.bellB.on{border-style:solid;border-color:#cfd8d3;background:#eef6f2;color:#3d5a50;font-weight:700;font-size:13px}
+.steps{text-align:left;margin:6px 4px;padding-left:22px;font-size:15px;line-height:1.5}
 #next{font-size:12.5px;text-align:center;color:#4a5a55;margin:10px 0 0}
 #next a{color:#13627d;font-weight:700}
 /* ---------- puzzle sheet ---------- */
@@ -109,6 +116,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
       <button class="card r" id="cardR"><span class="st" id="stR"></span><b>🌊 Rijeka dana</b><i id="txR">Pogodi rijeku</i></button>
       <button class="card p" id="cardP"><span class="st" id="stP"></span><b>⛰️ Planina dana</b><i id="txP">Pogodi planinu</i></button>
     </div>
+    <button class="bellB" id="bellBtn" hidden></button>
     <p id="next">Dvije nove riječi svaki dan u ponoć. · <a href="../">🎲 Ne ljuti se – CSC</a></p>
   </div>
 </div>
@@ -135,6 +143,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 </div></div>
 
 <div id="note" role="status"><span class="bell">🔔</span><div><b id="noteT"></b><small id="noteS"></small></div></div>
+<div class="sheet" id="iosS" hidden><div class="panel help">
+  <div class="ph"><b>🔔 Podsjetnik na iPhoneu</b><button class="x" data-close="iosS">✕</button></div>
+  <p>iPhone šalje obavijesti samo igrama dodanim na početni ekran:</p>
+  <ol class="steps"><li>Dolje u Safariju dodirni <b>Dijeli</b> (kvadrat sa strelicom ⬆️)</li><li>Izaberi <b>Dodaj na početni zaslon</b></li><li>Otvori igru s nove ikonice na ekranu</li><li>Dodirni <b>🔔 Uključi podsjetnik</b></li></ol>
+  <button class="btn" data-close="iosS">Razumijem</button>
+</div></div>
 <div id="toast"></div>
 <canvas id="conf"></canvas>
 
@@ -217,7 +231,7 @@ function cards(){D=today();
     $(tx).textContent=r.end?(r.win?`Pogođeno: ${w}`:`Bilo je: ${w}`):(r.g.length?`Pokušaj ${r.g.length+1}/6 · ${[...w].length} slova`:`${[...w].length} slova · Igraj!`);
     $(el).classList.toggle('solved',!!r.end);
   }
-  remind();const a=rec(D,'r').end&&rec(D,'p').end;
+  remind();const a=rec(D,'r').end&&rec(D,'p').end;if(a&&window.PUSH)PUSH.played(D);
   $('next').innerHTML=(a?'Gotovo za danas! Nove riječi za <b id="cd"></b>. · ':'Dvije nove riječi svaki dan u ponoć. · ')+'<a href="../">🎲 Ne ljuti se – CSC</a>';
 }
 setInterval(()=>{const c=$('cd');if(today()!==D){cards();return}if(!c)return;
@@ -317,6 +331,17 @@ function remindNote(){const left=remind();if(!left.length||!$('helpS').hidden)re
   note(left.length===2?'Nisi još odigrao današnje riječi!':`Čeka te još ${name[left[0]]}!`,
     left.length===2?'Rijeka i planina dana čekaju – svaka pogođena = korak bliže vrhu. Dodirni za igru.':'Pogodi je i popni se još jedan korak. Dodirni za igru.',6500,()=>open(left[0]));}
 
+// ---------- daily push reminder ----------
+async function bell(){const b=$('bellBtn');if(!window.PUSH)return;let st='unsupported';try{st=await PUSH.status()}catch(e){}
+  b.hidden=st==='unsupported';b.classList.toggle('on',st==='on');
+  b.textContent={off:'🔔 Uključi podsjetnik – svaki dan u 17 h',on:'✅ Podsjetnik je uključen · dodirni da isključiš',denied:'🔕 Obavijesti su blokirane u postavkama preglednika','ios-install':'🔔 Uključi podsjetnik (iPhone)'}[st]||'';
+  b.onclick=async()=>{if(st==='ios-install'){$('iosS').hidden=false;return}
+    if(st==='denied'){toast('Dozvoli obavijesti za ovu stranicu u postavkama preglednika',3000);return}
+    b.disabled=true;try{const r=st==='on'?await PUSH.disable():await PUSH.enable(rec(D,'r').end&&rec(D,'p').end?D:'');
+      toast(r==='on'?'🔔 Podsjetnik uključen! Javimo se sutra.':r==='denied'?'Obavijesti su odbijene':'Podsjetnik isključen',2400);}
+    catch(e){toast('Nije uspjelo – pokušaj ponovo',2400)}b.disabled=false;bell();};}
+addEventListener('push-ready',bell);
+
 // ---------- confetti ----------
 function confetti(n){const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
   const P=[...Array(n)].map(()=>({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:['#2f9e5b','#e0a82e','#1f8fb3','#e4572e','#fffaf0'][Math.random()*5|0],r:Math.random()*6+3,a:Math.random()*6}));
@@ -329,9 +354,10 @@ $('help').onclick=()=>$('helpS').hidden=false;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true;localStorage.setItem(KEY+'h','1');setTimeout(remindNote,500)});
 addEventListener('resize',placeHiker);
 $('bgimg')?.addEventListener('load',placeHiker);
-cards();drawTrail();setTimeout(remindNote,1200);
+cards();drawTrail();setTimeout(remindNote,1200);if(window.PUSH)bell();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(today()!==D)cards();setTimeout(remindNote,600)}});
 if(!localStorage.getItem(KEY+'h'))$('helpS').hidden=false;
 </script>
+<script type="module" src="push.js"></script>
 </body>
 </html>
