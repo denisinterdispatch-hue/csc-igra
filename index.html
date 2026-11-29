@@ -707,5 +707,15 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 </script>
 <script type="module" src="online.js"></script>
 
+<script>
+/* reminder for the word game (same origin localStorage) */
+(function(){try{const a=document.querySelector('a[href="rijeci/"]');if(!a)return;
+ const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sarajevo'}).format(new Date());
+ const db=JSON.parse(localStorage.getItem('cscUspon1')||'{"days":{}}'),t=db.days[d]||{};
+ const left=['r','p'].filter(c=>!(t[c]&&t[c].end)).length;if(!left)return;
+ const st=document.createElement('style');st.textContent='@keyframes rwPulse{50%{transform:scale(1.1)}}.rwBadge{background:#e4572e;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900;margin-left:6px;animation:rwPulse 1.4s infinite}';document.head.appendChild(st);
+ const b=document.createElement('span');b.className='rwBadge';b.textContent='🔔 '+left+' nova';a.appendChild(b);
+}catch(e){}})();
+</script>
 </body>
 </html>

@@ -71,6 +71,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 .k{flex:1;max-width:42px;height:50px;border:0;border-radius:7px;background:#dfe5e1;font:700 16px system-ui,sans-serif;color:var(--ink);padding:0}
 .k.w{max-width:64px;flex:1.5;font-size:13px}
 .k.g{background:var(--g);color:#fff}.k.y{background:var(--y);color:#fff}.k.x{background:var(--x);color:#fff}
+.zoom{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+#plus{position:absolute;z-index:6;font:900 22px system-ui,sans-serif;color:#fff;background:#2f9e5b;border:3px solid #fffaf0;border-radius:999px;padding:4px 12px;transform:translate(-50%,-150%);box-shadow:0 6px 16px #0007;pointer-events:none;animation:plus 2.2s ease-out forwards}
+@keyframes plus{0%{opacity:0;transform:translate(-50%,-60%) scale(.6)}15%{opacity:1;transform:translate(-50%,-150%) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-260%)}}
+#note{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:25;display:flex;gap:10px;align-items:center;background:#fffaf0;color:#10221d;border-radius:16px;padding:11px 12px;box-shadow:0 10px 28px #0008;border-left:6px solid #e4572e;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);cursor:pointer;max-width:520px;margin:auto}
+#note.on{transform:none}
+#note b{display:block;font-size:15px}#note small{font-size:13px;color:#4a5a55}
+#note .bell{font-size:26px;animation:ring 1s ease-in-out 2}
+@keyframes ring{20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
+.card .new{position:absolute;top:-6px;right:-4px;background:#e4572e;color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:3px 7px;border:2px solid #fffaf0;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
 #toast{position:fixed;top:18%;left:50%;transform:translateX(-50%);background:#10221d;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:86%}
 #toast.on{opacity:1}
 .res{text-align:center;padding:4px 8px 8px}
@@ -124,6 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
   <button class="btn" data-close="helpS">Kreni!</button>
 </div></div>
 
+<div id="note" role="status"><span class="bell">🔔</span><div><b id="noteT"></b><small id="noteS"></small></div></div>
 <div id="toast"></div>
 <canvas id="conf"></canvas>
 
@@ -206,7 +217,7 @@ function cards(){D=today();
     $(tx).textContent=r.end?(r.win?`Pogođeno: ${w}`:`Bilo je: ${w}`):(r.g.length?`Pokušaj ${r.g.length+1}/6 · ${[...w].length} slova`:`${[...w].length} slova · Igraj!`);
     $(el).classList.toggle('solved',!!r.end);
   }
-  const a=rec(D,'r').end&&rec(D,'p').end;
+  remind();const a=rec(D,'r').end&&rec(D,'p').end;
   $('next').innerHTML=(a?'Gotovo za danas! Nove riječi za <b id="cd"></b>. · ':'Dvije nove riječi svaki dan u ponoć. · ')+'<a href="../">🎲 Ne ljuti se – CSC</a>';
 }
 setInterval(()=>{const c=$('cd');if(today()!==D){cards();return}if(!c)return;
@@ -248,7 +259,7 @@ function press(k){if(!cur||cur.r.end)return;const n=cur.ans.length;
     const g=cur.typed.join('');cur.r.g.push(g);cur.typed=[];const win=g===cur.ans.join('');
     if(win||cur.r.g.length>=TRIES){cur.r.end=1;cur.r.win=win?1:0;if(win)DB.steps++;}
     save();renderBoard(true);renderKb();renderClue();
-    if(cur.r.end)setTimeout(()=>{$('play').hidden=true;showResult(true)},cur.ans.length*120+700);
+    if(cur.r.end)setTimeout(()=>{$('play').hidden=true;if(cur.r.win)climb(()=>showResult(true));else showResult(true)},cur.ans.length*120+900);
     else if(cur.r.g.length===2||cur.r.g.length===4)toast('🔤 Nova pomoć – pogledaj gore');
     return}
   if(cur.typed.length<n){cur.typed.push(k);renderBoard();}
@@ -269,10 +280,42 @@ function showResult(fresh){const r=cur.r,w=cur.ans.join(''),cat=cur.c==='r'?'Rij
   $('shareB').onclick=()=>{const t=`Od rijeke do vrha – CSC kamp\n${cat} dana ${r.win?r.g.length:'X'}/6\n${grid(r,cur.ans)}\n⛰️ ${DB.steps%TOTAL||(DB.steps?TOTAL:0)}/${TOTAL}\n${location.href.split('?')[0]}`;
     if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard.writeText(t).then(()=>toast('Kopirano ✔'));};
   $('okB').onclick=()=>{$('result').hidden=true;cards();const o=other();if(o)open(o);};
-  if(fresh&&r.win){setTimeout(()=>{drawTrail();const h=$('hiker');h.classList.remove('hop');void h.offsetWidth;h.classList.add('hop');},150);confetti(summit?220:90);}
+  if(fresh&&r.win)confetti(summit?220:90);
   cards();
 }
 function other(){const o=cur.c==='r'?'p':'r';return rec(D,o).end?null:o;}
+
+// ---------- climb animation ----------
+function climb(done){
+  const to=DB.steps%TOTAL||TOTAL,from=to-1,bg=$('bg'),hk=$('hiker'),map=$('map');
+  const[x0,y0]=along(from/TOTAL);
+  bg.classList.add('zoom');bg.style.transformOrigin=`${x0}% ${y0/1.5}%`;bg.style.transform='translateX(-50%) scale(1.9)';
+  hk.style.transition='none';
+  setTimeout(()=>{const t0=performance.now(),D=1800;
+    (function step(now){const k=Math.min(1,(now-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const[x,y]=along((from+e)/TOTAL);hk.style.left=x+'%';hk.style.top=(y/1.5)+'%';bg.style.transformOrigin=`${x}% ${y/1.5}%`;
+      if(k<1)requestAnimationFrame(step);else{
+        drawTrail();hk.classList.remove('hop');void hk.offsetWidth;hk.classList.add('hop');
+        const p=document.createElement('div');p.id='plus';p.textContent=to===TOTAL?'🏔️ VRH!':'+1 ⬆️';
+        const r=hk.getBoundingClientRect(),m=map.getBoundingClientRect();p.style.left=(r.left+r.width/2-m.left)+'px';p.style.top=(r.top-m.top)+'px';map.appendChild(p);
+        if(navigator.vibrate)navigator.vibrate([60,40,60]);
+        setTimeout(()=>{p.remove();bg.style.transform='';hk.style.transition='';setTimeout(()=>{bg.classList.remove('zoom');done()},700)},1600);}
+    })(t0);},900);
+}
+
+// ---------- reminders (in-app notifications) ----------
+function remind(){const left=['r','p'].filter(c=>!rec(D,c).end);
+  document.title=(left.length?`(${left.length}) `:'')+'Od rijeke do vrha – CSC kamp';
+  if(navigator.setAppBadge)(left.length?navigator.setAppBadge(left.length):navigator.clearAppBadge()).catch(()=>{});
+  for(const c of ['r','p']){const card=$(c==='r'?'cardR':'cardP');let b=card.querySelector('.new');
+    if(!rec(D,c).end&&!b){b=document.createElement('span');b.className='new';b.textContent='NOVO';card.appendChild(b);}else if(rec(D,c).end&&b)b.remove();}
+  return left;}
+function note(t,s,ms=5000,onTap){const n=$('note');$('noteT').textContent=t;$('noteS').textContent=s;n.onclick=()=>{n.classList.remove('on');onTap&&onTap()};
+  n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),ms);}
+function remindNote(){const left=remind();if(!left.length||!$('helpS').hidden)return;
+  const name={r:'🌊 Rijeka dana',p:'⛰️ Planina dana'};
+  note(left.length===2?'Nisi još odigrao današnje riječi!':`Čeka te još ${name[left[0]]}!`,
+    left.length===2?'Rijeka i planina dana čekaju – svaka pogođena = korak bliže vrhu. Dodirni za igru.':'Pogodi je i popni se još jedan korak. Dodirni za igru.',6500,()=>open(left[0]));}
 
 // ---------- confetti ----------
 function confetti(n){const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
@@ -283,10 +326,11 @@ function confetti(n){const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c
 // ---------- wiring ----------
 $('cardR').onclick=()=>open('r');$('cardP').onclick=()=>open('p');
 $('help').onclick=()=>$('helpS').hidden=false;
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true;localStorage.setItem(KEY+'h','1')});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{$(b.dataset.close).hidden=true;localStorage.setItem(KEY+'h','1');setTimeout(remindNote,500)});
 addEventListener('resize',placeHiker);
 $('bgimg')?.addEventListener('load',placeHiker);
-cards();drawTrail();
+cards();drawTrail();setTimeout(remindNote,1200);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(today()!==D)cards();setTimeout(remindNote,600)}});
 if(!localStorage.getItem(KEY+'h'))$('helpS').hidden=false;
 </script>
 </body>
