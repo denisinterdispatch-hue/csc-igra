@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Statistika igara</title>
+<style>
+:root{--bg:#0b1630;--card:#14213f;--ink:#f5efe0;--q:#aab3c8;--acc:#ffc824;--line:#26345a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0;font-size:28px}
+.sub{color:var(--q);margin:4px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px}
+.card h2{margin:0 0 8px;font-size:16px;color:var(--acc)}
+.big{font-size:32px;font-weight:800;line-height:1}
+.lbl{color:var(--q);font-size:13px;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;font-size:14px;color:var(--q)}
+.row b{color:var(--ink)}
+h3{margin:28px 0 10px;font-size:18px}
+.tw{overflow-x:auto;background:var(--card);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--q);font-weight:600}
+tr.tot td{font-weight:800;border-bottom:0}
+.note{color:var(--q);font-size:13px;margin-top:12px}
+button{background:var(--acc);color:#0b1630;border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+#err{color:#ff8a80}
+</style>
+</head>
+<body>
+<main>
+<h1>Statistika igara</h1>
+<p class="sub" id="sub">Učitavam…</p>
+<div class="grid" id="cards"></div>
+<h3>Partije po danima (zadnjih 14 dana)</h3>
+<div class="tw"><table id="days"></table></div>
+<p class="note">Partija = jedna započeta igra. Uređaj = jedan mobitel ili računar (anonimno, bez imena). Od rijeke do vrha broji jednu partiju po zagonetki dnevno. Demokratija broji svaki započeti kviz, spajanje ili „tačno/netačno“. Online partiju Čovječe broji svaki igrač na svom mobitelu.</p>
+<p id="err"></p>
+<button id="ref" type="button">Osvježi</button>
+</main>
+<script>
+const DB='https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/';
+const G=[['cov','Čovječe, ne ljuti se'],['rij','Od rijeke do vrha'],['dem','Demokratija'],['brz','Brzinac']];
+const $=id=>document.getElementById(id);
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{const[y,m,d]=s.split('-');return Number(d)+'. '+Number(m)+'.'};
+const n=x=>x.toLocaleString('bs-BA');
+async function get(p){const r=await fetch(DB+p+'.json',{cache:'no-store'});if(!r.ok)throw new Error(p+': '+r.status);return (await r.json())||{}}
+async function load(){
+  $('err').textContent='';
+  try{
+    const [st,dem]=await Promise.all([get('stats'),get('dlp/best').catch(()=>({}))]);
+    const ev=Object.values(st).filter(e=>e&&e.g&&e.ts&&e.m!=='test');
+    const now=Date.now(),wk=now-7*864e5;
+    const first=ev.length?Math.min(...ev.map(e=>e.ts)):null;
+    $('sub').textContent=ev.length?'Bilježi se od '+fmt(day(first))+new Date(first).getFullYear()+'. · ukupno '+n(ev.length)+' partija na '+n(new Set(ev.map(e=>e.d)).size)+' uređaja':'Još nema zapisanih partija. Brojač radi od danas – odigraj jednu igru pa osvježi.';
+    $('cards').innerHTML=G.map(([k,name])=>{
+      const e=ev.filter(x=>x.g===k),w=e.filter(x=>x.ts>=wk);
+      let extra='';
+      if(k==='cov'){const on=e.filter(x=>x.m==='online').length;extra=`<div class="row"><span>Online</span><b>${n(on)}</b></div><div class="row"><span>Na jednom uređaju</span><b>${n(e.length-on)}</b></div>`}
+      if(k==='dem'){extra=`<div class="row"><span>Učenika na rang listi</span><b>${n(Object.keys(dem).length)}</b></div>`}
+      return `<section class="card"><h2>${name}</h2><div class="big">${n(e.length)}</div><div class="lbl">partija ukupno</div>
+        <div class="row"><span>Zadnjih 7 dana</span><b>${n(w.length)}</b></div>
+        <div class="row"><span>Različitih uređaja</span><b>${n(new Set(e.map(x=>x.d)).size)}</b></div>${extra}</section>`}).join('');
+    const days=[];for(let i=13;i>=0;i--)days.push(day(now-i*864e5));
+    const cnt={};ev.forEach(e=>{const k=day(e.ts)+'|'+e.g;cnt[k]=(cnt[k]||0)+1});
+    let h='<tr><th>Dan</th>'+G.map(g=>'<th>'+g[1].split(',')[0]+'</th>').join('')+'<th>Ukupno</th></tr>';
+    const tot=G.map(()=>0);
+    days.slice().reverse().forEach(d=>{let s=0;h+='<tr><td>'+fmt(d)+'</td>'+G.map((g,i)=>{const v=cnt[d+'|'+g[0]]||0;s+=v;tot[i]+=v;return '<td>'+(v||'·')+'</td>'}).join('')+'<td><b>'+(s||'·')+'</b></td></tr>'});
+    h+='<tr class="tot"><td>14 dana</td>'+tot.map(v=>'<td>'+n(v)+'</td>').join('')+'<td>'+n(tot.reduce((a,b)=>a+b,0))+'</td></tr>';
+    $('days').innerHTML=h;
+  }catch(e){$('err').textContent='Greška pri učitavanju: '+e.message}
+}
+$('ref').addEventListener('click',load);load();
+</script>
+</body>
+</html>
