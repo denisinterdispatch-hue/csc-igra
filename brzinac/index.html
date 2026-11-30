@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brzinac – 60 sekundi | CSC kamp</title>
+<meta property="og:title" content="Brzinac – 60 sekundi">
+<meta property="og:description" content="Ko je najbrža glava u školi? 60 sekundi, emoji zagonetke, brza matematika, tačno/netačno. 3 pokušaja dnevno – uđi na rang listu!">
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#0d0b1f;--bg2:#17143a;--card:#221d52;--line:#3a3380;--txt:#f6f3ff;--mut:#a9a3d6;--pk:#ff3d8b;--yl:#ffd23f;--gr:#3dffa0;--rd:#ff5a5a;--bl:#5ac8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;padding:max(10px,env(safe-area-inset-top)) 14px 24px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 15% 10%,#ff3d8b33,transparent 40%),radial-gradient(circle at 90% 30%,#5ac8ff2e,transparent 40%),radial-gradient(circle at 50% 100%,#ffd23f22,transparent 45%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+[hidden]{display:none!important}
+.wrap{max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--txt);font-weight:800;font-size:14px}
+.brand img{width:34px;height:34px}
+.authLine{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.authLine b{color:var(--txt)}
+.loginBtn{padding:8px 14px;border-radius:999px;background:var(--yl);color:#1a1300;font-weight:800;font-size:14px}
+.link{color:var(--yl);text-decoration:underline;font-size:13px;padding:4px}
+h1{font-size:clamp(44px,13vw,68px);line-height:.9;font-weight:900;letter-spacing:-1px;text-align:center;margin:16px 0 6px;background:linear-gradient(90deg,var(--yl),var(--pk),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;transform:rotate(-2deg)}
+.sub{text-align:center;color:var(--mut);font-size:16px;line-height:1.4;margin-bottom:16px}
+.sub b{color:var(--txt)}
+.big{display:block;width:100%;padding:18px;border-radius:18px;font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--pk),#ff7a3d);box-shadow:0 6px 0 #a3134f,0 14px 30px #ff3d8b55;margin:8px 0 14px;transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a3134f}
+.big:disabled{filter:grayscale(.8) brightness(.7);box-shadow:none}
+.ghost{display:block;width:100%;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);font-weight:700;font-size:16px;margin-bottom:10px;text-align:center;text-decoration:none;color:var(--txt)}
+.plays{display:flex;justify-content:center;gap:8px;margin:4px 0 2px;font-size:28px}
+.plays span{filter:drop-shadow(0 0 6px #ffd23f88)}
+.plays span.off{filter:grayscale(1) opacity(.3)}
+.playsTxt{text-align:center;color:var(--mut);font-size:14px}
+.how{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.35;color:var(--mut)}
+.how b{display:block;color:var(--txt);font-size:15px;margin-bottom:3px}
+.guest{background:#3a2a17;border:1px solid var(--yl);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.4;margin:6px 0 12px}
+.guest button{color:var(--yl);text-decoration:underline;font-weight:800}
+/* game */
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:900;margin-bottom:8px}
+.hud .sc{font-size:26px}
+.hud .cb{font-size:15px;padding:4px 10px;border-radius:999px;background:var(--card);color:var(--yl);transition:transform .15s}
+.hud .cb.hot{background:var(--pk);color:#fff;transform:scale(1.12)}
+.hud .tm{font-size:26px;min-width:60px;text-align:right}
+.hud .tm.low{color:var(--rd);animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.15)}}
+.bar{height:8px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--yl),var(--rd));transform-origin:left;transition:transform .2s linear}
+.qcard{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 16px;min-height:170px;display:grid;place-items:center;text-align:center;margin-bottom:14px}
+.qtype{position:absolute;top:10px;left:14px;font-size:12px;font-weight:800;letter-spacing:.8px;color:var(--bl);text-transform:uppercase}
+.q{font-size:22px;font-weight:800;line-height:1.3}
+.q.emo{font-size:54px;letter-spacing:4px}
+.q.math{font-size:46px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{min-height:76px;padding:10px;border-radius:16px;background:var(--bg2);border:2px solid var(--line);font-weight:800;font-size:17px;line-height:1.2;transition:transform .06s}
+.ans button:active{transform:scale(.96)}
+.ans.tf button{min-height:96px;font-size:24px}
+.ans button.ok{background:#14703f;border-color:var(--gr)}
+.ans button.no{background:#7a1a2b;border-color:var(--rd);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.meme{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4) rotate(-8deg);opacity:0;pointer-events:none;z-index:40;font-size:clamp(28px,9vw,44px);font-weight:900;text-align:center;white-space:nowrap;text-shadow:0 4px 0 #000,0 0 20px #000;-webkit-text-stroke:1.5px #000}
+.meme.on{animation:meme .75s ease-out}
+@keyframes meme{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}70%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1) rotate(-2deg)}}
+.pts{position:fixed;left:50%;top:52%;transform:translateX(-50%);font-weight:900;font-size:26px;color:var(--gr);opacity:0;pointer-events:none;z-index:41}
+.pts.on{animation:pts .7s ease-out}
+.pts.neg{color:var(--rd)}
+@keyframes pts{0%{opacity:0;transform:translate(-50%,10px)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-40px)}}
+.go{position:fixed;inset:0;display:grid;place-items:center;font-size:120px;font-weight:900;z-index:45;background:#0d0b1fcc;pointer-events:none}
+/* end */
+.end{text-align:center}
+.end .rank{font-size:58px;margin-top:10px}
+.end .rt{font-size:28px;font-weight:900;margin:4px 0}
+.end .fs{font-size:64px;font-weight:900;color:var(--yl);line-height:1}
+.end .lbl{color:var(--mut);font-size:14px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 14px}
+.stats div{background:var(--card);border-radius:14px;padding:10px 4px;font-size:12.5px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--txt)}
+.saveMsg{min-height:1.3em;color:var(--gr);font-weight:700;margin-bottom:12px;font-size:15px}
+/* board */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 12px;background:var(--bg2);padding:4px;border-radius:12px}
+.tabs button{padding:10px;border-radius:9px;font-weight:800;color:var(--mut)}
+.tabs button.on{background:var(--card);color:var(--txt)}
+.lb{list-style:none;display:grid;gap:6px;margin-bottom:14px}
+.lb li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:11px 14px;font-size:16px}
+.lb li .p{width:34px;font-weight:900;color:var(--mut)}
+.lb li .n{flex:1;font-weight:700}
+.lb li .s{font-weight:900;color:var(--yl)}
+.lb li.me{outline:2px solid var(--yl)}
+.lb li:nth-child(1) .p{font-size:22px}.lb li:nth-child(2) .p{font-size:20px}.lb li:nth-child(3) .p{font-size:19px}
+.empty{text-align:center;color:var(--mut);padding:20px}
+/* modal */
+.modal{position:fixed;inset:0;background:#050414cc;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.box{position:relative;width:100%;max-width:420px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h2{font-size:22px;margin-bottom:6px}
+.box .x{position:absolute;right:12px;top:10px;font-size:18px;color:var(--mut);padding:6px}
+.box label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.box input:not([type=checkbox]){display:block;width:100%;margin-top:5px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--txt);font-size:16px;outline:none}
+.box .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .chk{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.box .chk input{margin-top:3px;width:18px;height:18px}
+.box .tabs{margin-top:10px}
+.small{font-size:13.5px;color:var(--mut);line-height:1.4}
+.formMsg{margin-top:10px;font-size:14px;min-height:1em}
+.formMsg.err{color:#ff8f92}.formMsg.ok{color:#7be0a8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--card);border:1px solid var(--yl);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:16px;line-height:1.5}
+.foot a{color:var(--yl)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="../"><img src="../csc_logo.png" alt="CSC">Igre CSC</a>
+  <div class="authLine" id="authLine"><span class="small">…</span></div>
+</header>
+
+<!-- ===== HOME ===== -->
+<section id="home">
+  <h1>BRZINAC</h1>
+  <p class="sub">⏱️ <b>60 sekundi.</b> Što brže, to više bodova.<br>Ko je najbrža glava u školi? 🧠⚡</p>
+  <div class="plays" id="playsIcons"></div>
+  <p class="playsTxt" id="playsTxt">…</p>
+  <button class="big" id="startBtn">▶ IGRAJ</button>
+  <div class="guest" id="guestBox" hidden>Igraš kao gost – rezultat se ne upisuje na rang listu. <button type="button" id="guestLogin">Prijavi se</button> i takmiči se s drugima! 🏆</div>
+  <button class="ghost" id="boardBtn">🏆 Rang lista</button>
+  <div class="how">
+    <div><b>😂 Emoji zagonetke</b>Pogodi pojam, film ili izreku iz emojija.</div>
+    <div><b>➗ Brza matematika</b>Računaj brže od kalkulatora.</div>
+    <div><b>✅ Tačno ili ❌</b>Znaš li BiH i svijet?</div>
+    <div><b>🕵️ Nađi uljeza</b>Koji ne pripada ostalima?</div>
+  </div>
+  <p class="small" style="text-align:center">Tačan odgovor = 100 + bonus za brzinu (do 100).<br>Niz tačnih = COMBO do x2 🔥 · Greška = −50 i combo pada.<br><b>3 pokušaja dnevno</b> – računa se tvoj najbolji rezultat.</p>
+  <p class="foot"><a href="../">Ne ljuti se</a> · <a href="../rijeci/">Od rijeke do vrha</a> · Agencija VK × Children's Summer Camp</p>
+</section>
+
+<!-- ===== GAME ===== -->
+<section id="game" hidden>
+  <div class="hud"><span class="sc" id="score">0</span><span class="cb" id="combo">x1</span><span class="tm" id="timer">60</span></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div class="qcard"><span class="qtype" id="qtype"></span><div class="q" id="q"></div></div>
+  <div class="ans" id="ans"></div>
+</section>
+
+<!-- ===== END ===== -->
+<section id="end" class="end" hidden>
+  <div class="rank" id="rIcon"></div>
+  <div class="rt" id="rTitle"></div>
+  <div class="fs" id="fScore">0</div>
+  <div class="lbl">bodova</div>
+  <div class="stats">
+    <div><b id="stOk">0</b>tačnih</div>
+    <div><b id="stSpd">0</b>sek. prosjek</div>
+    <div><b id="stCb">0</b>najduži niz</div>
+  </div>
+  <p class="saveMsg" id="saveMsg"></p>
+  <button class="big" id="againBtn">↻ Igraj opet</button>
+  <button class="ghost" id="shareBtn">📲 Izazovi društvo</button>
+  <button class="ghost" id="boardBtn2">🏆 Rang lista</button>
+  <button class="ghost" id="homeBtn">← Početna</button>
+</section>
+
+<!-- ===== BOARD ===== -->
+<section id="board" hidden>
+  <h1 style="font-size:44px">🏆 TOP</h1>
+  <div class="tabs"><button id="tbToday" class="on">Danas</button><button id="tbAll">Najbolji ikad</button></div>
+  <ol class="lb" id="lb"></ol>
+  <button class="ghost" id="backBtn">← Nazad</button>
+</section>
+</div>
+
+<div class="meme" id="meme"></div>
+<div class="pts" id="pts"></div>
+<div class="go" id="go" hidden></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="loginModal" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <button type="button" class="x" id="lgClose" aria-label="Zatvori">✕</button>
+    <h2>Prijava za rang listu</h2>
+    <p class="small">Isti račun kao u igri „Ne ljuti se“ i „Demokratija“. Prvi put? Napravi račun.</p>
+    <div class="tabs"><button type="button" id="lgNewTab">Novi račun</button><button type="button" id="lgOldTab">Već imam račun</button></div>
+    <div class="row lgNewOnly"><label>Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label><label>Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label></div>
+    <label>Email<input id="lgEmail" type="email" autocomplete="email" inputmode="email"></label>
+    <label>Lozinka (bar 6 znakova)<input id="lgPass" type="password"></label>
+    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena i bodovi prikazuju na rang listi.</label>
+    <button class="big" id="lgSend" type="submit" style="font-size:18px;padding:14px">Registruj se</button>
+    <button type="button" class="link" id="lgForgot" hidden>Zaboravio/la sam lozinku</button>
+    <p class="formMsg" id="lgMsg"></p>
+  </form>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+window.toast=toast;
+
+/* ---------- pitanja ---------- */
+// emoji: [emoji, tačan odgovor, grupa] – pogrešni odgovori se biraju iz iste grupe
+const EMO=[
+ ['⏰💰','Vrijeme je novac','i'],['🐟🤐','Šuti kao riba','i'],['🐘🧠','Pamti kao slon','i'],['🐢🏁','Polako, ali sigurno','i'],
+ ['🍎🌳⬇️','Jabuka ne pada daleko od stabla','i'],['🔥💨','Nema dima bez vatre','i'],['🐦✋🌳🐦🐦','Bolje vrabac u ruci nego golub na grani','i'],['🌧️☂️','Kiša k\'o iz kabla','i'],
+ ['🦁👑','Kralj lavova','f'],['🚢🧊💔','Titanik','f'],['🧙⚡👓','Harry Potter','f'],['🦖🏝️','Jurski park','f'],['🐠🔎','Potraga za Nemom','f'],['❄️👸⛄','Snježno kraljevstvo','f'],['🕷️🧑‍🦱','Spider-Man','f'],['🏠🎈🎈👴','Up – Do neba','f'],
+ ['🎂🕯️🎉','Rođendan','p'],['🏔️🥾🎒','Planinarenje','p'],['🚣🌊💦','Rafting','p'],['⛺🔥🌲','Kampovanje','p'],['📱🧟','Ovisnost o mobitelu','p'],['🌍🌡️📈','Globalno zagrijavanje','p'],['📚😴','Dosadan čas','p'],['🧑‍🏫📝😱','Kontrolni','p'],['☕🌅','Jutarnja kafa','p'],['⚽🥅🎉','Gol','p'],['🍕🇮🇹','Italija','p'],['🗼🥐','Pariz','p'],['🏹🎯','Pogodak u centar','p'],['🌉🏞️💧','Stari most','p'],
+];
+const TF=[
+ ['Sarajevo je glavni grad BiH',1],['Una teče kroz Bihać',1],['Velika Kladuša je u Unsko-sanskom kantonu',1],['Maglić je najviši vrh BiH',1],['Neretva teče kroz Mostar',1],['Banja Luka leži na Vrbasu',1],['Jajce je poznato po vodopadu Plive',1],['Bosna i Hercegovina ima izlaz na more',1],
+ ['Pauk ima 6 nogu',0],['Kit je riba',0],['Mjesec ima svoju svjetlost',0],['1 kilometar ima 100 metara',0],['Sunce je planeta',0],['Pingvini žive na Sjevernom polu',0],['Voda se ledi na 10 °C',0],['Trougao ima 4 ugla',0],
+ ['Mount Everest je najviši vrh svijeta',1],['Srce pumpa krv',1],['Hobotnica ima 8 krakova',1],['Godina ima 365 dana (osim prestupne)',1],['Zagreb je glavni grad Slovenije',0],['Dunav teče kroz Beč',1],['Krokodil je sisar',0],['Zvuk putuje brže od svjetlosti',0],
+ ['Šišmiš je sisar',1],['Mars se zove Crvena planeta',1],['Drina je granica između BiH i Srbije',1],['Plitvička jezera su u BiH',0],['Rimski broj X je 10',1],['Kvadrat ima sve stranice jednake',1],
+];
+const ODD=[
+ [['Una','Sana','Drina','Kozara'],'Kozara'],[['Pas','Mačka','Krava','Orao'],'Orao'],[['Jabuka','Kruška','Šljiva','Mrkva'],'Mrkva'],[['Bihać','Cazin','Kladuša','Zagreb'],'Zagreb'],
+ [['Crvena','Plava','Zelena','Kocka'],'Kocka'],[['Gitara','Violina','Bubanj','Lopta'],'Lopta'],[['Merkur','Venera','Mjesec','Mars'],'Mjesec'],[['Fudbal','Košarka','Šah','Rukomet'],'Šah'],
+ [['Ponedjeljak','Srijeda','Maj','Petak'],'Maj'],[['2','4','7','8'],'7'],[['Maglić','Vlašić','Bjelašnica','Neretva'],'Neretva'],[['Instagram','TikTok','Snapchat','Excel'],'Excel'],
+ [['Kit','Delfin','Ajkula','Foka'],'Ajkula'],[['Hidrogen','Kiseonik','Željezo','Pizza'],'Pizza'],[['Pariz','Rim','Berlin','Italija'],'Italija'],[['Trougao','Krug','Kvadrat','Kocka'],'Kocka'],
+];
+function mathQ(){
+  const t=rnd(4);let a,b,r,txt;
+  if(t===0){a=11+rnd(60);b=5+rnd(40);r=a+b;txt=a+' + '+b}
+  else if(t===1){a=30+rnd(70);b=5+rnd(a-10);r=a-b;txt=a+' − '+b}
+  else if(t===2){a=2+rnd(11);b=2+rnd(10);r=a*b;txt=a+' × '+b}
+  else{b=2+rnd(9);r=2+rnd(10);a=b*r;txt=a+' : '+b}
+  const opts=new Set([r]);
+  const near=[r+1,r-1,r+2,r-2,r+10,r-10,r+b,r-b].filter(x=>x>=0&&x!==r);
+  while(opts.size<4)opts.add(near.length?near.splice(rnd(near.length),1)[0]:r+opts.size*3);
+  return{type:'Brza matematika',q:txt+' = ?',cls:'math',opts:shuf([...opts].map(String)),ans:String(r)};
+}
+let used;
+function pick(bank,key){for(let i=0;i<30;i++){const x=bank[rnd(bank.length)];if(!used.has(key+x[0]+x[1])){used.add(key+x[0]+x[1]);return x}}return bank[rnd(bank.length)]}
+function emoQ(){const e=pick(EMO,'e');const pool=shuf(EMO.filter(x=>x[2]===e[2]&&x[1]!==e[1])).slice(0,3).map(x=>x[1]);return{type:'Emoji zagonetka',q:e[0],cls:'emo',opts:shuf([e[1],...pool]),ans:e[1]}}
+function tfQ(){const x=pick(TF,'t');return{type:'Tačno ili netačno?',q:x[0],cls:'',opts:['✅ Tačno','❌ Netačno'],ans:x[1]?'✅ Tačno':'❌ Netačno',tf:1}}
+function oddQ(){const x=pick(ODD,'o');return{type:'Nađi uljeza',q:'Koji ne pripada? 🕵️',cls:'',opts:shuf(x[0]),ans:x[1]}}
+function nextQ(){const r=Math.random();return r<.34?emoQ():r<.58?mathQ():r<.82?tfQ():oddQ()}
+
+/* ---------- memovi ---------- */
+const GOOD=['🔥 MAŠINA!','😎 SIGMA POTEZ','🧠 200 IQ','🚀 BRŽE OD WI-FI-JA','💯 ČISTA PETICA','🐐 GOAT','⚡ MUNJA!','🤓 PROFA BI BIO PONOSAN'];
+const BAD=['💀 BRATEE...','🤡 UPS','😭 PROFA VIDI SVE','🗿 OZBILJNO?','🫠 MOZAK SE TOPI','🙈 NISAM VIDIO','📉 NE TO'];
+const RANKS=[[0,'🐌','Puž na Wi-Fi-ju'],[1500,'🥔','Krompir u pokušaju'],[3500,'🙂','Solidan đak'],[6000,'😎','Faca razreda'],[9000,'🔥','Mašina'],[12000,'🧠','Genije hodnika'],[15500,'👑','LEGENDA ŠKOLE']];
+function meme(t,good){const m=$('meme');m.textContent=t;m.style.color=good?'#3dffa0':'#ff5a5a';m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}
+function ptsFx(t,neg){const p=$('pts');p.textContent=t;p.classList.toggle('neg',!!neg);p.classList.remove('on');void p.offsetWidth;p.classList.add('on')}
+let AC=null;function beep(f,d,ty){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
+/* ---------- igra ---------- */
+const DUR=60;
+let G=null;
+function show(id){['home','game','end','board'].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+async function refreshHome(){
+  const B=window.BRZ;$('guestBox').hidden=!B||B.ready();
+  if(!B){$('playsTxt').textContent='Učitavam…';return}
+  const left=await B.playsLeft();
+  $('playsIcons').innerHTML=Array.from({length:B.PER_DAY},(_,i)=>'<span class="'+(i<left?'':'off')+'">⚡</span>').join('');
+  $('playsTxt').textContent=left>0?'Danas ti je ostalo još '+left+' od '+B.PER_DAY+' pokušaja':'Potrošio/la si sva 3 pokušaja za danas – vrati se sutra! 🌙';
+  $('startBtn').disabled=left<=0;$('againBtn').disabled=left<=0;
+  $('againBtn').textContent=left>0?'↻ Igraj opet ('+left+' preostalo)':'Sutra opet 🌙';
+}
+async function start(){
+  const B=window.BRZ;if(!B)return;
+  $('startBtn').disabled=$('againBtn').disabled=true;
+  if(!await B.usePlay()){toast('Danas su potrošena sva 3 pokušaja 🌙');refreshHome();return}
+  G={score:0,combo:0,best:0,ok:0,n:0,tsum:0,end:0,q:null,shown:0,lock:false};used=new Set();
+  show('game');$('score').textContent='0';$('combo').textContent='x1';$('combo').classList.remove('hot');$('timer').textContent=DUR;$('timer').classList.remove('low');$('tbar').style.transform='scaleX(1)';
+  $('ans').innerHTML='';$('q').textContent='';$('qtype').textContent='';
+  const go=$('go');go.hidden=false;
+  for(const t of ['3','2','1','KRENI!']){go.textContent=t;beep(t==='KRENI!'?880:440,.15);await new Promise(r=>setTimeout(r,t==='KRENI!'?450:650))}
+  go.hidden=true;G.end=performance.now()+DUR*1000;tick();ask();
+}
+function mult(){return 1+0.25*Math.min(G.combo,4)}
+function tick(){
+  if(!G)return;const left=Math.max(0,(G.end-performance.now())/1000);
+  $('timer').textContent=Math.ceil(left);$('timer').classList.toggle('low',left<=10);$('tbar').style.transform='scaleX('+(left/DUR)+')';
+  if(left<=0){finish();return}requestAnimationFrame(tick);
+}
+function ask(){
+  const q=nextQ();G.q=q;G.lock=false;
+  $('qtype').textContent=q.type;const qe=$('q');qe.className='q '+q.cls;qe.textContent=q.q;
+  const box=$('ans');box.className='ans'+(q.tf?' tf':'');box.innerHTML='';
+  q.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>answer(b,o);box.appendChild(b)});
+  G.shown=performance.now();
+}
+function answer(btn,o){
+  if(!G||G.lock)return;G.lock=true;G.n++;
+  const t=(performance.now()-G.shown)/1000;
+  if(o===G.q.ans){
+    const bonus=Math.round(100*Math.max(0,1-t/5));const p=Math.round((100+bonus)*mult());
+    G.score+=p;G.combo++;G.best=Math.max(G.best,G.combo);G.ok++;G.tsum+=t;
+    btn.classList.add('ok');ptsFx('+'+p);beep(660+G.combo*40,.12,'triangle');
+    meme(G.combo>=5&&G.combo%5===0?'🔥 COMBO x'+G.combo+'!':GOOD[rnd(GOOD.length)],1);
+  }else{
+    G.score=Math.max(0,G.score-50);G.combo=0;btn.classList.add('no');
+    [...$('ans').children].forEach(b=>{if(b.textContent===G.q.ans)b.classList.add('ok')});
+    ptsFx('−50',1);beep(150,.25,'sawtooth');meme(BAD[rnd(BAD.length)],0);
+  }
+  $('score').textContent=G.score;const c=$('combo');c.textContent='x'+mult().toFixed(2).replace(/\.?0+$/,'');c.classList.toggle('hot',G.combo>=2);
+  setTimeout(()=>{if(G&&performance.now()<G.end)ask()},o===G.q.ans?380:750);
+}
+async function finish(){
+  const g=G;G=null;beep(523,.2);setTimeout(()=>beep(784,.35),180);
+  const r=RANKS.filter(x=>g.score>=x[0]).pop();
+  $('rIcon').textContent=r[1];$('rTitle').textContent=r[2];$('fScore').textContent=g.score;
+  $('stOk').textContent=g.ok+'/'+g.n;$('stSpd').textContent=g.ok?(g.tsum/g.ok).toFixed(1):'–';$('stCb').textContent=g.best;
+  window.lastScore=g.score;show('end');
+  const sm=$('saveMsg');sm.textContent='';
+  if(window.BRZ&&window.BRZ.ready()){
+    sm.textContent='Spremam rezultat…';const res=await window.BRZ.submit(g.score);
+    sm.textContent=res.ok?(res.record?'🎉 NOVI LIČNI REKORD! Upisan na rang listu.':'Spremljeno. Tvoj rekord: '+res.best):'Rezultat nije spremljen (provjeri internet).';
+  }else sm.textContent='Prijavi se da tvoj rezultat uđe na rang listu.';
+  refreshHome();
+}
+
+/* ---------- rang lista ---------- */
+let bKind='today';
+async function showBoard(k){
+  bKind=k||bKind;show('board');$('tbToday').classList.toggle('on',bKind==='today');$('tbAll').classList.toggle('on',bKind==='all');
+  const lb=$('lb');lb.innerHTML='<li class="empty">Učitavam…</li>';
+  try{
+    const rows=(await window.BRZ.board(bKind)).slice(0,50);
+    if(!rows.length){lb.innerHTML='<li class="empty">Još niko nije igrao – budi prvi! 🚀</li>';return}
+    lb.innerHTML='';rows.forEach((r,i)=>{const li=document.createElement('li');if(r.me)li.className='me';
+      li.innerHTML='<span class="p"></span><span class="n"></span><span class="s"></span>';
+      li.querySelector('.p').textContent=['🥇','🥈','🥉'][i]||(i+1)+'.';li.querySelector('.n').textContent=r.n;li.querySelector('.s').textContent=r.s;lb.appendChild(li)});
+  }catch(e){lb.innerHTML='<li class="empty">Rang lista trenutno nije dostupna.</li>'}
+}
+
+/* ---------- dugmad ---------- */
+$('startBtn').onclick=start;$('againBtn').onclick=start;
+$('homeBtn').onclick=()=>{show('home');refreshHome()};
+$('boardBtn').onclick=()=>showBoard('today');$('boardBtn2').onclick=()=>showBoard('today');
+$('tbToday').onclick=()=>showBoard('today');$('tbAll').onclick=()=>showBoard('all');
+$('backBtn').onclick=()=>{show('home');refreshHome()};
+$('guestLogin').onclick=()=>window.BRZ&&window.BRZ.login();
+$('shareBtn').onclick=async()=>{
+  const u=location.origin+location.pathname,t='⚡ Napravio/la sam '+(window.lastScore||0)+' bodova u BRZINCU za 60 sekundi! Možeš li bolje? 😏 '+u;
+  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(t);toast('Kopirano – zalijepi prijateljima! 📋')}catch(e){prompt('Kopiraj:',t)}
+};
+document.addEventListener('brz-auth',refreshHome);
+</script>
+<script type="module" src="online.js"></script>
+</body>
+</html>
