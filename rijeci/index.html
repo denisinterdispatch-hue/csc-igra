@@ -152,6 +152,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);font-famil
 <div id="toast"></div>
 <canvas id="conf"></canvas>
 
+<script>/* brojač igranja – anonimno: igra, način, nasumični id uređaja, vrijeme */
+window.cscStat=function(g,m,np){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}var b={g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}};if(np)b.np=Math.max(1,Math.min(4,np|0));fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}};
+window.cscStat1=function(g,m,key){try{var k='csc_st_'+key;if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}window.cscStat(g,m)};
+</script>
 <script>
 // ---------- word lists (BiH) ----------
 // clue facts: general knowledge, to be checked by the client before the campaign (see NAPOMENE.txt)
@@ -243,6 +247,7 @@ let cur=null; // {c,ans,cl,r,typed}
 const ROWS=[[...'ERTZUIOPŠĐ'],[...'ASDFGHJKLČĆ'],['ENTER',...'ŽCVBNM','⌫']];
 function open(c){const list=c==='r'?RIJEKE:PLANINE,[ans,cl]=pickFor(list,c==='r'?17:71,D),r=rec(D,c);
   cur={c,ans:[...ans],cl,r,typed:[]};
+  window.cscStat1&&cscStat1('rij',c,'rij_'+D+'_'+c);
   if(r.end){showResult(false);return}
   $('pTitle').textContent=c==='r'?'🌊 Rijeka dana':'⛰️ Planina dana';$('pLen').textContent=`· ${cur.ans.length} slova`;
   const n=cur.ans.length,ts=Math.min(56,Math.floor((Math.min(innerWidth,520)-24-(n-1)*5)/n));
