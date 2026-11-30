@@ -413,6 +413,10 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
 </div>
 <canvas id="confetti" hidden></canvas>
 
+<script>/* brojač igranja – anonimno: igra, način, nasumični id uređaja, vrijeme */
+window.cscStat=function(g,m,np){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}var b={g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}};if(np)b.np=Math.max(1,Math.min(4,np|0));fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}};
+window.cscStat1=function(g,m,key){try{var k='csc_st_'+key;if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}window.cscStat(g,m)};
+</script>
 <script>
 // public address of the game (own hosting, not claude.ai); when opened there, share the address in use
 const PUBLIC_URL="https://denisinterdispatch-hue.github.io/csc-igra/";
@@ -632,7 +636,7 @@ function doMove(t,i,to){
 }
 function full4(){return S.players.every(p=>p==='human')}
 function nextTurn(){let t=S.turn;do{t=(t+1)%4}while(S.players[t]==='off'||(S.places||[]).includes(t));S.turn=t;S.rolled=false;S.tries=0;renderPanel();if(S.players[t]==='cpu'){say('Na redu: '+TEAMS[t].name+' (računar)…');later(roll,700)}else if(S.players[t]==='remote')say('Na redu: '+who(t)+' ('+TEAMS[t].name+')…');else say('Na redu: '+(NET?'ti':TEAMS[t].name)+' – baci kocku!')}
-function newGame(players){S=fresh(players||S.players);busy=false;let t=0;while(S.players[t]==='off')t++;S.turn=t;drawBoard();renderPanel();showDie(1,false);
+function newGame(players){S=fresh(players||S.players);window.cscStat&&cscStat('cov',NET?'online':'lokal',S.players.filter(p=>p!=='off').length);busy=false;let t=0;while(S.players[t]==='off')t++;S.turn=t;drawBoard();renderPanel();showDie(1,false);
   if(S.players[t]==='cpu'){say('Počinju '+TEAMS[t].name+' (računar).');later(roll,800)}else say('Na redu: '+TEAMS[t].name+'. Za izlazak iz šatora treba šestica.')}
 
 /* ---------- win + confetti ---------- */
