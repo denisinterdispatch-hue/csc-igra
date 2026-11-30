@@ -256,7 +256,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <div class="card" id="card" aria-live="polite"><small></small><strong></strong><span></span></div>
     <div class="toast" id="toast"></div>
     <div class="legend" aria-label="Legenda">
-      <span><i class="dot" style="background:#3FBF74"></i>Start tima</span>
+      <span><i class="dot" style="background:#3FBF74"></i>Start tima – sigurna zona</span>
       <span><i class="dot" style="background:radial-gradient(#FFD772,#D9790C)"></i>Destinacija</span>
       <span><i class="dot" style="background:#2F4257"></i>Staza</span>
       <span><i class="dot" style="background:#3D93F0aa"></i>Kućica (1–4)</span>
@@ -290,7 +290,9 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
       <h2>Pravila</h2>
       <ul class="rules">
         <li>Šestica izvodi figuru iz šatora i daje još jedno bacanje.</li>
-        <li>Staneš na protivnika – vraćaš ga u njegov šator.</li>
+        <li>Staneš na protivnika – vraćaš ga u njegov šator i dobiješ još jedno bacanje.</li>
+        <li>START polja su sigurne zone: tu niko nikoga ne može srušiti i figure mogu stajati jedna kraj druge.</li>
+        <li>Svoje figure mogu stati na isto polje (npr. crveni kod crvenog).</li>
         <li>Zlatna polja su mjesta iz kampa – stani i otkrij ih.</li>
         <li>Sve 4 figure dovedi do logorske vatre. Za kućicu treba tačan broj.</li>
         <li>Kad su sve figure u šatoru, imaš 3 pokušaja za šesticu.</li>
@@ -510,7 +512,10 @@ function drawBoard(){
   S.pieces.forEach((arr,t)=>{if(S.players[t]==='off')return;arr.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='pawn';p.id='p'+t+i;p.setAttribute('aria-label',TEAMS[t].name+' figura '+(i+1));p.innerHTML='<div class="shadow"></div><div class="fig"><div class="hopper">'+pawnSVG(t)+'</div></div>';p.addEventListener('click',()=>pick(t,i));plane.appendChild(p)})});
   placeAll();sizeFx();
 }
-function placeAll(){S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{const el=$('p'+t+i);if(!el)return;const p=posOf(t,i);el.style.left=p[0]+'%';el.style.top=p[1]+'%'}))}
+// pawns sharing one field are spread a little so all of them stay visible
+const STACK={2:[[-1.6,0],[1.6,0]],3:[[-1.6,-1.1],[1.6,-1.1],[0,1.4]],4:[[-1.6,-1.4],[1.6,-1.4],[-1.6,1.4],[1.6,1.4]]};
+function placeAll(){const groups={};S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{if(r<0||r>39||!$('p'+t+i))return;const k=abs(t,r);(groups[k]=groups[k]||[]).push(t*4+i)}));
+  S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{const el=$('p'+t+i);if(!el)return;let p=posOf(t,i);if(r>=0&&r<=39){const g=groups[abs(t,r)];if(g.length>1){const o=STACK[Math.min(4,g.length)][g.indexOf(t*4+i)%4];p=[p[0]+o[0],p[1]+o[1]]}}el.style.left=p[0]+'%';el.style.top=p[1]+'%'}))}
 
 /* ---------- fx canvas: fireflies, bursts, fire ---------- */
 function sizeFx(){const c=$('fx');if(!c)return;const r=c.getBoundingClientRect();const d=Math.min(2,devicePixelRatio||1);c.width=Math.max(1,plane.offsetWidth*d);c.height=Math.max(1,plane.offsetHeight*d)}
@@ -560,7 +565,10 @@ function renderPanel(){
 }
 
 /* ---------- rules ---------- */
-function moves(t,d){const out=[];S.pieces[t].forEach((r,i)=>{if(r<0){if(d===6&&!S.pieces[t].includes(0))out.push({i,to:0});return}const nr=r+d;if(nr>43||S.pieces[t].includes(nr))return;out.push({i,to:nr})});return out}
+// start fields are safe zones: nobody can be knocked off there, pieces of any team can share them
+const SAFE=a=>a%10===0;
+// own pieces may stand together on the track; each of the 4 home slots holds one piece
+function moves(t,d){const out=[];S.pieces[t].forEach((r,i)=>{if(r<0){if(d===6)out.push({i,to:0});return}const nr=r+d;if(nr>43)return;if(nr>=40&&S.pieces[t].includes(nr))return;out.push({i,to:nr})});return out}
 const onTrack=t=>S.pieces[t].some(r=>r>=0&&r<=39);
 function roll(forced){
   if(busy||S.rolled||S.winner!==null)return;
@@ -580,7 +588,7 @@ function finishRoll(){
   if(S.players[t]==='remote'){say('Pala je '+S.dice+'. '+who(t)+' bira figuru…');renderPanel();return}
   say('Pala je '+S.dice+'! Dodirni figuru koja svijetli.');renderPanel();
 }
-function cpuMove(m){const t=S.turn;let best=null,bs=-1e9;m.forEach(x=>{const r=S.pieces[t][x.i];let s=x.to;if(r<0)s+=60;if(x.to>=40)s+=80;if(x.to<=39){const a=abs(t,x.to);S.pieces.forEach((arr,o)=>{if(o!==t&&S.players[o]!=='off'&&arr.some(rr=>rr>=0&&rr<=39&&abs(o,rr)===a))s+=100});if(B.labels[a]>=0)s+=4}if(r===0)s+=10;if(s>bs){bs=s;best=x}});doMove(t,best.i,best.to)}
+function cpuMove(m){const t=S.turn;let best=null,bs=-1e9;m.forEach(x=>{const r=S.pieces[t][x.i];let s=x.to;if(r<0)s+=60;if(x.to>=40)s+=80;if(x.to<=39){const a=abs(t,x.to);if(!SAFE(a))S.pieces.forEach((arr,o)=>{if(o!==t&&S.players[o]!=='off'&&arr.some(rr=>rr>=0&&rr<=39&&abs(o,rr)===a))s+=100});else s+=6;if(B.labels[a]>=0)s+=4}if(r===0)s+=10;if(s>bs){bs=s;best=x}});doMove(t,best.i,best.to)}
 function pick(t,i){if(busy||!S.rolled||t!==S.turn||S.players[t]!=='human')return;const m=moves(t,S.dice).find(x=>x.i===i);if(!m)return;if(NET){NET.wantMove(t,i);return}doMove(t,i,m.to)}
 function who(t){return NET&&NET.names[t]?NET.names[t]:TEAMS[t].name}
 function hop(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');snd('hop')}
@@ -590,12 +598,12 @@ function doMove(t,i,to){
   const steps=from<0?[0]:Array.from({length:to-from},(_,k)=>from+k+1);let k=0;
   const step=()=>{S.pieces[t][i]=steps[k];const p=posOf(t,i);el.style.left=p[0]+'%';el.style.top=p[1]+'%';hop(el);k++;if(k<steps.length)later(step,reduce?0:210);else later(land,reduce?0:220)};
   const land=()=>{
-    let text='';const p=posOf(t,i);
+    let text='',cap=false;const p=posOf(t,i);
     if(to<=39){const a=abs(t,to);
-      S.pieces.forEach((arr,o)=>{if(o===t)return;arr.forEach((rr,j)=>{if(rr>=0&&rr<=39&&abs(o,rr)===a){arr[j]=-1;const v=$('p'+o+j);v.classList.add('slow');const q=posOf(o,j);v.style.left=q[0]+'%';v.style.top=q[1]+'%';later(()=>v.classList.remove('slow'),700);burst(p[0],p[1],TEAMS[o].hex,34);snd('capture');text=TEAMS[t].name+' šalju '+TEAMS[o].name+' nazad u šator!'}})});
+      if(!SAFE(a))S.pieces.forEach((arr,o)=>{if(o===t)return;arr.forEach((rr,j)=>{if(rr>=0&&rr<=39&&abs(o,rr)===a){arr[j]=-1;cap=true;const v=$('p'+o+j);v.classList.add('slow');later(()=>v.classList.remove('slow'),700);burst(p[0],p[1],TEAMS[o].hex,34);snd('capture');text=TEAMS[t].name+' šalju '+TEAMS[o].name+' nazad u šator!'}})});
       showCard(a);
     } else {burst(p[0],p[1],'#FFD27A',30);snd('home');text='Figura stigla do logorske vatre!'}
-    busy=false;if(text)toast(text);
+    busy=false;placeAll();if(text)toast(text+(cap?' Dodatno bacanje!':''));
     if(S.pieces[t].every(r=>r>=40)&&!S.places.includes(t)){S.places.push(t);
       const active=S.players.filter(p=>p!=='off').length,limit=NET?active-1:(full4()?3:1);
       if(S.places.length>=limit){S.winner=t}
@@ -603,7 +611,7 @@ function doMove(t,i,to){
       renderPanel();later(()=>showWin(t,S.places.length),500);
       if(NET&&S.winner===null)later(nextTurn,2600);
       return}
-    if(S.dice===6){S.rolled=false;S.tries=0;say('Šestica – '+TEAMS[t].name+' bacaju opet!');renderPanel();if(S.players[t]==='cpu')later(roll,800);return}
+    if(S.dice===6||cap){S.rolled=false;S.tries=0;say((cap?'Figura srušena':'Šestica')+' – '+TEAMS[t].name+' bacaju opet!');renderPanel();if(S.players[t]==='cpu')later(roll,800);return}
     say(text||'Potez odigran.');renderPanel();later(nextTurn,650);
   };
   step();
