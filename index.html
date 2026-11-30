@@ -2,16 +2,25 @@
 <html lang="bs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3696911034106294" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ne ljuti se – CSC kamp</title>
-<meta property="og:title" content="Ne ljuti se – CSC kamp">
-<meta property="og:description" content="Igrica Agencije VK i Children's Summer Campa. Igraj s prijateljima, svako sa svog mobitela!">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;800&display=swap">
+<meta name="description" content="Igrica Agencije VK i Children's Summer Campa: vodi svoj tim kroz BiH do logorske vatre. Besplatno, radi na mobitelu.">
+<meta property="og:title" content="Ne ljuti se – CSC kamp">
+<meta property="og:description" content="Igrica Agencije VK i Children's Summer Campa iz Velike Kladuše. Vodi svoj tim kroz BiH do logorske vatre!">
+<meta property="og:image" content="https://denisinterdispatch-hue.github.io/csc-igra/promo.jpg">
+<meta property="og:url" content="https://denisinterdispatch-hue.github.io/csc-igra/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A121C">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}*{-webkit-tap-highlight-color:transparent}</style>
+</head>
+<body>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}
-img{max-width:100%}
 /* Layout: campfire night. Intro card -> 3D tilted map board (scene) with panel below/beside. Palette taken from the CSC badge: gold, forest green, charcoal, cream. Single dark look by design. */
 :root{
   --night:#0A121C; --night2:#122030; --night3:#18293C;
@@ -44,9 +53,6 @@ h1{font:800 clamp(34px,8vw,54px)/.95 var(--display);margin:0;letter-spacing:.5px
 h1 em{font-style:normal;color:var(--gold)}
 .lead{color:var(--muted);line-height:1.5;margin:0 auto;max-width:44ch}
 .lead b{color:var(--ink)}
-.online{display:grid;gap:4px;background:linear-gradient(135deg,#1E5A43,#18293C);border:2px solid var(--gold);border-radius:18px;padding:16px;color:var(--ink);cursor:pointer;text-align:center;font:800 19px var(--display);box-shadow:0 0 24px rgba(244,166,42,.25)}
-.online small{font:600 13px var(--body);color:var(--muted)}
-.sep{color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.06em}
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .preset{min-width:0;overflow-wrap:anywhere;background:var(--night3);border:2px solid transparent;border-radius:14px;padding:12px 6px;color:var(--ink);cursor:pointer;font:800 14px var(--body)}
 .preset small{display:block;font-weight:600;color:var(--muted);font-size:12px;margin-top:2px}
@@ -55,27 +61,22 @@ h1 em{font-style:normal;color:var(--gold)}
 .credit{color:var(--muted);font-size:12.5px;line-height:1.5}
 .credit a{color:var(--gold2)}
 
-/* ---------- online lobby ---------- */
-#lobby{max-width:520px;margin:0 auto;display:grid;gap:14px;text-align:center;padding-top:6px}
-.field{display:grid;gap:6px;text-align:left;font-weight:800}
-.field input,.joinrow input{font:800 17px var(--body);background:var(--night);color:var(--ink);border:1px solid rgba(255,244,220,.3);border-radius:12px;padding:12px}
-.joinrow{display:flex;gap:8px}
-.joinrow input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.2em;text-align:center}
-.code{font:800 46px/1.1 var(--display);letter-spacing:.18em;color:var(--gold)}
-.seats{display:grid;gap:8px}
-.seat{display:flex;align-items:center;gap:10px;background:var(--night);border-radius:12px;padding:11px 12px;text-align:left}
-.seat b{flex:1}
-.seat small{color:var(--muted);font-weight:800;font-size:13px;text-align:right}
-.seat.me{outline:2px solid var(--gold)}
-.netstat{color:var(--gold2);font-weight:800;min-height:1.3em;margin:0;line-height:1.4}
-
 /* ---------- game layout ---------- */
 #game{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px;align-items:start}
 @media (max-width:860px){#game{grid-template-columns:minmax(0,1fr)}}
 .topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.topbar .brand img.c{height:44px}
-.topbar .brand img.v{height:26px}
+.topbar .brand img.c{height:62px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.topbar .brand img.v{height:38px}
+@media (max-width:560px){.topbar .brand b{display:none}}
+.emb{width:30px;height:30px;border-radius:50%;border:2px solid;display:grid;place-items:center;background:rgba(10,18,28,.85);flex:none}
+.emb svg{width:72%;height:72%}
+.emb.big{width:40px;height:40px;box-shadow:0 0 14px rgba(255,210,122,.25)}
+.base .tent svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 6px currentColor)}
+.base .lbl svg.li{width:1.25em;height:1.25em;vertical-align:-.3em;margin-right:4px}
+.plaque{position:absolute;left:34%;top:88.5%;width:23%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:7%;padding:1.4% 2%;border-radius:12px;background:rgba(10,18,28,.78);border:2px solid rgba(244,166,42,.7);box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.plaque img{width:34%;height:auto}
+.plaque img.v{width:52%}
 .topbar .brand b{font:800 20px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrapBoard{position:relative}
 .scene{perspective:1200px;perspective-origin:50% 0%;padding-top:2%}
@@ -109,7 +110,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .campfire{position:absolute;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,190,80,.55),rgba(255,120,20,.15) 55%,transparent 70%)}
 .firebill{position:absolute;width:13%;aspect-ratio:3/4;transform-style:preserve-3d;transform:translate(-50%,-100%) rotateX(calc(-1 * var(--tilt)));transform-origin:50% 100%;pointer-events:none}
 .firebill canvas{width:100%;height:100%;display:block}
-.pawn{position:absolute;z-index:2;width:5.6%;aspect-ratio:1;transform:translate(-50%,-50%);transform-style:preserve-3d;transition:left .2s ease-in-out,top .2s ease-in-out;background:none;border:0;padding:0;cursor:default}
+.pawn{position:absolute;width:5.6%;aspect-ratio:1;transform:translate(-50%,-50%);transform-style:preserve-3d;transition:left .2s ease-in-out,top .2s ease-in-out;background:none;border:0;padding:0;cursor:default}
 .pawn.slow{transition:left .55s cubic-bezier(.3,.7,.3,1),top .55s cubic-bezier(.3,.7,.3,1)}
 .pawn .shadow{position:absolute;inset:18% 12% 6%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%)}
 .pawn .fig{position:absolute;left:50%;bottom:50%;width:100%;height:150%;transform-origin:50% 100%;transform:translateX(-50%) rotateX(calc(-1 * var(--tilt)))}
@@ -141,7 +142,7 @@ h1 em{font-style:normal;color:var(--gold)}
 .turn b{font:800 22px/1 var(--display)}
 #msg{min-height:2.7em;margin:10px 0 0;color:var(--muted);line-height:1.35}
 .dicerow{display:flex;align-items:center;gap:18px;margin-top:12px}
-.diceScene{width:66px;height:66px;perspective:400px;flex:none;pointer-events:none}
+.diceScene{width:66px;height:66px;perspective:400px;flex:none}
 .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.9,.25,1)}
 .face{position:absolute;inset:0;border-radius:14px;background:radial-gradient(circle at 35% 30%,#FFFFFF,#EBDDBF);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08),inset 0 -6px 10px rgba(0,0,0,.12);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;box-sizing:border-box}
 .face i{width:11px;height:11px;border-radius:50%;background:#241509;place-self:center;visibility:hidden}
@@ -151,7 +152,6 @@ h1 em{font-style:normal;color:var(--gold)}
 .teams{display:grid;gap:8px}
 .team{display:flex;align-items:center;gap:10px}
 .team label{flex:1;font-weight:800}
-.team .who{color:var(--muted);font-size:13px;font-weight:800}
 .team .score{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:2.4em;text-align:right}
 select{font:800 14px var(--body);background:var(--night);color:var(--ink);border:1px solid rgba(255,244,220,.3);border-radius:10px;padding:6px 8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -168,15 +168,52 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
 .sheet h3{font:800 28px/1 var(--display);margin:0}
 .sheet p{margin:0;color:var(--muted);line-height:1.5}
 .linkbox{display:flex;gap:8px}
+.sheet{max-height:92vh;overflow:auto}
+.rank{display:grid;gap:9px;text-align:left;background:rgba(244,166,42,.08);border:1px solid rgba(244,166,42,.35);border-radius:16px;padding:14px}
+.rank b.t{font:800 18px var(--display);color:var(--gold2)}
+.rank label{font-weight:800;font-size:13px;display:grid;gap:4px}
+.rank input[type=text],.rank input[type=email]{font:700 16px var(--body);background:var(--night);color:var(--ink);border:1px solid rgba(255,244,220,.3);border-radius:10px;padding:11px}
+.rank .ck{display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--muted);font-size:12.5px;line-height:1.4}
+.rank .ck input{margin-top:2px;width:18px;height:18px;flex:none;accent-color:var(--gold)}
+.note{font-size:12px;color:var(--muted)}
+.formMsg{font-weight:800;font-size:13.5px;min-height:1em}
+.formMsg.err{color:#FF8A75}.formMsg.ok{color:#7BE3A4}
+.lbList{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.lbList li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;background:var(--night);border-radius:12px;padding:9px 12px;font-weight:800}
+.lbList li .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbList li .pl{font:800 18px var(--display);color:var(--muted);text-align:center}
+.lbList li:nth-child(1) .pl{color:#FFD27A}.lbList li:nth-child(2) .pl{color:#D9E2EA}.lbList li:nth-child(3) .pl{color:#E59A5B}
+.lbList li .w{color:var(--gold2)}
+.lbEmpty{color:var(--muted);text-align:center}
+.rankHint{color:var(--gold2);font-size:13px;font-weight:800;margin:0}
+.campLink{color:var(--gold2);font-weight:800}
+.onlineBox{box-sizing:border-box;display:grid;gap:10px;background:linear-gradient(#18293C,#122030);border:1px solid rgba(61,147,240,.45);border-radius:18px;padding:14px;max-width:460px;margin:0 auto;width:100%}
+.onlineBox>b{font:800 18px var(--display);color:#8CC4FF}
+.onBtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.onBtns .btn,.onBtns .ghost{justify-content:center;padding:13px 8px;font-size:15px;min-width:0;white-space:nowrap}
+.btn.blue{background:linear-gradient(#66B0FF,#2F7FDB);color:#06203F;box-shadow:0 6px 0 #1B4F8F,0 12px 24px rgba(0,0,0,.35)}
+.authLine{font-size:13px;font-weight:700;color:var(--muted);margin:0}
+.authLine button{background:none;border:0;color:var(--gold2);font:800 13px var(--body);text-decoration:underline;cursor:pointer;padding:0 2px}
+.seats{display:grid;gap:6px;text-align:left}
+.seat{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;background:var(--night);border-radius:12px;padding:8px 12px;font-weight:800}
+.seat .emb{width:30px;height:30px}
+.seat.empty{opacity:.5;font-weight:600}
+.seat small{color:var(--muted);font-weight:700}
+.code{font:800 40px/1 var(--display);letter-spacing:.18em;color:var(--gold2)}
+.field{display:grid;gap:4px;text-align:left;font-weight:800;font-size:13px}
+.field input{font:700 16px var(--body);background:var(--night);color:var(--ink);border:1px solid rgba(255,244,220,.3);border-radius:10px;padding:11px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.prizes{display:grid;gap:4px;text-align:left;background:rgba(244,166,42,.1);border:1px solid rgba(244,166,42,.4);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+.prizes b{font:800 16px var(--display);color:var(--gold2)}
+.prizes small{color:var(--muted);font-weight:600}
 .linkbox input{flex:1;min-width:0;font:700 13px var(--body);background:var(--night);color:var(--ink);border:1px solid rgba(255,244,220,.3);border-radius:10px;padding:10px}
 .shareRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .winLogos{display:flex;justify-content:center;align-items:center;gap:14px}
 .winLogos img.c{width:90px}.winLogos img.v{width:120px}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.sound{position:absolute;right:0;top:0}
 @media (prefers-reduced-motion:reduce){.logos .csc,.pawn.can .hopper,.pawn.can .shadow{animation:none}.cube,.card{transition:none}}
 </style>
-</head>
-<body>
 
 <!-- ============ INTRO ============ -->
 <section id="intro">
@@ -187,47 +224,21 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
   </div>
   <h1>Ne ljuti se<br><em>CSC kamp</em></h1>
   <p class="lead">Igrica <b>Agencije VK</b> i <b>Children's Summer Campa</b> iz Velike Kladuše. Vodi svoj tim stazom kroz Bosnu i Hercegovinu – preko Une, Kozare, Kravica i Lukomira – i prvi stigni do logorske vatre!</p>
-  <button class="online" id="onlineBtn">🌐 Igraj s prijateljima online<small>Svako sa svog mobitela – do 4 igrača</small></button>
-  <div class="sep">ILI NA OVOM UREĐAJU</div>
-  <div class="presets" role="group" aria-label="Ko igra">
-    <button class="preset" aria-pressed="true" data-p="human,cpu,cpu,cpu">Ja protiv<br>računara<small>1 igrač</small></button>
-    <button class="preset" aria-pressed="false" data-p="human,human,off,off">Dvoje na<br>jednom mobitelu<small>2 igrača</small></button>
-    <button class="preset" aria-pressed="false" data-p="human,human,human,human">Četvoro na<br>jednom mobitelu<small>4 igrača</small></button>
+  <div class="onlineBox" id="onlineBox" hidden>
+    <b>🌍 Igraj online – svako sa svog mobitela</b>
+    <small style="display:block;color:var(--muted);font-weight:600;margin:-2px 0 8px">2 do 4 igrača · napravi sobu i pošalji kod drugarima</small>
+    <div class="onBtns"><button class="btn" id="friendsBtn">👫 S prijateljima</button><button class="btn blue" id="randBtn">🎲 S nepoznatim</button></div>
+    <p class="authLine" id="authLine"></p>
   </div>
   <div class="introBtns">
-    <button class="btn" id="playBtn">▶ Igraj</button>
+    <button class="ghost" id="playBtn">🤖 Vježbaj protiv računara</button>
+    <a class="ghost" href="rijeci/" style="border-color:#e0a82e">⛰️ Nova igra: Od rijeke do vrha</a>
+    <button class="ghost" id="lbBtn1">🏆 Najbolji igrači</button>
     <button class="ghost" id="shareBtn1">Podijeli igru</button>
   </div>
-  <p class="credit">Napravili: Agencija VK × Children's Summer Camp, Velika Kladuša<br>
+  <p class="rankHint">🏆 Nagradna igra: skupljaj bodove, prijavi se i osvoji putovanje na Šatorsko jezero!</p>
+  <p class="credit"><button type="button" class="ghost" id="bugBtn1" style="font-size:13px;padding:8px 14px;margin-bottom:8px">🐞 Prijavi problem u igri</button><br>Napravili: Agencija VK × Children's Summer Camp, Velika Kladuša<br>
     <a href="https://www.cscvk.com/" target="_blank" rel="noopener">cscvk.com</a> · <a href="https://www.instagram.com/d.karajic/" target="_blank" rel="noopener">@d.karajic</a> · <a href="https://www.instagram.com/agencija.vk/" target="_blank" rel="noopener">@agencija.vk</a></p>
-</section>
-
-<!-- ============ ONLINE LOBBY ============ -->
-<section id="lobby" hidden>
-  <div class="logos"><img class="csc" src="csc_logo.png" alt="CSC" style="width:min(26vw,110px)"></div>
-  <h1 style="font-size:clamp(30px,7vw,44px)">Online <em>igra</em></h1>
-  <p class="lead">Svako igra sa svog mobitela. Jedan napravi sobu i pošalje link, ostali ga otvore i uđu.</p>
-  <div class="box" id="lbEntry" style="display:grid;gap:12px">
-    <label class="field">Tvoje ime<input id="nameIn" maxlength="14" placeholder="npr. Amar" autocomplete="nickname"></label>
-    <button class="btn" id="joinLinkBtn" hidden>Uđi u sobu</button>
-    <button class="btn" id="hostBtn">Napravi sobu</button>
-    <div class="sep" id="orTxt">ILI UPIŠI KOD SOBE PRIJATELJA</div>
-    <div class="joinrow" id="joinRow"><input id="codeIn" maxlength="5" placeholder="KOD" aria-label="Kod sobe" autocapitalize="characters" autocomplete="off"><button class="ghost" id="joinBtn">Uđi</button></div>
-    <p class="netstat" id="netstat1"></p>
-  </div>
-  <div class="box" id="lbRoom" hidden style="display:grid;gap:12px">
-    <div><div class="sep">KOD SOBE</div><div class="code" id="roomCode"></div></div>
-    <div id="hostShare" hidden style="display:grid;gap:8px">
-      <p class="lead">Pošalji ovaj link prijateljima:</p>
-      <div class="linkbox"><input id="roomLink" readonly aria-label="Link sobe"><button class="ghost" id="roomCopy">Kopiraj</button></div>
-      <div class="shareRow"><a class="ghost" id="roomWa" target="_blank" rel="noopener">WhatsApp</a><a class="ghost" id="roomViber" target="_blank" rel="noopener">Viber</a><a class="ghost" id="roomMsg" target="_blank" rel="noopener">SMS</a></div>
-    </div>
-    <div class="seats" id="seats"></div>
-    <label class="seat" id="botRow" hidden style="cursor:pointer"><input type="checkbox" id="botChk"><b>Prazna mjesta igra računar</b></label>
-    <button class="btn" id="startOnline" hidden>▶ Počni igru</button>
-    <p class="netstat" id="netstat2"></p>
-  </div>
-  <button class="ghost" id="lbBack" style="justify-self:center">← Nazad</button>
 </section>
 
 <!-- ============ GAME ============ -->
@@ -236,6 +247,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <div class="brand"><img class="c" src="csc_logo.png" alt="CSC"><img class="v" src="vk_logo.png" alt="Agencija VK"><b>Ne ljuti se</b></div>
     <div style="display:flex;gap:8px">
       <button class="ghost" id="muteBtn" aria-pressed="false">🔊</button>
+      <button class="ghost" id="lbBtn2" aria-label="Najbolji igrači">🏆</button>
       <button class="ghost" id="shareBtn2">Podijeli</button>
     </div>
   </div>
@@ -244,7 +256,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <div class="card" id="card" aria-live="polite"><small></small><strong></strong><span></span></div>
     <div class="toast" id="toast"></div>
     <div class="legend" aria-label="Legenda">
-      <span><i class="dot" style="background:#3FBF74"></i>Start tima – sigurna zona</span>
+      <span><i class="dot" style="background:#3FBF74"></i>Start tima</span>
       <span><i class="dot" style="background:radial-gradient(#FFD772,#D9790C)"></i>Destinacija</span>
       <span><i class="dot" style="background:#2F4257"></i>Staza</span>
       <span><i class="dot" style="background:#3D93F0aa"></i>Kućica (1–4)</span>
@@ -254,7 +266,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
   </div>
   <div class="panel">
     <div class="box" aria-live="polite">
-      <div class="turn"><span class="chip" id="turnChip"></span><b id="turnName">Planinari</b></div>
+      <div class="turn"><span class="emb big" id="turnChip"></span><b id="turnName">Planinari</b></div>
       <p id="msg">Baci kocku!</p>
       <div class="dicerow">
         <div class="diceScene"><div class="cube" id="cube">
@@ -272,14 +284,13 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
       <h2>Timovi</h2>
       <div class="teams" id="teams"></div>
       <div class="row"><button class="ghost" id="newBtn">Nova igra</button><button class="ghost" id="menuBtn">Početni ekran</button></div>
+      <div class="row"><button class="ghost" id="bugBtn2" style="font-size:13px">🐞 Prijavi problem</button></div>
     </div>
     <div class="box">
       <h2>Pravila</h2>
       <ul class="rules">
         <li>Šestica izvodi figuru iz šatora i daje još jedno bacanje.</li>
-        <li>Staneš na protivnika – vraćaš ga u njegov šator i dobiješ još jedno bacanje.</li>
-        <li>START polja su sigurne zone: tu niko nikoga ne može srušiti i figure mogu stajati jedna kraj druge.</li>
-        <li>Svoje figure mogu stati na isto polje (npr. crveni kod crvenog).</li>
+        <li>Staneš na protivnika – vraćaš ga u njegov šator.</li>
         <li>Zlatna polja su mjesta iz kampa – stani i otkrij ih.</li>
         <li>Sve 4 figure dovedi do logorske vatre. Za kućicu treba tačan broj.</li>
         <li>Kad su sve figure u šatoru, imaš 3 pokušaja za šesticu.</li>
@@ -287,7 +298,7 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     </div>
     <div class="box promo">
       <img src="csc_logo.png" alt="">
-      <p>Ovo ljeto uživo: streljaštvo, streličarstvo, kajak, ribolov i igre na vodi u kampu u Velikoj Kladuši. Prijave na <a href="https://www.cscvk.com/" target="_blank" rel="noopener">cscvk.com</a>.</p>
+      <p>Ovo ljeto uživo: streljaštvo, streličarstvo, kajak, ribolov i igre na vodi u kampu u Velikoj Kladuši. <a class="campLink" href="https://www.cscvk.com/prijava" target="_blank" rel="noopener">Prijavi dijete na kamp →</a></p>
     </div>
   </div>
 </section>
@@ -313,14 +324,84 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <div class="winLogos"><img class="c" src="csc_logo.png" alt="CSC"><img class="v" src="vk_logo.png" alt="Agencija VK"></div>
     <h3 id="winTitle">Pobjeda!</h3>
     <p id="winText"></p>
+    <p id="rankInfo" class="rankHint" hidden></p>
+    <a class="campLink" href="https://www.cscvk.com/prijava" target="_blank" rel="noopener">Prijavi dijete na ljetni kamp →</a>
     <div class="shareRow"><button class="btn" id="againBtn">Igraj ponovo</button><button class="ghost" id="shareBtn3">Izazovi prijatelje</button></div>
+  </div>
+</div>
+<!-- login modal -->
+<div class="modal" id="loginModal" hidden>
+  <form class="sheet" id="loginForm" novalidate role="dialog" aria-modal="true" aria-labelledby="lgTitle">
+    <h3 id="lgTitle">🏆 Prijava za bodove</h3>
+    <p>Igrati mogu svi, a bodove dobijaju samo prijavljeni.</p>
+    <div class="row2" style="margin:0 0 4px"><button type="button" class="btn" id="lgNewTab" aria-pressed="true">Novi igrač</button><button type="button" class="ghost" id="lgOldTab" aria-pressed="false">Već imam račun</button></div>
+    <label class="field lgNewOnly">Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label>
+    <label class="field lgNewOnly">Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label>
+    <label class="field">Email (za djecu: email roditelja)<input id="lgEmail" type="email" maxlength="80" autocomplete="email" inputmode="email"></label>
+    <label class="field">Lozinka (bar 6 znakova)<input id="lgPass" type="password" maxlength="64" autocomplete="new-password"></label>
+    <label class="ck lgNewOnly" style="display:flex;gap:8px;text-align:left;font-size:12.5px;color:var(--muted);font-weight:600"><input type="checkbox" id="lgOk" style="width:18px;height:18px;flex:none;accent-color:var(--gold)"><span>Slažem se da Agencija VK i Children's Summer Camp čuvaju ime, prezime i email radi nagradne igre i obavijesti o putovanjima i kampu. Za maloljetne pristanak daje roditelj/staratelj. Brisanje na zahtjev emailom.</span></label>
+    <span class="note lgNewOnly">Na listi se vidi samo ime i prvo slovo prezimena (npr. „Emir K.“).</span>
+    <button class="btn" id="lgSend" type="submit">Registruj se</button>
+    <button class="ghost" type="button" id="lgForgot" hidden style="font-size:13px">Zaboravio/la sam lozinku</button>
+    <span class="formMsg" id="lgMsg" role="status"></span>
+    <button class="ghost" type="button" id="lgClose">Zatvori</button>
+  </form>
+</div>
+
+<!-- online modal: join / lobby -->
+<div class="modal" id="onModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="onTitle">
+    <h3 id="onTitle">Online igra</h3>
+    <p id="onText"></p>
+    <label class="field" id="onNickWrap">Tvoje ime u igri<input id="onNick" maxlength="16" autocomplete="nickname"></label>
+    <div id="onJoin" class="row2" hidden>
+      <button class="btn" id="onCreate">Napravi sobu</button>
+      <div class="linkbox" style="flex:1;min-width:220px"><input id="onCode" maxlength="4" placeholder="KOD" aria-label="Kod sobe" style="text-transform:uppercase;font-size:18px;letter-spacing:.2em"><button class="ghost" id="onEnter">Uđi</button></div>
+    </div>
+    <button class="btn blue" id="onSearch" hidden>Traži igrače</button>
+    <div id="onLobby" hidden>
+      <div id="onCodeBox" hidden><div class="code" id="onCodeShow"></div><div class="row2" style="margin:8px 0"><button class="ghost" id="onShareRoom">Pošalji link prijateljima</button></div></div>
+      <div class="seats" id="onSeats"></div>
+    </div>
+    <span class="formMsg" id="onMsg" role="status"></span>
+    <div class="row2"><button class="btn" id="onStart" hidden>Kreni!</button><button class="ghost" id="onCpu" hidden>Igraj protiv računara</button><button class="ghost" id="onWait" hidden>Čekaj još</button><button class="ghost" id="onLeave">Izađi</button></div>
+  </div>
+</div>
+
+<!-- leaderboard modal -->
+<div class="modal" id="bugModal" hidden>
+  <form class="sheet" id="bugForm" novalidate role="dialog" aria-modal="true" aria-labelledby="bugTitle">
+    <h3 id="bugTitle">🐞 Prijavi problem</h3>
+    <p>Nešto ne radi? Napiši nam šta si radio i šta se desilo. Podatke o mobitelu i igri dodajemo sami.</p>
+    <label class="field">Šta se desilo?<textarea id="bugText" maxlength="1500" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;padding:10px;font:inherit;background:#0b131d;color:inherit;border:1px solid #ffffff22" placeholder="npr. U online sobi s prijateljima kocka se nije bacila kad sam kliknuo…"></textarea></label>
+    <label class="field">Tvoj email (ako želiš odgovor – nije obavezno)<input id="bugMail" type="email" maxlength="80" autocomplete="email" inputmode="email"></label>
+    <button class="btn" id="bugSend" type="submit">Pošalji prijavu</button>
+    <span class="formMsg" id="bugMsg" role="status"></span>
+    <button class="ghost" type="button" id="bugClose">Zatvori</button>
+  </form>
+</div>
+<div class="modal" id="lbModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <h3 id="lbTitle">🏆 Najbolji igrači</h3>
+    <div class="prizes"><b>Bodovanje</b>
+      <span>👥 4 igrača: 🥇 5 · 🥈 3 · 🥉 1 bod</span>
+      <span>👥 3 igrača: 🥇 3 · 🥈 1 bod</span>
+      <span>👥 2 igrača: pobjeda 2 boda</span>
+      <span>🤖 Pobjeda protiv računara: 1 bod</span>
+      <small>Boduju se online partije i igra protiv računara, samo za prijavljene. Ako se partija prekine, boduju se samo već osvojena mjesta. Dnevno se boduju najviše 3 partije iste ekipe prijatelja, 6 partija s nepoznatim i 6 protiv računara.</small>
+    </div>
+    <div class="prizes"><b>Nagrade Agencije VK</b><span>🥇 besplatno putovanje za 1 osobu na Šatorsko jezero</span><span>🥈 50 % popusta na putovanje na Šatorsko jezero</span><span>🥉 25 % popusta na putovanje na Šatorsko jezero</span><span>🎫 dobitnici dobijaju karticu koja garantuje nagradu – putovanje je 2027. godine</span><small id="lbPeriod"></small></div>
+    <ol class="lbList" id="lbList"></ol>
+    <button class="btn" id="closeLb">Zatvori</button>
   </div>
 </div>
 <canvas id="confetti" hidden></canvas>
 
 <script>
-// public address of the game; when opened there, share the address in use
+// public address of the game (own hosting, not claude.ai); when opened there, share the address in use
 const PUBLIC_URL="https://denisinterdispatch-hue.github.io/csc-igra/";
+// contest period (ISO dates, inclusive); null = not set yet
+const CONTEST={start:'2026-12-01',end:'2026-12-31'};
 const GAME_URL=/github\.io$|cscvk\.com$/.test(location.hostname)?location.origin+location.pathname:PUBLIC_URL;
 const SHARE_TEXT="Igraj „Ne ljuti se – CSC kamp“, igricu Agencije VK i Children's Summer Campa! Vodi svoj tim kroz BiH do logorske vatre 🔥";
 const B={"track":[[17.2,18.25],[21.57,17.77],[26.78,18.71],[31.9,16.63],[37.39,16.12],[42.83,17.0],[48.29,17.67],[53.79,18.2],[59.29,17.89],[64.72,18.9],[69.32,21.9],[74.14,23.92],[79.19,24.66],[77.57,29.91],[75.79,35.15],[78.28,39.79],[82.22,43.67],[79.02,46.39],[80.27,51.35],[80.23,56.14],[74.88,57.47],[73.06,61.61],[68.63,64.35],[65.64,68.99],[64.1,74.2],[64.6,79.71],[60.11,79.62],[55.62,76.39],[51.07,73.25],[47.83,68.85],[44.82,64.21],[41.54,59.75],[37.86,55.62],[33.87,51.78],[30.12,47.7],[26.71,43.34],[24.05,38.5],[21.54,33.56],[18.62,28.86],[16.77,23.66]],"homes":[[[26.82,24.77],[33.01,28.95],[39.2,33.14],[45.39,37.33]],[[64.35,27.39],[61.16,30.92],[57.97,34.45],[54.77,37.98]],[[68.35,53.0],[64.16,50.12],[59.97,47.26],[55.77,44.38]],[[46.71,57.86],[47.93,53.77],[49.15,49.68],[50.36,45.6]]],"center":[51.58,41.51],"labels":[1,4,5,-1,-1,-1,-1,-1,-1,-1,24,25,-1,-1,-1,-1,-1,-1,20,-1,-1,-1,19,-1,17,-1,16,14,15,-1,-1,10,9,-1,8,-1,7,6,-1,-1],"dest":[{"n":"Children Summer Camp","c":"KAMP ZA DJECU","p":"Velika Kladuša"},{"n":"Šilja i Badžet pećina","c":"PEĆINA","p":"Bosanska Krupa"},{"n":"Kajak na Uni","c":"KAJAK","p":"Una · Bihać"},{"n":"Plješevica","c":"PLANINA","p":"Bihać"},{"n":"Vodopad Blihe","c":"VODOPAD","p":"Sanski Most"},{"n":"Mrakovica","c":"NACIONALNI PARK","p":"NP Kozara"},{"n":"Osječenica","c":"PLANINA","p":"Bosanski Petrovac"},{"n":"Mala Klekovača","c":"PLANINA","p":"Drvar · Petrovac"},{"n":"Šatorsko jezero","c":"JEZERO","p":"Planina Šator"},{"n":"Divlji konji","c":"PRIRODA","p":"Livno"},{"n":"Ramsko jezero","c":"JEZERO","p":"Prozor-Rama"},{"n":"Prokoško jezero","c":"JEZERO","p":"Vranica · Fojnica"},{"n":"Jablaničko jezero","c":"JEZERO","p":"Konjic · Jablanica"},{"n":"Boračko jezero","c":"JEZERO","p":"Konjic"},{"n":"Vidikovac Fortica","c":"VIDIKOVAC","p":"Mostar"},{"n":"Vodopad Kravice","c":"VODOPAD","p":"Ljubuški"},{"n":"Hutovo blato","c":"PARK PRIRODE","p":"Čapljina"},{"n":"Prirodni bazeni","c":"KUPANJE","p":"Bregava · Stolac"},{"n":"Lukomir","c":"PLANINSKO SELO","p":"Konjic"},{"n":"Visočica","c":"PLANINA","p":"Sarajevo"},{"n":"Ruda Glava","c":"PLANINA","p":"Goražde"},{"n":"Bosanske piramide","c":"ATRAKCIJA","p":"Visoko"},{"n":"Lisac","c":"PLANINA","p":"Zenica"},{"n":"Perun","c":"PLANINARSKI DOM","p":"Vareš"},{"n":"Zipline Lukavac","c":"ADRENALIN","p":"Lukavac"},{"n":"Vršani","c":"PLANINARSKI DOM","p":"Tuzla"}]};
@@ -330,30 +411,56 @@ const TEAMS=[
   {name:"Strijelci",hex:"#EF5A44",dark:"#A52B1C",base:[91.4,90.6],pos:"bot r"},
   {name:"Ribolovci",hex:"#F7C928",dark:"#B0870A",base:[8.6,90.6],pos:"bot l"},
 ];
+// team emblems (24x24, drawn in the given colour): planina, kajak, strijela, riba
+const EMB=[
+  c=>`<path d="M1.5 20.5 8.5 7.5l4 6 2.5-3.5 7.5 10.5z" fill="${c}"/><path d="M8.5 7.5l2.2 3.3H6.6z" fill="#fff" opacity=".85"/>`,
+  c=>`<path d="M1.5 15.5c5 3.2 16 3.2 21 0-5-1.6-16-1.6-21 0z" fill="${c}"/><path d="M4 4.5 20 19.5" stroke="${c}" stroke-width="2" stroke-linecap="round"/><ellipse cx="4.2" cy="4.6" rx="1.6" ry="3" transform="rotate(-45 4.2 4.6)" fill="${c}"/><ellipse cx="19.8" cy="19.4" rx="1.6" ry="3" transform="rotate(-45 19.8 19.4)" fill="${c}"/>`,
+  c=>`<path d="M3.5 20.5 18 6" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M13.5 3.5h7v7z" fill="${c}"/><path d="M3.5 20.5l-1-4.2M3.5 20.5l4.2 1M6 18l-1-4M6 18l4 1" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`,
+  c=>`<path d="M2 12c3.5-5.5 10.5-6.5 15 0-4.5 6.5-11.5 5.5-15 0z" fill="${c}"/><path d="M16.5 12l5.5-5v10z" fill="${c}"/><circle cx="6.5" cy="11" r="1.3" fill="#0A121C"/>`
+];
+const embSvg=(t,c,cls='')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${EMB[t](c)}</svg>`;
 const SLOTS=[[-3.3,-3.3],[3.3,-3.3],[-3.3,3.3],[3.3,3.3]];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plane=$('plane');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let NET=null,PEND=0; // NET = online game (set by online.js); PEND = engine timers still running
+function later(f,ms){PEND++;return setTimeout(()=>{PEND--;f()},ms)}
 let S,busy=false,muted=false,preset="human,cpu,cpu,cpu",cardT=null,toastT=null,fxParts=[],flies=[];
-let waiting=false,gen=0;
-// timers belonging to the current game only (a new game or a resync cancels the old ones)
-function later(fn,ms){const g=gen;return setTimeout(()=>{if(g===gen)fn()},ms)}
-const rnd6=()=>1+Math.floor(Math.random()*6);
 
 /* ---------- sound (tiny synth, starts after a tap) ---------- */
-let AC=null;
-function snd(type){
-  if(muted) return; try{
-  AC=AC||new (window.AudioContext||window.webkitAudioContext)(); const t=AC.currentTime;
-  const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
-  const P={roll:[220,90,.06,'square',.25],hop:[520,700,.05,'sine',.12],capture:[180,60,.35,'sawtooth',.25],home:[660,990,.3,'triangle',.25],win:[523,1046,.6,'triangle',.3],six:[880,1320,.15,'sine',.18],join:[440,880,.2,'triangle',.2]}[type];
-  o.type=P[3];o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[2]);g.gain.setValueAtTime(P[4],t);g.gain.exponentialRampToValueAtTime(.001,t+P[2]+.05);o.start(t);o.stop(t+P[2]+.08);
+// All sounds are synthesised here (no audio files, no third-party music).
+let AC=null,MASTER=null,ECHO=null,NOISE=null,fireTimer=null,hopN=0;
+function ac(){
+  if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MASTER=AC.createGain();MASTER.gain.value=.85;MASTER.connect(AC.destination);
+    ECHO=AC.createDelay();ECHO.delayTime.value=.13;const fb=AC.createGain();fb.gain.value=.28;const wet=AC.createGain();wet.gain.value=.35;ECHO.connect(fb);fb.connect(ECHO);ECHO.connect(wet);wet.connect(MASTER);
+    const len=AC.sampleRate*1.5;NOISE=AC.createBuffer(1,len,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;}
+  if(AC.state==='suspended')AC.resume();return AC;
+}
+function tone(t,f,dur,gain,type='sine',f2,echo){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(MASTER);if(echo)g.connect(ECHO);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,gain,fType,freq,q=1,f2){const s=AC.createBufferSource();s.buffer=NOISE;s.playbackRate.value=.8+Math.random()*.4;const f=AC.createBiquadFilter();f.type=fType;f.frequency.setValueAtTime(freq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+dur);f.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(gain,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t,Math.random());s.stop(t+dur+.02)}
+const PENTA=[523.25,587.33,659.25,783.99,880,1046.5];
+function snd(type,arg){
+  if(muted)return;try{ac();const t=AC.currentTime+.01;
+  if(type==='roll'){ // dice rattling in the cup, tumbling, then a wooden clack on the table
+    let x=0,gap=.035;for(let k=0;k<13;k++){noise(t+x,.03,.5-k*.025,'bandpass',1800+Math.random()*2600,6);if(k%3===0)tone(t+x,300+Math.random()*200,.04,.06,'triangle');x+=gap;gap*=1.13}
+    noise(t+.98,.09,.7,'lowpass',900,1);tone(t+.98,150,.16,.35,'sine',70);noise(t+1.07,.04,.25,'bandpass',2600,5)}
+  else if(type==='result'){const n=arg||1;tone(t,PENTA[n-1],.35,.22,'triangle',null,true);tone(t,PENTA[n-1]*2,.25,.06,'sine',null,true)}
+  else if(type==='six'){[1046.5,1318.5,1568,2093].forEach((f,k)=>tone(t+k*.07,f,.45,.16,'sine',null,true));noise(t,.5,.05,'highpass',6000,1)}
+  else if(type==='hop'){hopN=(hopN+1)%6;tone(t,700+hopN*60,.06,.22,'triangle');noise(t,.025,.18,'bandpass',3200,4)}
+  else if(type==='capture'){noise(t,.45,.55,'bandpass',3500,2,250);tone(t+.05,110,.4,.4,'sine',45);tone(t+.02,520,.25,.1,'sawtooth',130)}
+  else if(type==='home'){[523.25,659.25,783.99,1046.5].forEach((f,k)=>tone(t+k*.09,f,.5,.18,'triangle',null,true))}
+  else if(type==='win'){[[523.25,0],[659.25,.15],[783.99,.3],[1046.5,.45],[783.99,.62],[1046.5,.75]].forEach(([f,d])=>{tone(t+d,f,.5,.2,'triangle',null,true);tone(t+d,f/2,.5,.08,'sine')});[523.25,659.25,783.99].forEach(f=>tone(t+.95,f,1.4,.12,'triangle',null,true))}
+  else if(type==='start'){[783.99,1046.5,1318.5].forEach((f,k)=>tone(t+k*.08,f,.4,.14,'sine',null,true))}
   }catch(e){}
+}
+// gentle campfire crackle in the background while the game screen is open
+function fire(on){
+  clearTimeout(fireTimer);if(!on||muted||reduce)return;
+  const pop=()=>{try{ac();const t=AC.currentTime;const big=Math.random()<.15;noise(t,big?.06:.02,big?.12:.035+Math.random()*.04,'highpass',big?1500:2500+Math.random()*3000,1)}catch(e){}fireTimer=setTimeout(pop,60+Math.random()*(Math.random()<.2?600:220))};pop();
 }
 
 /* ---------- state ---------- */
-function fresh(players){return {players,pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,dice:1,rolled:false,tries:0,winner:null}}
+function fresh(players){return {players,pieces:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:0,dice:1,rolled:false,tries:0,winner:null,places:[]}}
 const abs=(t,r)=>(t*10+r)%40;
 function posOf(t,i){const r=S.pieces[t][i];if(r<0){const b=TEAMS[t].base,s=SLOTS[i];return [b[0]+s[0],b[1]+s[1]]}if(r<=39)return B.track[abs(t,r)];return B.homes[t][r-40]}
 
@@ -362,7 +469,9 @@ function pawnSVG(t){
   const c=TEAMS[t];
   return `<svg viewBox="0 0 40 60" aria-hidden="true"><defs><radialGradient id="g${t}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="${c.hex}"/><stop offset="1" stop-color="${c.dark}"/></radialGradient></defs>
   <ellipse cx="20" cy="54" rx="15" ry="5" fill="${c.dark}"/><path d="M6 54 C8 42 14 38 15 30 L25 30 C26 38 32 42 34 54 Z" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/>
-  <ellipse cx="20" cy="30" rx="8.5" ry="3" fill="${c.dark}"/><circle cx="20" cy="18" r="10" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/><circle cx="16.5" cy="14.5" r="3" fill="#fff" opacity=".7"/></svg>`;
+  <ellipse cx="20" cy="30" rx="8.5" ry="3" fill="${c.dark}"/><circle cx="20" cy="18" r="10.5" fill="url(#g${t})" stroke="#fff" stroke-width="1.6"/>
+  <g transform="translate(13.2,11.2) scale(.57)">${EMB[t]('#fff')}</g>
+  <g transform="translate(14,37) scale(.5)" opacity=".9">${EMB[t]('#fff')}</g></svg>`;
 }
 const ICON={
   mountain:'<svg viewBox="0 0 24 24"><path d="M2 20 9 7l4 6 2-3 7 10z" fill="#3A1D04"/><path d="M9 7l2 3H7z" fill="#fff"/></svg>',
@@ -377,12 +486,14 @@ const CAT_ICON=c=>/PLANIN|DOM|SELO/.test(c)?'mountain':/JEZER|VODOPAD|KUPANJE|KA
 const ang=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
 function drawBoard(){
   plane.innerHTML='<div class="mapimg"></div><canvas id="fx"></canvas>';
+  // route: dark bed + glowing dashed trail, team-coloured lanes to the fire
   const T=B.track,pts=T.map(p=>p.join(',')).join(' ');
   let svg='<svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+
     '<polygon points="'+pts+'" fill="none" stroke="rgba(10,18,28,.75)" stroke-width="2.6" stroke-linejoin="round"/>'+
     '<polygon points="'+pts+'" fill="none" stroke="#FFD27A" stroke-width=".55" stroke-dasharray="1.2 1.1" stroke-linejoin="round" opacity=".9"/>';
   B.homes.forEach((h,t)=>{if(S.players[t]==='off')return;const s=T[t*10];svg+='<polyline points="'+[s,...h,B.center].map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+TEAMS[t].hex+'" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>'});
   plane.insertAdjacentHTML('beforeend',svg+'</svg>');
+  // direction arrows between cells
   for(let i=2;i<40;i+=5){const a=T[i],b=T[(i+1)%40];const e=document.createElement('div');e.className='arrow';e.style.left=(a[0]+b[0])/2+'%';e.style.top=(a[1]+b[1])/2+'%';e.style.setProperty('--a',ang(a,b)+'deg');e.innerHTML=ICON.chev;plane.appendChild(e)}
   T.forEach((p,i)=>{const c=document.createElement('div');const d=B.labels[i];c.className='cell'+(d>=0?' dest':'')+(i%10===0?' start':'');c.style.left=p[0]+'%';c.style.top=p[1]+'%';
     if(i%10===0){const tm=TEAMS[i/10];c.style.background=`radial-gradient(circle at 38% 30%,rgba(255,255,255,.45) 0 13%,transparent 14%),radial-gradient(circle at 50% 55%, ${tm.hex}, ${tm.dark} 75%)`;c.style.boxShadow=`0 0 0 3px #fff,0 0 0 5px rgba(10,18,28,.85),0 0 18px 4px ${tm.hex},0 4px 0 4px rgba(0,0,0,.45)`;c.innerHTML=ICON.flag+(S.players[i/10]!=='off'?'<b style="background:'+tm.hex+'">START</b>':'')}
@@ -391,27 +502,18 @@ function drawBoard(){
   B.homes.forEach((h,t)=>h.forEach((p,k)=>{if(S.players[t]==='off')return;const tm=TEAMS[t];const c=document.createElement('div');c.className='cell home';c.style.left=p[0]+'%';c.style.top=p[1]+'%';c.style.background=`radial-gradient(circle at 38% 30%,rgba(255,255,255,.4) 0 13%,transparent 14%),radial-gradient(circle at 50% 55%, ${tm.hex}, ${tm.dark} 80%)`;c.innerHTML='<i>'+(k+1)+'</i>';plane.appendChild(c)}));
   const cf=document.createElement('div');cf.className='campfire';cf.style.left=B.center[0]+'%';cf.style.top=B.center[1]+'%';plane.appendChild(cf);
   const gl=document.createElement('div');gl.className='goal';gl.style.left=B.center[0]+'%';gl.style.top=(B.center[1]+7.2)+'%';gl.textContent='CILJ';plane.appendChild(gl);
-  TEAMS.forEach((tm,t)=>{if(S.players[t]==='off')return;const b=document.createElement('div');b.className='base '+tm.pos;b.dataset.t=t;b.style.left=tm.base[0]+'%';b.style.top=tm.base[1]+'%';b.style.color=tm.hex;
-    b.innerHTML='<div class="tent">'+ICON.tent+'</div>'+[[27,27],[73,27],[27,73],[73,73]].map(([x,y])=>'<i class="slot" style="left:'+x+'%;top:'+y+'%"></i>').join('')+'<span class="lbl">⛺ '+esc(baseLabel(t))+'</span>';plane.appendChild(b)});
+  TEAMS.forEach((tm,t)=>{if(S.players[t]==='off')return;const b=document.createElement('div');b.className='base '+tm.pos;b.style.left=tm.base[0]+'%';b.style.top=tm.base[1]+'%';b.style.color=tm.hex;
+    b.innerHTML='<div class="tent">'+embSvg(t,tm.hex)+'</div>'+[[27,27],[73,27],[27,73],[73,73]].map(([x,y])=>'<i class="slot" style="left:'+x+'%;top:'+y+'%"></i>').join('')+'<span class="lbl">'+embSvg(t,tm.hex,'li')+tm.name+'</span>';plane.appendChild(b)});
+  // printed plaque with both logos on the board (dark sea area, south-west)
+  const pl=document.createElement('div');pl.className='plaque';pl.innerHTML='<img src="csc_logo.png" alt="Children\'s Summer Camp"><img class="v" src="vk_logo.png" alt="Agencija VK">';plane.appendChild(pl);
   const fb=document.createElement('div');fb.className='firebill';fb.style.left=B.center[0]+'%';fb.style.top=B.center[1]+'%';fb.innerHTML='<canvas id="fire" width="120" height="160"></canvas>';plane.appendChild(fb);
-  S.pieces.forEach((arr,t)=>{if(S.players[t]==='off')return;arr.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='pawn';p.id='p'+t+i;p.setAttribute('aria-label',TEAMS[t].name+' figura '+(i+1));p.innerHTML='<div class="shadow"></div><div class="fig"><div class="hopper">'+pawnSVG(t)+'</div></div>';p.addEventListener('click',e=>{if(e.detail===0)pick(t,i)});plane.appendChild(p)})});
+  S.pieces.forEach((arr,t)=>{if(S.players[t]==='off')return;arr.forEach((r,i)=>{const p=document.createElement('button');p.type='button';p.className='pawn';p.id='p'+t+i;p.setAttribute('aria-label',TEAMS[t].name+' figura '+(i+1));p.innerHTML='<div class="shadow"></div><div class="fig"><div class="hopper">'+pawnSVG(t)+'</div></div>';p.addEventListener('click',()=>pick(t,i));plane.appendChild(p)})});
   placeAll();sizeFx();
 }
-// pawns sharing one field are spread a little so all of them stay visible
-const STACK={2:[[-1.6,0],[1.6,0]],3:[[-1.6,-1.1],[1.6,-1.1],[0,1.4]],4:[[-1.6,-1.4],[1.6,-1.4],[-1.6,1.4],[1.6,1.4]]};
-function placeAll(){const groups={};S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{if(r<0||r>39||!$('p'+t+i))return;const k=abs(t,r);(groups[k]=groups[k]||[]).push(t*4+i)}));
-  S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{const el=$('p'+t+i);if(!el)return;let p=posOf(t,i);if(r>=0&&r<=39){const g=groups[abs(t,r)];if(g.length>1){const o=STACK[Math.min(4,g.length)][g.indexOf(t*4+i)%4];p=[p[0]+o[0],p[1]+o[1]]}}el.style.left=p[0]+'%';el.style.top=p[1]+'%'}))}
-
-// taps on the tilted 3D board: pick the glowing pawn nearest to the finger
-document.querySelector('.scene').addEventListener('click',e=>{
-  const c=[...document.querySelectorAll('.pawn.can')];if(!c.length||!e.detail)return;
-  let best=null,bd=1e9;
-  c.forEach(el=>{const f=el.querySelector('.fig').getBoundingClientRect(),r=el.getBoundingClientRect();const cx=(r.left+r.right)/2,cy=(Math.min(f.top,r.top)+Math.max(f.bottom,r.bottom))/2;const d=Math.hypot(e.clientX-cx,e.clientY-cy);if(d<bd){bd=d;best=el}});
-  if(best&&bd<70)pick(+best.id[1],+best.id[2]);
-});
+function placeAll(){S.pieces.forEach((arr,t)=>arr.forEach((r,i)=>{const el=$('p'+t+i);if(!el)return;const p=posOf(t,i);el.style.left=p[0]+'%';el.style.top=p[1]+'%'}))}
 
 /* ---------- fx canvas: fireflies, bursts, fire ---------- */
-function sizeFx(){const c=$('fx');if(!c)return;const d=Math.min(2,devicePixelRatio||1);c.width=Math.max(1,plane.offsetWidth*d);c.height=Math.max(1,plane.offsetHeight*d)}
+function sizeFx(){const c=$('fx');if(!c)return;const r=c.getBoundingClientRect();const d=Math.min(2,devicePixelRatio||1);c.width=Math.max(1,plane.offsetWidth*d);c.height=Math.max(1,plane.offsetHeight*d)}
 addEventListener('resize',sizeFx);
 for(let k=0;k<26;k++)flies.push({x:Math.random(),y:Math.random(),a:Math.random()*6.28,s:.0006+Math.random()*.0009,p:Math.random()*6.28});
 function burst(xp,yp,col,n=26){for(let k=0;k<n;k++){const a=Math.random()*6.28,v=.002+Math.random()*.006;fxParts.push({x:xp/100,y:yp/100,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col})}}
@@ -441,328 +543,133 @@ const ROT={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
 let spin=0;
 function showDie(n,anim){const c=$('cube');spin+=anim?2:0;const r=ROT[n];c.style.transition=anim&&!reduce?'transform 1s cubic-bezier(.2,.9,.25,1)':'none';c.style.transform=`rotateX(${r[0]+spin*360}deg) rotateY(${r[1]+spin*360}deg) rotateZ(${anim?(Math.random()*20-10):0}deg)`}
 
-/* ---------- labels ---------- */
-function who(t){ // player name for a team in online play
-  if(!NET.on)return S.players[t]==='cpu'?'računar':'';
-  if(isBot(t))return 'računar';
-  const s=NET.seats[t];return s?s.name:'';
-}
-function turnLabel(t){
-  if(NET.on)return t===NET.seat?'Tvoj red':TEAMS[t].name+(who(t)?' ('+who(t)+')':'');
-  return TEAMS[t].name;
-}
-function baseLabel(t){return NET.on&&who(t)?TEAMS[t].name+' · '+who(t):TEAMS[t].name}
-const myTurn=()=>NET.on&&S.turn===NET.seat;
-
 /* ---------- ui ---------- */
 function say(t){$('msg').textContent=t}
-function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function showCard(field){const l=B.labels[field];if(l<0)return;const d=B.dest[l],c=$('card');c.querySelector('small').textContent=d.c;c.querySelector('strong').textContent=d.n;c.querySelector('span').textContent=d.p;c.classList.add('on');clearTimeout(cardT);cardT=setTimeout(()=>c.classList.remove('on'),2800)}
 function renderPanel(){
-  const t=S.turn;$('turnChip').style.background=TEAMS[t].hex;$('turnChip').style.color=TEAMS[t].hex;
-  $('turnName').textContent=NET.on?(t===NET.seat?TEAMS[t].name+' · ti':TEAMS[t].name+(who(t)?' · '+who(t):'')):TEAMS[t].name+(S.players[t]==='cpu'?' · računar':'');
-  const canRoll=NET.on?(myTurn()&&waiting&&!S.rolled&&!NET.queue.length&&!NET.sent):(!busy&&!S.rolled&&S.players[t]==='human');
-  $('rollBtn').disabled=!canRoll||S.winner!==null;
-  $('rollBtn').textContent=NET.on&&!myTurn()&&S.winner===null?'Čeka se…':'Baci kocku';
-  $('newBtn').hidden=NET.on;
+  const t=S.turn;$('turnChip').style.borderColor=TEAMS[t].hex;$('turnChip').innerHTML=embSvg(t,TEAMS[t].hex);$('turnName').textContent=(NET?who(t)+' · ':'')+TEAMS[t].name+(S.players[t]==='cpu'?' · računar':'');
+  $('rollBtn').disabled=busy||S.rolled||S.winner!==null||S.players[t]!=='human';
   const box=$('teams');box.innerHTML='';
   TEAMS.forEach((tm,k)=>{const row=document.createElement('div');row.className='team';const home=S.pieces[k].filter(r=>r>=40).length;
-    row.innerHTML='<span class="chip" style="background:'+tm.hex+';color:'+tm.hex+'"></span><label for="sel'+k+'"></label><span class="score">'+(S.players[k]==='off'?'–':home+'/4')+'</span>';
-    row.querySelector('label').textContent=tm.name;
-    if(NET.on){const w=document.createElement('span');w.className='who';w.textContent=S.players[k]==='off'?'ne igra':(k===NET.seat?'ti':who(k));row.insertBefore(w,row.querySelector('.score'));box.appendChild(row);return}
+    row.innerHTML='<span class="emb" style="border-color:'+tm.hex+'">'+embSvg(k,tm.hex)+'</span><label for="sel'+k+'">'+(NET&&NET.names[k]?NET.names[k]+(k===NET.mySlot?' (ti)':''):tm.name)+'</label><span class="score">'+(S.players[k]==='off'?'–':((S.places||[]).includes(k)?['🥇','🥈','🥉'][S.places.indexOf(k)]+' ':'')+home+'/4')+'</span>';
     const sel=document.createElement('select');sel.id='sel'+k;[['human','Igrač'],['cpu','Računar'],['off','Ne igra']].forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;if(S.players[k]===v)o.selected=true;sel.appendChild(o)});
     sel.addEventListener('change',()=>{const pl=S.players.slice();pl[k]=sel.value;if(pl.filter(x=>x!=='off').length<2){sel.value=S.players[k];say('Trebaju bar 2 tima.');return}newGame(pl)});
+    sel.hidden=true;
     row.appendChild(sel);box.appendChild(row)});
 }
 
 /* ---------- rules ---------- */
-// start fields are safe zones: nobody can be knocked off there, pieces of any team can share them
-const SAFE=a=>a%10===0;
-// own pieces may stand together on the track; each of the 4 home slots holds one piece
-function moves(t,d){const out=[];S.pieces[t].forEach((r,i)=>{if(r<0){if(d===6)out.push({i,to:0});return}const nr=r+d;if(nr>43)return;if(nr>=40&&S.pieces[t].includes(nr))return;out.push({i,to:nr})});return out}
+function moves(t,d){const out=[];S.pieces[t].forEach((r,i)=>{if(r<0){if(d===6&&!S.pieces[t].includes(0))out.push({i,to:0});return}const nr=r+d;if(nr>43||S.pieces[t].includes(nr))return;out.push({i,to:nr})});return out}
 const onTrack=t=>S.pieces[t].some(r=>r>=0&&r<=39);
-// game waits for the player whose turn it is (roll or pick); online, queued moves from the host are applied here
-function awaitInput(){waiting=true;NET.sent=false;renderPanel();if(NET.on){pump();hostBot()}}
-function roll(){ // local play only
-  if(NET.on||busy||S.rolled||S.winner!==null)return;
-  applyRoll(rnd6());
-}
-function applyRoll(d){
-  busy=true;waiting=false;renderPanel();snd('roll');
-  S.dice=d;showDie(S.dice,true);
+function roll(forced){
+  if(busy||S.rolled||S.winner!==null)return;
+  if(typeof forced!=='number')forced=0;
+  if(NET&&!forced){NET.wantRoll();return} // online: the roll goes through the server, every phone applies it
+  busy=true;renderPanel();snd('roll');
+  S.dice=forced||1+Math.floor(Math.random()*6);showDie(S.dice,true);
   later(finishRoll,reduce?50:1000);
 }
 function finishRoll(){
-  const t=S.turn;S.rolled=true;busy=false;if(S.dice===6)snd('six');
-  const m=moves(t,S.dice);
-  if(!NET.on||t===NET.seat)m.forEach(x=>$('p'+t+x.i).classList.add('can'));
+  const t=S.turn;S.rolled=true;busy=false;if(S.dice===6)snd('six');else snd('result',S.dice);
+  const m=moves(t,S.dice);m.forEach(x=>$('p'+t+x.i).classList.add('can'));
   if(!m.length){
-    if(!onTrack(t)&&S.dice!==6&&S.tries<2){S.tries++;S.rolled=false;say((NET.on&&!myTurn()?TEAMS[t].name+': pala je ':'Pala je ')+S.dice+'. Pokušaj '+(S.tries+1)+' od 3 za šesticu.');renderPanel();if(S.players[t]==='cpu')later(roll,700);else awaitInput();return}
+    if(!onTrack(t)&&S.dice!==6&&S.tries<2){S.tries++;S.rolled=false;say('Pala je '+S.dice+'. Pokušaj '+(S.tries+1)+' od 3 za šesticu.');renderPanel();if(S.players[t]==='cpu')later(roll,700);return}
     say('Pala je '+S.dice+'. Nema poteza.');renderPanel();later(nextTurn,900);return}
   if(S.players[t]==='cpu'){say(TEAMS[t].name+' bacaju '+S.dice+'…');renderPanel();later(()=>cpuMove(m),700);return}
-  if(NET.on&&!myTurn())say(turnLabel(t)+' – pala je '+S.dice+'. Bira figuru…');
-  else say('Pala je '+S.dice+'! Dodirni figuru koja svijetli.');
-  awaitInput();
+  if(S.players[t]==='remote'){say('Pala je '+S.dice+'. '+who(t)+' bira figuru…');renderPanel();return}
+  say('Pala je '+S.dice+'! Dodirni figuru koja svijetli.');renderPanel();
 }
-function bestMove(t,m){let best=null,bs=-1e9;m.forEach(x=>{const r=S.pieces[t][x.i];let s=x.to;if(r<0)s+=60;if(x.to>=40)s+=80;if(x.to<=39){const a=abs(t,x.to);if(!SAFE(a))S.pieces.forEach((arr,o)=>{if(o!==t&&S.players[o]!=='off'&&arr.some(rr=>rr>=0&&rr<=39&&abs(o,rr)===a))s+=100});else s+=6;if(B.labels[a]>=0)s+=4}if(r===0)s+=10;if(s>bs){bs=s;best=x}});return best}
-function cpuMove(m){const t=S.turn;const b=bestMove(t,m);doMove(t,b.i,b.to)}
-function pick(t,i){
-  if(NET.on){
-    if(t!==NET.seat||t!==S.turn||!waiting||!S.rolled||NET.sent)return;
-    if(!moves(t,S.dice).some(x=>x.i===i))return;
-    NET.sent=true;document.querySelectorAll('.pawn.can').forEach(p=>p.classList.remove('can'));
-    netAct({a:'pick',i});return;
-  }
-  if(busy||!S.rolled||t!==S.turn||S.players[t]!=='human')return;const m=moves(t,S.dice).find(x=>x.i===i);if(m)doMove(t,i,m.to)}
+function cpuMove(m){const t=S.turn;let best=null,bs=-1e9;m.forEach(x=>{const r=S.pieces[t][x.i];let s=x.to;if(r<0)s+=60;if(x.to>=40)s+=80;if(x.to<=39){const a=abs(t,x.to);S.pieces.forEach((arr,o)=>{if(o!==t&&S.players[o]!=='off'&&arr.some(rr=>rr>=0&&rr<=39&&abs(o,rr)===a))s+=100});if(B.labels[a]>=0)s+=4}if(r===0)s+=10;if(s>bs){bs=s;best=x}});doMove(t,best.i,best.to)}
+function pick(t,i){if(busy||!S.rolled||t!==S.turn||S.players[t]!=='human')return;const m=moves(t,S.dice).find(x=>x.i===i);if(!m)return;if(NET){NET.wantMove(t,i);return}doMove(t,i,m.to)}
+function who(t){return NET&&NET.names[t]?NET.names[t]:TEAMS[t].name}
 function hop(el){el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop');snd('hop')}
 function doMove(t,i,to){
-  busy=true;waiting=false;document.querySelectorAll('.pawn.can').forEach(p=>p.classList.remove('can'));
+  busy=true;document.querySelectorAll('.pawn.can').forEach(p=>p.classList.remove('can'));
   const el=$('p'+t+i),from=S.pieces[t][i];
   const steps=from<0?[0]:Array.from({length:to-from},(_,k)=>from+k+1);let k=0;
   const step=()=>{S.pieces[t][i]=steps[k];const p=posOf(t,i);el.style.left=p[0]+'%';el.style.top=p[1]+'%';hop(el);k++;if(k<steps.length)later(step,reduce?0:210);else later(land,reduce?0:220)};
   const land=()=>{
-    let text='',cap=false;const p=posOf(t,i);
+    let text='';const p=posOf(t,i);
     if(to<=39){const a=abs(t,to);
-      if(!SAFE(a))S.pieces.forEach((arr,o)=>{if(o===t)return;arr.forEach((rr,j)=>{if(rr>=0&&rr<=39&&abs(o,rr)===a){arr[j]=-1;cap=true;const v=$('p'+o+j);v.classList.add('slow');setTimeout(()=>v.classList.remove('slow'),700);burst(p[0],p[1],TEAMS[o].hex,34);snd('capture');text=TEAMS[t].name+' šalju '+TEAMS[o].name+' nazad u šator!'}})});
+      S.pieces.forEach((arr,o)=>{if(o===t)return;arr.forEach((rr,j)=>{if(rr>=0&&rr<=39&&abs(o,rr)===a){arr[j]=-1;const v=$('p'+o+j);v.classList.add('slow');const q=posOf(o,j);v.style.left=q[0]+'%';v.style.top=q[1]+'%';later(()=>v.classList.remove('slow'),700);burst(p[0],p[1],TEAMS[o].hex,34);snd('capture');text=TEAMS[t].name+' šalju '+TEAMS[o].name+' nazad u šator!'}})});
       showCard(a);
     } else {burst(p[0],p[1],'#FFD27A',30);snd('home');text='Figura stigla do logorske vatre!'}
-    busy=false;placeAll();if(text)toast(text+(cap?' Dodatno bacanje!':''));
-    if(S.pieces[t].every(r=>r>=40)){S.winner=t;renderPanel();later(()=>showWin(t),500);return}
-    if(S.dice===6||cap){S.rolled=false;S.tries=0;say((cap?'Figura srušena':'Šestica')+' – '+((!NET.on&&S.players[t]==='human')||myTurn()?'baci opet!':TEAMS[t].name+' bacaju opet!'));renderPanel();if(S.players[t]==='cpu')later(roll,800);else awaitInput();return}
+    busy=false;if(text)toast(text);
+    if(S.pieces[t].every(r=>r>=40)&&!S.places.includes(t)){S.places.push(t);
+      const active=S.players.filter(p=>p!=='off').length,limit=NET?active-1:(full4()?3:1);
+      if(S.places.length>=limit){S.winner=t}
+      if(NET)NET.onPlace(t,S.places.length);
+      renderPanel();later(()=>showWin(t,S.places.length),500);
+      if(NET&&S.winner===null)later(nextTurn,2600);
+      return}
+    if(S.dice===6){S.rolled=false;S.tries=0;say('Šestica – '+TEAMS[t].name+' bacaju opet!');renderPanel();if(S.players[t]==='cpu')later(roll,800);return}
     say(text||'Potez odigran.');renderPanel();later(nextTurn,650);
   };
   step();
 }
-function nextTurn(){let t=S.turn;do{t=(t+1)%4}while(S.players[t]==='off');S.turn=t;S.rolled=false;S.tries=0;renderPanel();
-  if(S.players[t]==='cpu'){say('Na redu: '+TEAMS[t].name+' (računar)…');later(roll,700);return}
-  if(NET.on)say(myTurn()?'Tvoj red – baci kocku!':'Na redu: '+turnLabel(t)+'…');
-  else say('Na redu: '+TEAMS[t].name+' – baci kocku!');
-  awaitInput();
-}
-function newGame(players){gen++;S=fresh(players||S.players);busy=false;waiting=false;let t=0;while(S.players[t]==='off')t++;S.turn=t;drawBoard();renderPanel();showDie(1,false);
-  if(S.players[t]==='cpu'){say('Počinju '+TEAMS[t].name+' (računar).');later(roll,800);return}
-  if(NET.on)say((myTurn()?'Ti počinješ':'Počinje '+turnLabel(t))+'. Za izlazak iz šatora treba šestica.');
-  else say('Na redu: '+TEAMS[t].name+'. Za izlazak iz šatora treba šestica.');
-  awaitInput();
-}
+function full4(){return S.players.every(p=>p==='human')}
+function nextTurn(){let t=S.turn;do{t=(t+1)%4}while(S.players[t]==='off'||(S.places||[]).includes(t));S.turn=t;S.rolled=false;S.tries=0;renderPanel();if(S.players[t]==='cpu'){say('Na redu: '+TEAMS[t].name+' (računar)…');later(roll,700)}else if(S.players[t]==='remote')say('Na redu: '+who(t)+' ('+TEAMS[t].name+')…');else say('Na redu: '+(NET?'ti':TEAMS[t].name)+' – baci kocku!')}
+function newGame(players){S=fresh(players||S.players);busy=false;let t=0;while(S.players[t]==='off')t++;S.turn=t;drawBoard();renderPanel();showDie(1,false);
+  if(S.players[t]==='cpu'){say('Počinju '+TEAMS[t].name+' (računar).');later(roll,800)}else say('Na redu: '+TEAMS[t].name+'. Za izlazak iz šatora treba šestica.')}
 
 /* ---------- win + confetti ---------- */
-function showWin(t){
+// points: 4 players 5/3/1, 3 players 3/1, 2 players 2, win against the computer 1
+function ptsFor(np,place){return np>=4?[5,3,1][place-1]||0:np===3?[3,1][place-1]||0:np===2?(place===1?2:0):0}
+function showWin(t,place){
+  place=place||1;const over=S.winner!==null;
   snd('win');
-  const nm=NET.on&&who(t)?' ('+esc(who(t))+')':'';
-  $('winTitle').textContent=NET.on&&t===NET.seat?'Pobijedio si!':'Pobjeda!';
-  $('winText').innerHTML='<b style="color:'+TEAMS[t].hex+'">'+TEAMS[t].name+nm+'</b> su prvi stigli do logorske vatre Children\'s Summer Campa!'+(NET.on&&!NET.host?'<br>Domaćin sobe može pokrenuti novu igru.':'');
-  $('againBtn').hidden=NET.on&&!NET.host;
-  $('winModal').hidden=false;confetti();
+  $('winTitle').textContent=place===1?'Pobjeda!':place+'. mjesto!';
+  const nm=NET?who(t)+' ('+TEAMS[t].name+')':TEAMS[t].name;
+  $('winText').innerHTML='<b style="color:'+TEAMS[t].hex+'"></b> '+(place===1?(NET?'je prvi stigao':'su prvi stigli')+' do logorske vatre Children\'s Summer Campa!':(NET?'je stigao ':'su stigli ')+place+'. do logorske vatre!')+(over?'':' Igra se nastavlja za '+(place+1)+'. mjesto.');
+  $('winText').querySelector('b').textContent=nm;
+  let info='';const mine=S.players[t]==='human',O=window.ONLINE;
+  if(NET){if(mine){const p=ptsFor(NET.np,place);info=p>0?(O&&O.registered()?'+'+ptsTxt(p)+' za nagradnu igru 🏆':'Ovo bi bilo +'+ptsTxt(p)+' – prijavi se imenom i emailom da dobiješ bodove.'):''}}
+  else{const hum=S.players.filter(p=>p==='human').length,cpu=S.players.filter(p=>p==='cpu').length;
+    if(mine&&hum===1&&cpu>0&&place===1){info=O&&O.registered()?'+1 bod za nagradnu igru 🏆':'Prijavi se imenom i emailom pa pobjede protiv računara donose 1 bod.';if(O)O.localWin()}
+    else if(mine&&hum>1)info='Igra na jednom mobitelu se ne boduje. Za bodove igrajte online – svako sa svog mobitela.'}
+  $('rankInfo').textContent=info;$('rankInfo').hidden=!info;
+  $('againBtn').textContent=NET?(over?'Početni ekran':'Gledaj dalje'):(over?'Igraj ponovo':'Nastavi igru');
+  $('winModal').hidden=false;if(place===1)confetti();
 }
+
+/* ---------- leaderboard (data from online.js) ---------- */
+function ptsTxt(w){const d=w%10,dd=w%100;return w+(d===1&&dd!==11?' bod':(d>=2&&d<=4&&(dd<12||dd>14)?' boda':' bodova'))}
+function lbRender(top){const ol=$('lbList');ol.innerHTML='';
+  if(!top.length){ol.innerHTML='<p class="lbEmpty">Još nema pobjednika – budi prvi!</p>';return}
+  top.forEach((x,i)=>{const li=document.createElement('li');const pl=document.createElement('span');pl.className='pl';pl.textContent=i<3?['🥇','🥈','🥉'][i]:i+1;const n=document.createElement('span');n.className='n';n.textContent=x.n;const w=document.createElement('span');w.className='w';w.textContent=ptsTxt(x.w);li.append(pl,n,w);ol.appendChild(li)})}
+function fmtD(d){const x=new Date(d+'T00:00:00');return x.getDate()+'.'+(x.getMonth()+1)+'.'+x.getFullYear()+'.'}
+async function openLb(){
+  $('lbPeriod').textContent=CONTEST.start&&CONTEST.end?'Traje od '+fmtD(CONTEST.start)+' do '+fmtD(CONTEST.end):'';
+  $('lbModal').hidden=false;
+  if(!window.ONLINE){$('lbList').innerHTML='<p class="lbEmpty">Lista najboljih stiže uskoro!</p>';return}
+  $('lbList').innerHTML='<p class="lbEmpty">Učitavam…</p>';
+  try{lbRender(await window.ONLINE.top())}catch(e){console.warn(e);$('lbList').innerHTML='<p class="lbEmpty">Lista se trenutno ne može učitati. Pokušaj kasnije.</p>'}
+}
+['lbBtn1','lbBtn2'].forEach(id=>$(id).addEventListener('click',openLb));
+/* ---------- bug report ---------- */
+function openBug(){$('bugMsg').textContent='';$('bugMsg').className='formMsg';$('bugSend').disabled=false;$('bugText').value='';const p=JSON.parse(localStorage.getItem('cscLogin')||'{}');$('bugMail').value=p.e||'';$('bugModal').hidden=false;setTimeout(()=>$('bugText').focus(),50)}
+['bugBtn1','bugBtn2'].forEach(id=>$(id).addEventListener('click',openBug));
+$('bugClose').addEventListener('click',()=>{$('bugModal').hidden=true});
+$('bugModal').addEventListener('click',e=>{if(e.target.id==='bugModal')$('bugModal').hidden=true});
+$('bugForm').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('bugText').value.trim(),em=$('bugMail').value.trim(),out=$('bugMsg');
+  const say_=(t,ok)=>{out.textContent=t;out.className='formMsg '+(ok?'ok':'err')};
+  if(m.length<5)return say_('Opiši problem s par riječi.');
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return say_('Email nije ispravan (ili ga ostavi prazno).');
+  if(!window.ONLINE||!window.ONLINE.report)return say_('Prijava trenutno ne radi – provjeri internet pa probaj ponovo.');
+  const ctx={scr:innerWidth+'x'+innerHeight,ua:navigator.userAgent.slice(0,300),
+    mode:$('game').hidden?'pocetna':(NET?'online':'na mobitelu'),room:(NET&&NET.code)||'',
+    turn:S&&S.players?String(S.turn):'',pl:S&&S.players?S.players.join(','):''};
+  $('bugSend').disabled=true;say_('Šaljem…',true);
+  try{await window.ONLINE.report(m,em,ctx);say_('Hvala! Prijava je poslana. 🙌',true);setTimeout(()=>{$('bugModal').hidden=true},1600)}
+  catch(err){console.warn(err);$('bugSend').disabled=false;say_('Slanje nije uspjelo – provjeri internet pa probaj ponovo.')}
+});
+
+function closeLb(){$('lbModal').hidden=true}
+$('closeLb').addEventListener('click',closeLb);
+$('lbModal').addEventListener('click',e=>{if(e.target.id==='lbModal')closeLb()});
 function confetti(){if(reduce)return;const c=$('confetti');c.hidden=false;const g=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#F4A62A','#3FBF74','#3D93F0','#EF5A44','#F7C928','#FFF4DC'];const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:6+Math.random()*6,col:cols[Math.floor(Math.random()*cols.length)]}));let n=0;(function f(){g.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.col;g.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);g.restore()});if(++n<260)requestAnimationFrame(f);else c.hidden=true})()}
-
-/* ================= ONLINE (each player on their own phone) =================
-   Messages go through a free public MQTT relay. The room creator's page is the
-   "host": it rolls the dice and checks every move, then sends the same move to
-   everyone, and every phone plays it on its own board. */
-const qs=new URLSearchParams(location.search);
-const BROKERS=qs.get('broker')?[qs.get('broker')]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
-const MQTT_LIB=qs.get('mqttlib')||'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
-const NET={on:false,host:false,code:'',me:'',seat:-1,cli:null,seats:[null,null,null,null],bots:false,started:false,queue:[],seq:0,lastN:0,seen:{},hb:null,hostSeen:0,bix:0,sent:false,helloT:null};
-const rid=n=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let k=0;k<n;k++)s+=A[Math.floor(Math.random()*A.length)];return s};
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-// one id per open tab (kept across a reload of that tab), so two tabs or phones are never the same player
-(()=>{let me=null;try{me=sessionStorage.getItem('csc_me')}catch(e){}if(!me){me=rid(10);try{sessionStorage.setItem('csc_me',me)}catch(e){}}NET.me=me})();
-const TP=s=>'csckamp/v1/'+NET.code+'/'+s;
-const isBot=k=>NET.on&&NET.started&&S&&S.players[k]!=='off'&&(!NET.seats[k]||NET.seats[k].gone);
-function netStat(t){$('netstat1').textContent=t;$('netstat2').textContent=t}
-function pub(topic,obj){if(NET.cli)NET.cli.publish(topic,JSON.stringify(obj),{qos:1})}
-function myName(){const v=($('nameIn').value||'').trim().slice(0,14);if(v)store.set('csc_name',v);return v||'Igrač'}
-function loadMqtt(){return window.mqtt?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=MQTT_LIB;s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
-function connectBroker(url,will){return new Promise((ok,no)=>{let done=false;const c=mqtt.connect(url,{clientId:'csc_'+NET.me+'_'+rid(4),clean:true,connectTimeout:7000,reconnectPeriod:2000,keepalive:20,will});
-  const fail=e=>{if(done)return;done=true;clearTimeout(t);try{c.end(true)}catch(_){}no(e)};
-  const t=setTimeout(()=>fail(new Error('timeout')),8000);
-  c.once('connect',()=>{if(done)return;done=true;clearTimeout(t);ok(c)});c.once('error',fail)})}
-async function openLink(list,will){
-  try{await loadMqtt()}catch(e){netStat('Nema interneta – provjeri vezu i pokušaj ponovo.');return false}
-  for(let k=0;k<list.length;k++){try{NET.cli=await connectBroker(list[k].url,will);NET.bix=list[k].ix;break}catch(e){}}
-  if(!NET.cli){netStat('Ne mogu se povezati. Provjeri internet i pokušaj ponovo.');return false}
-  NET.cli.on('offline',()=>netStat('Veza prekinuta – pokušavam ponovo…'));
-  NET.cli.on('reconnect',()=>netStat('Ponovo se povezujem…'));
-  NET.cli.on('connect',()=>{netStat('');if(!NET.host)pub(TP('h'),{t:'hello',from:NET.me,name:NET.myName})});
-  return true;
-}
-function roomUrl(){let u=GAME_URL+'?soba='+NET.code;if(NET.bix)u+='&s='+NET.bix;if(qs.get('broker'))u+='&broker='+encodeURIComponent(qs.get('broker'));if(qs.get('mqttlib'))u+='&mqttlib='+encodeURIComponent(qs.get('mqttlib'));return u}
-function showRoom(){
-  $('lbEntry').hidden=true;$('lbRoom').hidden=false;$('roomCode').textContent=NET.code;
-  $('hostShare').hidden=!NET.host;$('botRow').hidden=!NET.host;$('startOnline').hidden=!NET.host;
-  if(NET.host){const u=roomUrl(),txt='Uđi u moju sobu i igraj „Ne ljuti se – CSC kamp“ sa mnom! 🎲 Kod sobe: '+NET.code+' (Igraj online → upiši kod) ';$('roomLink').value=u;
-    $('roomWa').href='https://wa.me/?text='+encodeURIComponent(txt+u);$('roomViber').href='viber://forward?text='+encodeURIComponent(txt+u);$('roomMsg').href='sms:?&body='+encodeURIComponent(txt+u)}
-  renderSeats();
-}
-function renderSeats(){
-  const box=$('seats');box.innerHTML='';
-  TEAMS.forEach((tm,k)=>{const s=NET.seats[k];const row=document.createElement('div');row.className='seat'+(s&&s.id===NET.me?' me':'');
-    row.innerHTML='<span class="chip" style="background:'+tm.hex+';color:'+tm.hex+'"></span><b></b><small></small>';
-    row.querySelector('b').textContent=tm.name;
-    row.querySelector('small').textContent=s?(s.name+(s.id===NET.me?' (ti)':'')+(k===0?' · domaćin':'')):(NET.bots?'računar':'čeka igrača…');
-    box.appendChild(row)});
-  const n=NET.seats.filter(Boolean).length;
-  if(NET.host){$('startOnline').disabled=!(n>=2||(NET.bots&&n>=1));netStat(n<2?'Čekamo da prijatelji uđu preko linka…':'Kad svi uđu, pritisni „Počni igru“.')}
-  else if(NET.seat>=0)netStat('Ti si: '+TEAMS[NET.seat].name+'. Čekamo da domaćin pokrene igru…');
-}
-function resetNet(){clearInterval(NET.hb);clearInterval(NET.helloT);if(NET.cli){try{NET.cli.end(true)}catch(e){}}Object.assign(NET,{on:false,host:false,code:'',seat:-1,cli:null,seats:[null,null,null,null],bots:false,started:false,queue:[],seq:0,lastN:0,seen:{},hb:null,hostSeen:0,bix:0,sent:false,helloT:null})}
-function leaveRoom(){if(NET.cli){if(NET.host)pub(TP('a'),{t:'end'});else pub(TP('h'),{t:'bye',from:NET.me})}const c=NET.cli;NET.cli=null;setTimeout(()=>{try{c&&c.end()}catch(e){}},300);resetNet();gen++}
-function showLobby(msg){
-  $('intro').hidden=true;$('game').hidden=true;$('winModal').hidden=true;$('lobby').hidden=false;
-  $('lbEntry').hidden=false;$('lbRoom').hidden=true;netStat(msg||'');scrollTo(0,0);
-  $('nameIn').value=$('nameIn').value||store.get('csc_name')||'';
-}
-
-/* ----- host ----- */
-async function hostRoom(){
-  NET.myName=myName();netStat('Pravim sobu…');$('hostBtn').disabled=true;
-  NET.code=rid(5);NET.host=true;
-  const ok=await openLink(BROKERS.map((url,ix)=>({url,ix})),{topic:'csckamp/v1/'+NET.code+'/a',payload:JSON.stringify({t:'end'}),qos:1});
-  $('hostBtn').disabled=false;
-  if(!ok){NET.host=false;return}
-  NET.on=true;NET.seat=0;NET.seats=[{id:NET.me,name:NET.myName},null,null,null];
-  NET.cli.subscribe(TP('h'),{qos:1});
-  NET.cli.on('message',(tp,buf)=>{let m;try{m=JSON.parse(buf.toString())}catch(e){return}hostMsg(m)});
-  showRoom();lobbyCast();
-  NET.hb=setInterval(hostTick,3000);
-}
-function lobbyCast(){pub(TP('a'),{t:'lobby',seats:NET.seats,bots:NET.bots})}
-function hostMsg(m){
-  if(!m||!m.from||m.from===NET.me)return;
-  NET.seen[m.from]=Date.now();
-  const seat=NET.seats.findIndex(s=>s&&s.id===m.from);
-  if(m.t==='hello'){
-    const name=String(m.name||'Igrač').slice(0,14);
-    if(seat>=0){const s=NET.seats[seat];const back=s.gone;s.name=name;s.gone=false;
-      if(NET.started){if(back){toast(name+' se vratio u igru');castSeats()}sendSync(m.from)}else lobbyCast();renderSeats();return}
-    // same name coming back after a reload or lost connection: give them their old seat instead of a second one
-    const stale=NET.seats.findIndex((s,k)=>k>0&&s&&s.name===name&&(s.gone||Date.now()-(NET.seen[s.id]||0)>6000));
-    if(stale>=0){const s=NET.seats[stale];s.id=m.from;s.gone=false;
-      if(NET.started){toast(name+' se vratio u igru');castSeats();sendSync(m.from)}else lobbyCast();renderSeats();return}
-    if(NET.started){pub(TP('a'),{t:'full',to:m.from,why:'started'});return}
-    const free=NET.seats.findIndex(s=>!s);
-    if(free<0){pub(TP('a'),{t:'full',to:m.from,why:'full'});return}
-    // two different players with the same name get a number, e.g. Denis and Denis 2
-    let nm=name,c=2;while(NET.seats.some(s=>s&&s.name===nm))nm=name+' '+(c++);
-    NET.seats[free]={id:m.from,name:nm};snd('join');renderSeats();lobbyCast();return}
-  if(seat<0)return;
-  if(m.t==='bye'){dropSeat(seat);return}
-  if(m.t==='sync'){sendSync(m.from);return}
-  if(m.t==='act'&&NET.started)hostTry(seat,m);
-}
-function dropSeat(k){
-  const s=NET.seats[k];if(!s||s.gone)return;
-  if(!NET.started){NET.seats[k]=null;renderSeats();lobbyCast();return}
-  s.gone=true;toast(s.name+' je izašao – umjesto njega igra računar');castSeats();hostBot();
-}
-function castSeats(){pub(TP('a'),{t:'seats',seats:NET.seats});renderPanel();if(S)drawLabels()}
-function drawLabels(){document.querySelectorAll('.base').forEach(b=>{b.querySelector('.lbl').textContent='⛺ '+baseLabel(+b.dataset.t)})}
-function hostTick(){
-  const now=Date.now();
-  NET.seats.forEach((s,k)=>{if(k===0||!s||s.gone)return;if(now-(NET.seen[s.id]||now)>14000)dropSeat(k)});
-  if(NET.started)pub(TP('a'),{t:'ping'});else lobbyCast();
-}
-function startOnlineGame(){
-  const n=NET.seats.filter(Boolean).length;if(!(n>=2||(NET.bots&&n>=1)))return;
-  NET.started=true;NET.seq=0;
-  const players=NET.seats.map(s=>s||NET.bots?'human':'off');
-  pub(TP('a'),{t:'start',seats:NET.seats,players});
-  beginOnline(players);
-}
-function issue(a){ // host: send a move to everyone and play it here too
-  a.n=++NET.seq;pub(TP('a'),Object.assign({t:'act'},a));
-  if(a.a==='new'){doNew();return}
-  NET.queue.push(a);pump();
-}
-function hostTry(seat,m){
-  if(m.a==='new'){return}
-  if(seat!==S.turn||!waiting||NET.queue.length||S.winner!==null)return;
-  if(m.a==='roll'&&!S.rolled)issue({a:'roll',d:rnd6()});
-  else if(m.a==='pick'&&S.rolled&&moves(S.turn,S.dice).some(x=>x.i===m.i))issue({a:'pick',i:m.i});
-}
-let botT=null;
-function hostBot(){
-  if(!NET.on||!NET.host||!waiting||!S||S.winner!==null||!isBot(S.turn))return;
-  clearTimeout(botT);
-  botT=later(()=>{if(!waiting||!isBot(S.turn)||NET.queue.length||S.winner!==null)return;
-    if(!S.rolled)issue({a:'roll',d:rnd6()});
-    else{const m=moves(S.turn,S.dice);if(m.length)issue({a:'pick',i:bestMove(S.turn,m).i})}},850);
-}
-function sendSync(to){
-  if(!NET.started)return;
-  if(!waiting||busy||NET.queue.length){setTimeout(()=>sendSync(to),400);return}
-  pub(TP('a'),{t:'sync',to,S,seats:NET.seats,seq:NET.seq});
-}
-
-/* ----- guest ----- */
-async function joinRoom(code){
-  code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(code.length!==5){netStat('Kod sobe ima 5 znakova.');return}
-  NET.myName=myName();NET.code=code;NET.host=false;netStat('Ulazim u sobu…');
-  const bi=Math.max(0,Math.min(BROKERS.length-1,+(qs.get('s')||0)||0));
-  const order=[bi].map(ix=>({url:BROKERS[ix],ix}));
-  const ok=await openLink(order,{topic:TP('h'),payload:JSON.stringify({t:'bye',from:NET.me}),qos:1});
-  if(!ok)return;
-  NET.on=true;
-  NET.cli.subscribe(TP('a'),{qos:1});
-  NET.cli.on('message',(tp,buf)=>{let m;try{m=JSON.parse(buf.toString())}catch(e){return}guestMsg(m)});
-  $('lbEntry').hidden=true;$('lbRoom').hidden=false;$('roomCode').textContent=NET.code;$('hostShare').hidden=true;$('botRow').hidden=true;$('startOnline').hidden=true;
-  $('seats').innerHTML='';netStat('Tražim sobu '+code+'…');
-  const hello=()=>pub(TP('h'),{t:'hello',from:NET.me,name:NET.myName});
-  hello();let tries=0;
-  NET.helloT=setInterval(()=>{if(NET.seat>=0){clearInterval(NET.helloT);return}if(++tries>4){clearInterval(NET.helloT);resetNet();showLobby('Soba '+code+' nije pronađena. Provjeri kod ili zamoli prijatelja da ponovo napravi sobu.');return}hello()},2500);
-  NET.hb=setInterval(()=>{pub(TP('h'),{t:'ping',from:NET.me});if(NET.hostSeen&&Date.now()-NET.hostSeen>16000)hostLost('Veza s domaćinom je prekinuta.')},4000);
-}
-function hostLost(msg){resetNet();gen++;showLobby(msg)}
-function guestMsg(m){
-  if(!m)return;
-  NET.hostSeen=Date.now();
-  if(m.to&&m.to!==NET.me)return;
-  if(m.t==='end'){hostLost('Domaćin je zatvorio sobu.');return}
-  if(m.t==='full'){const w=m.why==='started'?'Igra u toj sobi je već počela.':'Soba je puna (4 igrača).';resetNet();showLobby(w);return}
-  if(m.t==='lobby'){if(NET.started)return;NET.seats=m.seats;NET.bots=m.bots;const was=NET.seat;NET.seat=m.seats.findIndex(s=>s&&s.id===NET.me);if(was<0&&NET.seat>=0)snd('join');renderSeats();return}
-  if(m.t==='start'){NET.seats=m.seats;NET.seat=m.seats.findIndex(s=>s&&s.id===NET.me);if(NET.seat<0)return;NET.started=true;NET.lastN=0;beginOnline(m.players);return}
-  if(m.t==='seats'){NET.seats=m.seats;if(NET.started){renderPanel();drawLabels()}return}
-  if(m.t==='sync'){applySync(m);return}
-  if(m.t==='act'){
-    if(!NET.started||m.n<=NET.lastN)return;
-    if(m.n!==NET.lastN+1){pub(TP('h'),{t:'sync',from:NET.me});return}
-    NET.lastN=m.n;
-    if(m.a==='new'){doNew();return}
-    NET.queue.push(m);pump();
-  }
-}
-function applySync(m){
-  gen++;S=m.S;NET.seats=m.seats;NET.seat=m.seats.findIndex(s=>s&&s.id===NET.me);NET.lastN=m.seq;NET.queue=[];NET.started=true;busy=false;
-  $('lobby').hidden=true;$('intro').hidden=true;$('game').hidden=false;$('winModal').hidden=true;
-  drawBoard();showDie(S.dice,false);
-  if(S.rolled&&myTurn())moves(S.turn,S.dice).forEach(x=>$('p'+S.turn+x.i).classList.add('can'));
-  say(myTurn()?(S.rolled?'Pala je '+S.dice+'! Dodirni figuru koja svijetli.':'Tvoj red – baci kocku!'):'Na redu: '+turnLabel(S.turn)+'…');
-  awaitInput();requestAnimationFrame(sizeFx);
-}
-
-/* ----- both ----- */
-function netAct(a){ // my own roll / pick
-  if(NET.host)hostTry(NET.seat,a);
-  else pub(TP('h'),Object.assign({t:'act',from:NET.me},a));
-  renderPanel();
-  // if the move got lost on the way, let the player try again
-  const g=gen,n=NET.lastN+NET.seq;
-  setTimeout(()=>{if(g!==gen||!NET.on||!NET.sent||!waiting||(NET.lastN+NET.seq)!==n)return;NET.sent=false;if(S.rolled&&myTurn())moves(S.turn,S.dice).forEach(x=>$('p'+S.turn+x.i).classList.add('can'));renderPanel()},5000);
-}
-function pump(){
-  if(!NET.on||!waiting||!NET.queue.length)return;
-  const a=NET.queue.shift();waiting=false;
-  if(a.a==='roll'){if(S.rolled){awaitInput();return}applyRoll(a.d)}
-  else if(a.a==='pick'){const t=S.turn,mv=moves(t,S.dice).find(x=>x.i===a.i);if(S.rolled&&mv)doMove(t,a.i,mv.to);else awaitInput()}
-}
-function doNew(){$('winModal').hidden=true;NET.queue=[];newGame(S.players)}
-function beginOnline(players){
-  $('lobby').hidden=true;$('intro').hidden=true;$('game').hidden=false;$('winModal').hidden=true;
-  NET.queue=[];newGame(players);requestAnimationFrame(sizeFx);scrollTo(0,0);
-}
 
 /* ---------- share ---------- */
 function openShare(){
@@ -772,44 +679,43 @@ function openShare(){
   $('viberLink').href='viber://forward?text='+encodeURIComponent(SHARE_TEXT+' '+GAME_URL);
   $('shareModal').hidden=false;
 }
-function copyFrom(inp,btn,text){const done=()=>{btn.textContent='Kopirano ✓'};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>{inp.focus();inp.select();btn.textContent='Označeno – kopiraj'});else{inp.focus();inp.select();try{document.execCommand('copy');done()}catch(e){btn.textContent='Označeno – kopiraj'}}}
-$('copyBtn').addEventListener('click',()=>copyFrom($('shareLink'),$('copyBtn'),SHARE_TEXT+' '+GAME_URL));
-$('roomCopy').addEventListener('click',()=>copyFrom($('roomLink'),$('roomCopy'),$('roomLink').value));
+$('copyBtn').addEventListener('click',()=>{const inp=$('shareLink');navigator.clipboard.writeText(SHARE_TEXT+' '+GAME_URL).then(()=>{$('copyBtn').textContent='Kopirano ✓'},()=>{inp.focus();inp.select();$('copyBtn').textContent='Označeno – Ctrl+C'})});
 ['shareBtn1','shareBtn2','shareBtn3'].forEach(id=>$(id).addEventListener('click',openShare));
 $('closeShare').addEventListener('click',()=>$('shareModal').hidden=true);
 $('shareModal').addEventListener('click',e=>{if(e.target.id==='shareModal')$('shareModal').hidden=true});
 
 /* ---------- navigation ---------- */
 document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');preset=b.dataset.p}));
-function startGame(players){$('intro').hidden=true;$('lobby').hidden=true;$('game').hidden=false;newGame(players);requestAnimationFrame(sizeFx)}
-$('playBtn').addEventListener('click',()=>{snd('six');startGame(preset.split(','))});
-$('onlineBtn').addEventListener('click',()=>{snd('six');showLobby()});
-$('hostBtn').addEventListener('click',hostRoom);
-$('joinBtn').addEventListener('click',()=>joinRoom($('codeIn').value));
-$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom($('codeIn').value)});
-$('joinLinkBtn').addEventListener('click',()=>joinRoom(qs.get('soba')));
-$('lbBack').addEventListener('click',()=>{leaveRoom();$('lobby').hidden=true;$('intro').hidden=false;scrollTo(0,0)});
-$('botChk').addEventListener('change',()=>{NET.bots=$('botChk').checked;renderSeats();lobbyCast()});
-$('startOnline').addEventListener('click',startOnlineGame);
-$('menuBtn').addEventListener('click',()=>{if(NET.on)leaveRoom();$('game').hidden=true;$('intro').hidden=false;scrollTo(0,0)});
-$('newBtn').addEventListener('click',()=>newGame());
-$('againBtn').addEventListener('click',()=>{if(NET.on){if(NET.host)issue({a:'new'});return}$('winModal').hidden=true;newGame()});
-$('rollBtn').addEventListener('click',()=>{
-  if(NET.on){if(!myTurn()||!waiting||S.rolled||NET.sent)return;NET.sent=true;netAct({a:'roll'});return}
-  roll();
-});
-$('muteBtn').addEventListener('click',()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-pressed',String(muted))});
-addEventListener('pagehide',()=>{if(NET.on){if(NET.host)pub(TP('a'),{t:'end'});else pub(TP('h'),{t:'bye',from:NET.me})}});
+function startGame(players){$('intro').hidden=true;$('game').hidden=false;newGame(players);requestAnimationFrame(sizeFx);fire(true)}
+$('playBtn').addEventListener('click',()=>{snd('start');startGame(preset.split(','))});
+$('menuBtn').addEventListener('click',()=>{if(NET){window.ONLINE.leave();return}$('game').hidden=true;$('intro').hidden=false;fire(false);scrollTo(0,0)});
+$('newBtn').addEventListener('click',()=>{if(NET){toast('Online partija se ne može ponoviti – izađi na početni ekran.');return}newGame()});
+$('againBtn').addEventListener('click',()=>{$('winModal').hidden=true;if(NET){if(S.winner!==null)window.ONLINE.leave()}else if(S.winner===null)nextTurn();else newGame()});
+$('rollBtn').addEventListener('click',roll);
+$('muteBtn').addEventListener('click',()=>{muted=!muted;$('muteBtn').textContent=muted?'🔇':'🔊';$('muteBtn').setAttribute('aria-pressed',String(muted));fire(!muted&&!$('game').hidden)});
+document.addEventListener('visibilitychange',()=>fire(!document.hidden&&!$('game').hidden));
 
-/* ---------- start ---------- */
-S=fresh(preset.split(','));
-if(qs.get('soba')){
-  // opened from a friend's room link
-  showLobby();const c=qs.get('soba').toUpperCase();
-  $('hostBtn').hidden=true;$('orTxt').hidden=true;$('joinRow').hidden=true;$('joinLinkBtn').hidden=false;$('joinLinkBtn').textContent='Uđi u sobu '+c;
-  $('lbBack').textContent='← Početni ekran';
+/* ---------- hot reload keeps a running game ---------- */
+function start(data){
+  if(data&&data.state&&data.state.pieces&&data.inGame){S=data.state;S.rolled=false;busy=false;$('intro').hidden=true;$('game').hidden=false;drawBoard();renderPanel();showDie(S.dice,false);say('Igra nastavljena. Na redu: '+TEAMS[S.turn].name+'.');if(S.players[S.turn]==='cpu'&&S.winner===null)setTimeout(roll,800)}
+  else {S=fresh(preset.split(','))}
+  // #demo opens straight into a sample position (used for screenshots / showing the board)
+  if(location.hash==='#demo'){startGame(["human","cpu","cpu","cpu"]);S.pieces=[[3,9,-1,-1],[0,-1,-1,-1],[12,41,-1,-1],[2,-1,-1,-1]];placeAll();say('Primjer pozicije – baci kocku!')}
 }
-if(location.hash==='#demo'){startGame(["human","cpu","cpu","cpu"]);S.pieces=[[3,9,-1,-1],[0,-1,-1,-1],[12,41,-1,-1],[2,-1,-1,-1]];placeAll();say('Primjer pozicije – baci kocku!')}
+window.claude?.hot?.snapshot?.(()=>({state:S,inGame:!$('game').hidden}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+<script type="module" src="online.js"></script>
+
+<script>
+/* reminder for the word game (same origin localStorage) */
+(function(){try{const a=document.querySelector('a[href="rijeci/"]');if(!a)return;
+ const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sarajevo'}).format(new Date());
+ const db=JSON.parse(localStorage.getItem('cscUspon1')||'{"days":{}}'),t=db.days[d]||{};
+ const left=['r','p'].filter(c=>!(t[c]&&t[c].end)).length;if(!left)return;
+ const st=document.createElement('style');st.textContent='@keyframes rwPulse{50%{transform:scale(1.1)}}.rwBadge{background:#e4572e;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900;margin-left:6px;animation:rwPulse 1.4s infinite}';document.head.appendChild(st);
+ const b=document.createElement('span');b.className='rwBadge';b.textContent='🔔 '+left+' nova';a.appendChild(b);
+}catch(e){}})();
 </script>
 </body>
 </html>
