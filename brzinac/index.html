@@ -193,6 +193,10 @@ h1{font-size:clamp(44px,13vw,68px);line-height:.9;font-weight:900;letter-spacing
   </form>
 </div>
 
+<script>/* brojač igranja – anonimno: igra, način, nasumični id uređaja, vrijeme */
+window.cscStat=function(g,m,np){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}var b={g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}};if(np)b.np=Math.max(1,Math.min(4,np|0));fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}};
+window.cscStat1=function(g,m,key){try{var k='csc_st_'+key;if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}window.cscStat(g,m)};
+</script>
 <script src="pitanja.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -254,6 +258,7 @@ async function start(){
   const B=window.BRZ;if(!B)return;
   $('startBtn').disabled=$('againBtn').disabled=true;
   if(!await B.usePlay()){toast('Danas su potrošena sva 3 pokušaja 🌙');refreshHome();return}
+  window.cscStat&&cscStat('brz','p');
   G={score:0,combo:0,best:0,ok:0,n:0,tsum:0,end:0,q:null,shown:0,lock:false};used=new Set();
   show('game');$('score').textContent='0';$('combo').textContent='x1';$('combo').classList.remove('hot');$('timer').textContent=DUR;$('timer').classList.remove('low');$('tbar').style.transform='scaleX(1)';
   $('ans').innerHTML='';$('q').textContent='';$('qtype').textContent='';
