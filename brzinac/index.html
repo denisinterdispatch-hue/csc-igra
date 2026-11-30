@@ -121,7 +121,7 @@ h1{font-size:clamp(44px,13vw,68px);line-height:.9;font-weight:900;letter-spacing
 <!-- ===== HOME ===== -->
 <section id="home">
   <h1>BRZINAC</h1>
-  <p class="sub">⏱️ <b>60 sekundi.</b> Što brže, to više bodova.<br>Ko je najbrža glava u školi? 🧠⚡</p>
+  <p class="sub">⏱️ <b>60 sekundi.</b> Što brže, to više bodova.<br>Ko je najbrža glava u školi? 🧠⚡<br><b>Svaki dan druga pitanja!</b></p>
   <div class="plays" id="playsIcons"></div>
   <p class="playsTxt" id="playsTxt">…</p>
   <button class="big" id="startBtn">▶ IGRAJ</button>
@@ -130,8 +130,8 @@ h1{font-size:clamp(44px,13vw,68px);line-height:.9;font-weight:900;letter-spacing
   <div class="how">
     <div><b>😂 Emoji zagonetke</b>Pogodi pojam, film ili izreku iz emojija.</div>
     <div><b>➗ Brza matematika</b>Računaj brže od kalkulatora.</div>
-    <div><b>✅ Tačno ili ❌</b>Znaš li BiH i svijet?</div>
-    <div><b>🕵️ Nađi uljeza</b>Koji ne pripada ostalima?</div>
+    <div><b>✅ Tačno/❌ · 🕵️ Uljez</b>Znaš li BiH i svijet? Koji ne pripada?</div>
+    <div><b>🌍 Zastave i gradovi</b>Čija je zastava? Koji je glavni grad?</div>
   </div>
   <p class="small" style="text-align:center">Tačan odgovor = 100 + bonus za brzinu (do 100).<br>Niz tačnih = COMBO do x2 🔥 · Greška = −50 i combo pada.<br><b>3 pokušaja dnevno</b> – računa se tvoj najbolji rezultat.</p>
   <p class="foot"><a href="../">Ne ljuti se</a> · <a href="../rijeci/">Od rijeke do vrha</a> · Agencija VK × Children's Summer Camp</p>
@@ -193,6 +193,7 @@ h1{font-size:clamp(44px,13vw,68px);line-height:.9;font-weight:900;letter-spacing
   </form>
 </div>
 
+<script src="pitanja.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -201,25 +202,13 @@ function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');cle
 window.toast=toast;
 
 /* ---------- pitanja ---------- */
-// emoji: [emoji, tačan odgovor, grupa] – pogrešni odgovori se biraju iz iste grupe
-const EMO=[
- ['⏰💰','Vrijeme je novac','i'],['🐟🤐','Šuti kao riba','i'],['🐘🧠','Pamti kao slon','i'],['🐢🏁','Polako, ali sigurno','i'],
- ['🍎🌳⬇️','Jabuka ne pada daleko od stabla','i'],['🔥💨','Nema dima bez vatre','i'],['🐦✋🌳🐦🐦','Bolje vrabac u ruci nego golub na grani','i'],['🌧️☂️','Kiša k\'o iz kabla','i'],
- ['🦁👑','Kralj lavova','f'],['🚢🧊💔','Titanik','f'],['🧙⚡👓','Harry Potter','f'],['🦖🏝️','Jurski park','f'],['🐠🔎','Potraga za Nemom','f'],['❄️👸⛄','Snježno kraljevstvo','f'],['🕷️🧑‍🦱','Spider-Man','f'],['🏠🎈🎈👴','Up – Do neba','f'],
- ['🎂🕯️🎉','Rođendan','p'],['🏔️🥾🎒','Planinarenje','p'],['🚣🌊💦','Rafting','p'],['⛺🔥🌲','Kampovanje','p'],['📱🧟','Ovisnost o mobitelu','p'],['🌍🌡️📈','Globalno zagrijavanje','p'],['📚😴','Dosadan čas','p'],['🧑‍🏫📝😱','Kontrolni','p'],['☕🌅','Jutarnja kafa','p'],['⚽🥅🎉','Gol','p'],['🍕🇮🇹','Italija','p'],['🗼🥐','Pariz','p'],['🏹🎯','Pogodak u centar','p'],['🌉🏞️💧','Stari most','p'],
-];
-const TF=[
- ['Sarajevo je glavni grad BiH',1],['Una teče kroz Bihać',1],['Velika Kladuša je u Unsko-sanskom kantonu',1],['Maglić je najviši vrh BiH',1],['Neretva teče kroz Mostar',1],['Banja Luka leži na Vrbasu',1],['Jajce je poznato po vodopadu Plive',1],['Bosna i Hercegovina ima izlaz na more',1],
- ['Pauk ima 6 nogu',0],['Kit je riba',0],['Mjesec ima svoju svjetlost',0],['1 kilometar ima 100 metara',0],['Sunce je planeta',0],['Pingvini žive na Sjevernom polu',0],['Voda se ledi na 10 °C',0],['Trougao ima 4 ugla',0],
- ['Mount Everest je najviši vrh svijeta',1],['Srce pumpa krv',1],['Hobotnica ima 8 krakova',1],['Godina ima 365 dana (osim prestupne)',1],['Zagreb je glavni grad Slovenije',0],['Dunav teče kroz Beč',1],['Krokodil je sisar',0],['Zvuk putuje brže od svjetlosti',0],
- ['Šišmiš je sisar',1],['Mars se zove Crvena planeta',1],['Drina je granica između BiH i Srbije',1],['Plitvička jezera su u BiH',0],['Rimski broj X je 10',1],['Kvadrat ima sve stranice jednake',1],
-];
-const ODD=[
- [['Una','Sana','Drina','Kozara'],'Kozara'],[['Pas','Mačka','Krava','Orao'],'Orao'],[['Jabuka','Kruška','Šljiva','Mrkva'],'Mrkva'],[['Bihać','Cazin','Kladuša','Zagreb'],'Zagreb'],
- [['Crvena','Plava','Zelena','Kocka'],'Kocka'],[['Gitara','Violina','Bubanj','Lopta'],'Lopta'],[['Merkur','Venera','Mjesec','Mars'],'Mjesec'],[['Fudbal','Košarka','Šah','Rukomet'],'Šah'],
- [['Ponedjeljak','Srijeda','Maj','Petak'],'Maj'],[['2','4','7','8'],'7'],[['Maglić','Vlašić','Bjelašnica','Neretva'],'Neretva'],[['Instagram','TikTok','Snapchat','Excel'],'Excel'],
- [['Kit','Delfin','Ajkula','Foka'],'Ajkula'],[['Hidrogen','Kiseonik','Željezo','Pizza'],'Pizza'],[['Pariz','Rim','Berlin','Italija'],'Italija'],[['Trougao','Krug','Kvadrat','Kocka'],'Kocka'],
-];
+const P=window.PITANJA;
+// svaki dan drugi izbor pitanja (isti za sve igrače tog dana); u igri nasumičan redoslijed
+const DAY=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Sarajevo'}).format(new Date());
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const SR=seeded('brz'+DAY);
+const daily=(arr,f)=>{const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(SR()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x.slice(0,Math.max(8,Math.round(x.length*f)))};
+const EMO=daily(P.EMO,.5),TF=daily(P.TF,.5),ODD=daily(P.ODD,.6),CAP=daily(P.CAP,.6),FLAG=daily(P.FLAG,.6);
 function mathQ(){
   const t=rnd(4);let a,b,r,txt;
   if(t===0){a=11+rnd(60);b=5+rnd(40);r=a+b;txt=a+' + '+b}
@@ -233,10 +222,12 @@ function mathQ(){
 }
 let used;
 function pick(bank,key){for(let i=0;i<30;i++){const x=bank[rnd(bank.length)];if(!used.has(key+x[0]+x[1])){used.add(key+x[0]+x[1]);return x}}return bank[rnd(bank.length)]}
-function emoQ(){const e=pick(EMO,'e');const pool=shuf(EMO.filter(x=>x[2]===e[2]&&x[1]!==e[1])).slice(0,3).map(x=>x[1]);return{type:'Emoji zagonetka',q:e[0],cls:'emo',opts:shuf([e[1],...pool]),ans:e[1]}}
+function emoQ(){const e=pick(EMO,'e');const pool=shuf(P.EMO.filter(x=>x[2]===e[2]&&x[1]!==e[1])).slice(0,3).map(x=>x[1]);return{type:'Emoji zagonetka',q:e[0],cls:'emo',opts:shuf([e[1],...pool]),ans:e[1]}}
 function tfQ(){const x=pick(TF,'t');return{type:'Tačno ili netačno?',q:x[0],cls:'',opts:['✅ Tačno','❌ Netačno'],ans:x[1]?'✅ Tačno':'❌ Netačno',tf:1}}
 function oddQ(){const x=pick(ODD,'o');return{type:'Nađi uljeza',q:'Koji ne pripada? 🕵️',cls:'',opts:shuf(x[0]),ans:x[1]}}
-function nextQ(){const r=Math.random();return r<.34?emoQ():r<.58?mathQ():r<.82?tfQ():oddQ()}
+function capQ(){const x=pick(CAP,'c');const pool=shuf(P.CAP.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1]);return{type:'Glavni grad',q:'Glavni grad '+x[0]+'?',cls:'',opts:shuf([x[1],...pool]),ans:x[1]}}
+function flagQ(){const x=pick(FLAG,'z');const pool=shuf(P.FLAG.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1]);return{type:'Čija je zastava?',q:x[0],cls:'emo',opts:shuf([x[1],...pool]),ans:x[1]}}
+function nextQ(){const r=Math.random();return r<.28?emoQ():r<.46?mathQ():r<.66?tfQ():r<.78?oddQ():r<.89?capQ():flagQ()}
 
 /* ---------- memovi ---------- */
 const GOOD=['🔥 MAŠINA!','😎 SIGMA POTEZ','🧠 200 IQ','🚀 BRŽE OD WI-FI-JA','💯 ČISTA PETICA','🐐 GOAT','⚡ MUNJA!','🤓 PROFA BI BIO PONOSAN'];
