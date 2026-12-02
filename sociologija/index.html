@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sociologija – igra za modul</title>
-<meta name="description" content="Kviz, spajanje parova, tačno/netačno i pitanja za modul iz sociologije za srednju školu.">
+<meta name="description" content="Primjer testa, kviz, spajanje parova i tačno/netačno iz sociologije za srednju školu.">
 <meta property="og:title" content="Sociologija – igra za modul">
-<meta property="og:description" content="Za učenike četvrtih razreda: igraj, uči pojmove i vježbaj pitanja za modul iz sociologije.">
-<meta property="og:url" content="https://denisinterdispatch-hue.github.io/sociologija-igra/">
+<meta property="og:description" content="Za učenike četvrtih razreda: vježbaj za modul iz sociologije i bori se za mjesto na rang listi.">
+<meta property="og:url" content="https://denisinterdispatch-hue.github.io/csc-igra/sociologija/">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -156,14 +156,31 @@ footer{margin-top:34px;color:#6f86a6;font-size:12.5px;text-align:center;line-hei
 <div class="wrap">
   <header>
     <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5L6.5 16M12 11.5l5.5 4.5"/></svg></div>Sociologija</div>
-    <div class="hdrR"><button class="home" id="homeBtn" style="display:none">← Meni</button></div>
+    <div class="hdrR"><div id="authLine" class="authLine"><span class="small">…</span></div><button class="home" id="homeBtn" style="display:none">← Meni</button></div>
   </header>
   <main id="app"></main>
-  <footer>Pitanja za modul iz sociologije: predmet sociologije, teorije o društvu, utemeljitelji, istraživanje i društvo.</footer>
+  <footer>Pitanja za modul iz sociologije · <a href="../" style="color:inherit">← sve igre</a></footer>
 </div>
 <div class="pop" id="pop"></div>
 <div class="toast" id="toast"></div>
 
+<div class="modal" id="loginModal" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <button type="button" class="x" id="lgClose" aria-label="Zatvori">✕</button>
+    <h2>Prijava za rang listu</h2>
+    <p class="small" style="margin:4px 0 14px">Prvi put? Napravi račun. Ako ga već imaš, izaberi „Već imam račun“.</p>
+    <div class="tabs" id="lgTabs"><button type="button" id="lgNewTab">Novi račun</button><button type="button" id="lgOldTab">Već imam račun</button></div>
+    <div class="row lgNewOnly"><label>Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label><label>Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label></div>
+    <label class="lgAcc">Email<input id="lgEmail" type="email" autocomplete="email" inputmode="email"></label>
+    <label class="lgAcc">Lozinka (bar 6 znakova)<input id="lgPass" type="password"></label>
+    <div class="row"><label>Razred<select id="lgRaz"><option>I</option><option>II</option><option>III</option><option selected>IV</option></select></label>
+      <label>Odjeljenje<select id="lgOdj"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label></div>
+    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena, odjeljenje i bodovi prikazuju na rang listi.</label>
+    <button class="btn wide" id="lgSend" type="submit">Registruj se</button>
+    <button type="button" class="link" id="lgForgot" hidden>Zaboravio/la sam lozinku</button>
+    <p class="formMsg" id="lgMsg"></p>
+  </form>
+</div>
 
 <script>/* brojač igranja – anonimno: igra, način, nasumični id uređaja, vrijeme */
 window.cscStat=function(g,m,np){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}var b={g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}};if(np)b.np=Math.max(1,Math.min(4,np|0));fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify(b),keepalive:true}).catch(function(){})}catch(e){}};
@@ -291,7 +308,6 @@ const TF = [
  {s:"Hegel vidi građansko društvo kao sferu ekonomskih odnosa.",a:true,e:"Tačno. Za njega je to korak ka državi."}
 ];
 
-/* Pitanja za modul (višestruki izbor) */
 const Q = [{"t": 0, "q": "Šta je sociologija?", "c": "Nauka o društvu, društvenim odnosima i pojavama", "w": ["Nauka o psihi pojedinca", "Nauka o prirodi i živim bićima", "Nauka o prošlim događajima"], "e": ""}, {"t": 0, "q": "Od koje dvije riječi nastaje naziv sociologija?", "c": "Latinske socius i grčke logos", "w": ["Grčke demos i kratos", "Latinske civitas i lex", "Grčke polis i ethos"], "e": ""}, {"t": 0, "q": "Šta znači latinska riječ „socius“?", "c": "Drug, društvo", "w": ["Nauka", "Država", "Zakon"], "e": ""}, {"t": 0, "q": "Šta znači grčka riječ „logos“?", "c": "Nauka, riječ", "w": ["Društvo", "Narod", "Država"], "e": ""}, {"t": 0, "q": "Koja je najveća podjela sociologije?", "c": "Na mikrosociologiju i makrosociologiju", "w": ["Na antičku i modernu", "Na ruralnu i urbanu", "Na teorijsku i praktičnu"], "e": ""}, {"t": 0, "q": "Šta proučava mikrosociologija?", "c": "Male grupe i svakodnevnu interakciju ljudi", "w": ["Društvo kao cjelinu i države", "Globalne procese u svijetu", "Prirodne pojave"], "e": "Npr. porodicu, razred, odnose među prijateljima."}, {"t": 0, "q": "Šta proučava makrosociologija?", "c": "Velike društvene sisteme i društvo kao cjelinu", "w": ["Razgovor dvoje ljudi", "Ponašanje jednog učenika", "Psihu pojedinca"], "e": "Npr. državu, ekonomiju, klase, globalizaciju."}, {"t": 0, "q": "Kada je nastala sociologija kao nauka?", "c": "U 19. vijeku", "w": ["U antičko doba", "U srednjem vijeku", "U 21. vijeku"], "e": "Naziv joj je dao Auguste Comte."}, {"t": 0, "q": "Ko je dao naziv sociologiji?", "c": "Auguste Comte", "w": ["Karl Marx", "Max Weber", "Platon"], "e": ""}, {"t": 0, "q": "Čime se sociologija sistematski bavi?", "c": "Društvenim životom, društvenim grupama i društvom u cjelini", "w": ["Prirodom i živim bićima", "Samo psihom pojedinca", "Samo ratovima i vladarima"], "e": ""}, {"t": 0, "q": "Šta proučava ruralna sociologija?", "c": "Selo i seoski način života", "w": ["Grad i gradski život", "Industriju i rad", "Religiju"], "e": ""}, {"t": 0, "q": "Šta proučava urbana sociologija?", "c": "Grad i gradski način života", "w": ["Selo", "Porodicu", "Školu"], "e": ""}, {"t": 0, "q": "Šta proučava industrijska sociologija?", "c": "Rad, industriju i odnose u proizvodnji", "w": ["Selo", "Vjeru", "Umjetnost"], "e": ""}, {"t": 0, "q": "Koja je od ovih sociološka disciplina?", "c": "Sociologija porodice", "w": ["Astronomija", "Biohemija", "Geologija"], "e": "Tu su još ruralna, urbana, industrijska sociologija, sociologija religije…"}, {"t": 0, "q": "Koje su od ovih društvene nauke?", "c": "Ekonomija, pravo i politologija", "w": ["Fizika, hemija i biologija", "Geografija, geologija i astronomija", "Matematika, fizika i hemija"], "e": ""}, {"t": 0, "q": "Koje su od ovih prirodne nauke?", "c": "Fizika, hemija i biologija", "w": ["Ekonomija, pravo i historija", "Sociologija, psihologija i politologija", "Pedagogija, filozofija i etika"], "e": ""}, {"t": 0, "q": "Šta je svijest?", "c": "Sposobnost čovjeka da spoznaje sebe i svijet oko sebe", "w": ["Skup zakona države", "Vrsta društvene grupe", "Naučna metoda"], "e": ""}, {"t": 1, "q": "Na koja tri razdoblja dijelimo historijski razvoj teorija o društvu?", "c": "Antičko, srednjovjekovno i novovjekovno", "w": ["Kameno, bronzano i željezno", "Grčko, rimsko i arapsko", "Seosko, gradsko i digitalno"], "e": ""}, {"t": 1, "q": "Ko pripada antičkoj teoriji o društvu?", "c": "Sofisti, Platon, Aristotel, stoici i epikurejci", "w": ["Hobbes, Locke i Rousseau", "Kant, Fichte i Hegel", "Augustin, Akvinski i Ibn Haldun"], "e": ""}, {"t": 1, "q": "Ko su sofisti?", "c": "Mudraci koji su putovali gradovima i prvi se bavili problemima društva", "w": ["Srednjovjekovni svećenici", "Njemački filozofi", "Osnivači pozitivizma"], "e": "Smatraju se utemeljiteljima teorije društvenog ugovora."}, {"t": 1, "q": "Šta je Platon opisao u djelu „Država“?", "c": "Idealnu državu s tri klase", "w": ["Rat svih protiv svih", "Klasnu borbu", "Zakon tri stadija"], "e": "Filozofi vladaju, vojnici čuvaju, proizvođači rade."}, {"t": 1, "q": "Kako Aristotel naziva čovjeka?", "c": "Zoon politikon, društveno biće", "w": ["Vuk čovjeku", "Građanin svijeta", "Sebično biće"], "e": ""}, {"t": 1, "q": "Šta zastupa stoička škola?", "c": "Kosmopolitizam: svi ljudi slobodni i jednakih prava", "w": ["Individualizam", "Ropstvo", "Teološku spoznaju"], "e": "Najpoznatiji stoik je Zenon."}, {"t": 1, "q": "Na čemu epikurejska škola temelji društvo?", "c": "Na interesu pojedinca (individualizam)", "w": ["Na kosmopolitizmu", "Na božjoj volji", "Na klasnoj borbi"], "e": "Osnivač je Epikur."}, {"t": 1, "q": "Koja su dva pravca srednjovjekovne teorije o društvu?", "c": "Kršćansko-religijski i naučno-spoznajni", "w": ["Pozitivizam i marksizam", "Stoički i epikurejski", "Teorija ugovora i teorija progresa"], "e": ""}, {"t": 1, "q": "Ko su predstavnici kršćansko-religijskog pravca?", "c": "Sveti Augustin i Toma Akvinski", "w": ["Ibn Haldun i Zenon", "Hobbes i Spinoza", "Kant i Hegel"], "e": ""}, {"t": 1, "q": "Ko je predstavnik naučno-spoznajnog pravca u srednjem vijeku?", "c": "Ibn Haldun", "w": ["Sveti Augustin", "Toma Akvinski", "Makijaveli"], "e": ""}, {"t": 1, "q": "Šta čini novovjekovnu teoriju o društvu?", "c": "Makijaveli, teorija društvenog ugovora i teorija progresa", "w": ["Sofisti, Platon i Aristotel", "Augustin i Akvinski", "Comte, Marx i Weber"], "e": ""}, {"t": 1, "q": "Ko je napisao djelo „Politika“?", "c": "Aristotel", "w": ["Platon", "Makijaveli", "Toma Akvinski"], "e": ""}, {"t": 1, "q": "Ko je napisao djelo „Država“?", "c": "Platon", "w": ["Aristotel", "Sveti Augustin", "Hegel"], "e": ""}, {"t": 1, "q": "Ko je napisao djelo „O kraljevskoj vladavini“?", "c": "Toma Akvinski", "w": ["Sveti Augustin", "Makijaveli", "Aristotel"], "e": ""}, {"t": 1, "q": "Ko je napisao djelo „Vladalac“?", "c": "Nikolo Makijaveli", "w": ["Thomas Hobbes", "Platon", "Toma Akvinski"], "e": ""}, {"t": 1, "q": "Ko je napisao djelo „O državi božjoj“?", "c": "Sveti Augustin", "w": ["Toma Akvinski", "Ibn Haldun", "Platon"], "e": ""}, {"t": 1, "q": "Koje je osnovno Makijavelijevo načelo?", "c": "Cilj opravdava sredstvo", "w": ["Čovjek je čovjeku vuk", "Znanje je moć", "Sve teče"], "e": ""}, {"t": 1, "q": "Šta zajedničko imaju Hobbes i Spinoza?", "c": "Čovjek je zao i sebičan, a prirodno stanje je „rat svih protiv svih“", "w": ["Prirodno stanje je dobro i mirno", "Historija napreduje ka slobodi", "Društvo je živi organizam"], "e": "Zato ljudi društvenim ugovorom stvaraju državu."}, {"t": 1, "q": "Po čemu se Locke i Rousseau razlikuju od Hobbesa?", "c": "Prirodno stanje smatraju prihvatljivim", "w": ["Smatraju čovjeka vukom", "Odbacuju društveni ugovor", "Zastupaju teološku spoznaju"], "e": "Rousseau još smatra da društvo kvari pojedinca."}, {"t": 1, "q": "Ko je rekao „čovjek je čovjeku vuk“?", "c": "Thomas Hobbes", "w": ["John Locke", "J. J. Rousseau", "Makijaveli"], "e": ""}, {"t": 1, "q": "Ko su predstavnici teorije progresa u historiji?", "c": "Kant, Fichte i Hegel", "w": ["Hobbes, Spinoza i Locke", "Platon, Aristotel i Zenon", "Comte, Durkheim i Weber"], "e": ""}, {"t": 1, "q": "Kako Kant shvata historiju?", "c": "Kao zapis o odvijanju plana prirode", "w": ["Kao krug koji se ponavlja", "Kao klasnu borbu", "Kao božju volju"], "e": ""}, {"t": 1, "q": "Kakvu teoriju historije razvija Fichte?", "c": "Nacionalistički obojenu", "w": ["Cikličnu", "Pozitivističku", "Kosmopolitsku"], "e": "Nadu vidi u njemačkom narodu."}, {"t": 1, "q": "Šta je po Hegelu cilj svjetske historije?", "c": "Progres u svijesti o slobodi", "w": ["Klasna borba", "Povratak prirodi", "Carstvo nebesko"], "e": ""}, {"t": 2, "q": "Šta je zastupao Henri de Saint-Simon?", "c": "Industrijsko društvo koje vode naučnici i industrijalci", "w": ["Klasnu borbu", "Socijalni darvinizam", "Razumijevajuću sociologiju"], "e": ""}, {"t": 2, "q": "Šta je najvažnije kod Augusta Comtea?", "c": "Dao je naziv sociologiji i osnovao pozitivizam", "w": ["Uveo je pojam anomije", "Napisao je „Kapital“", "Opisao je birokratiju"], "e": "Postavio je i zakon o tri stadija ljudskog uma."}, {"t": 2, "q": "Šta je najvažnije kod Émila Durkheima?", "c": "Društvene činjenice, solidarnost i anomija", "w": ["Klasna borba", "Birokratija i protestantska etika", "Socijalni darvinizam"], "e": "Sociologiju je uveo na univerzitet."}, {"t": 2, "q": "Šta je najvažnije kod Maxa Webera?", "c": "Razumijevajuća sociologija, birokratija i protestantska etika", "w": ["Pozitivizam", "Anomija", "Organska analogija"], "e": ""}, {"t": 2, "q": "Šta je najvažnije kod Karla Marxa?", "c": "Klasna borba i ekonomska baza društva", "w": ["Kolektivna svijest", "Birokratija", "Socijalni darvinizam"], "e": "Teorija se zove historijski materijalizam."}, {"t": 2, "q": "Šta je najvažnije kod Herberta Spencera?", "c": "Socijalni darvinizam i društvo kao organizam", "w": ["Klasna borba", "Pozitivizam", "Verstehen"], "e": ""}, {"t": 2, "q": "Šta je anomija?", "c": "Stanje bez normi, bezakonje", "w": ["Snažna solidarnost", "Vrsta ankete", "Klasna borba"], "e": "Pojam je uveo Durkheim."}, {"t": 2, "q": "Na koje dvije vrste Durkheim dijeli društvenu solidarnost?", "c": "Mehaničku i organsku", "w": ["Klasnu i nacionalnu", "Ličnu i porodičnu", "Vjersku i svjetovnu"], "e": ""}, {"t": 2, "q": "Šta je mehanička solidarnost?", "c": "Povezanost zasnovana na sličnosti ljudi, u tradicionalnim društvima", "w": ["Povezanost zasnovana na podjeli rada", "Solidarnost radnika protiv kapitalista", "Solidarnost među državama"], "e": ""}, {"t": 2, "q": "Šta je organska solidarnost?", "c": "Povezanost zasnovana na podjeli rada i međuzavisnosti, u modernim društvima", "w": ["Povezanost zasnovana na sličnosti", "Povezanost u porodici", "Povezanost po krvi"], "e": "Kao organi u tijelu, svako ima svoju ulogu."}, {"t": 2, "q": "Kako Durkheim kaže da treba proučavati društvene činjenice?", "c": "Kao stvari", "w": ["Kao osjećaje", "Kao snove", "Kao lična mišljenja"], "e": ""}, {"t": 2, "q": "Između koje dvije klase je sukob u kapitalizmu po Marxu?", "c": "Buržoazije i proletarijata", "w": ["Plemića i kmetova", "Robova i robovlasnika", "Seljaka i svećenika"], "e": ""}, {"t": 2, "q": "Kako se zove Weberova metoda razumijevanja?", "c": "Verstehen", "w": ["Anomija", "Pozitivizam", "Dijalektika"], "e": ""}, {"t": 3, "q": "Od koje grčke riječi dolazi riječ „metoda“?", "c": "Methodos: put, način", "w": ["Metron: mjera", "Mythos: priča", "Meta: poslije"], "e": ""}, {"t": 3, "q": "Šta je hipoteza?", "c": "Pretpostavka koju istraživanjem provjeravamo", "w": ["Dokazana činjenica", "Popis ispitanika", "Izvještaj o rezultatima"], "e": ""}, {"t": 3, "q": "Koji je prvi korak naučnog istraživanja?", "c": "Izbor i definisanje problema", "w": ["Pisanje izvještaja", "Prikupljanje podataka", "Tumačenje podataka"], "e": ""}, {"t": 3, "q": "Šta je anketa?", "c": "Pismeno prikupljanje podataka pomoću upitnika", "w": ["Razgovor licem u lice", "Praćenje ponašanja ljudi", "Proučavanje novinskih tekstova"], "e": ""}, {"t": 3, "q": "Šta je intervju?", "c": "Prikupljanje podataka razgovorom", "w": ["Pismeni upitnik", "Eksperiment u laboratoriji", "Analiza tekstova"], "e": ""}, {"t": 3, "q": "Šta je promatranje (posmatranje)?", "c": "Praćenje ponašanja ljudi", "w": ["Razgovor s ispitanikom", "Pismeni upitnik", "Proučavanje novina"], "e": ""}, {"t": 3, "q": "Šta je sudjelujuće promatranje?", "c": "Istraživač se uključi u život grupe koju proučava", "w": ["Istraživač posmatra iz daljine", "Istraživač šalje upitnik poštom", "Istraživač broji novinske članke"], "e": ""}, {"t": 3, "q": "Šta je eksperiment?", "c": "Istraživanje u kontrolisanim uslovima radi provjere pretpostavke", "w": ["Pismeni upitnik", "Razgovor s ispitanikom", "Čitanje novina"], "e": ""}, {"t": 3, "q": "Šta je analiza sadržaja?", "c": "Proučavanje tekstova, medija i govora radi zaključaka", "w": ["Razgovor s ispitanikom", "Popunjavanje upitnika", "Praćenje ponašanja uživo"], "e": "Npr. koliko novine pišu o nezaposlenosti mladih."}, {"t": 3, "q": "Cijeli razred u isto vrijeme popunjava upitnik. Koja je to vrsta ankete?", "c": "Grupno anketiranje", "w": ["Individualno anketiranje", "Telefonsko anketiranje", "Poštanski upitnik"], "e": ""}, {"t": 3, "q": "Istraživač dugo i detaljno razgovara s jednom osobom o njenom iskustvu. Koji je to intervju?", "c": "Produbljeni intervju", "w": ["Intervju sa zatvorenim pitanjima", "Telefonski upitnik", "Grupna anketa"], "e": ""}, {"t": 3, "q": "Šta je uzorak?", "c": "Manji broj ljudi iz veće grupe koji učestvuju u istraživanju", "w": ["Cijelo stanovništvo", "Pitanje u upitniku", "Rezultat istraživanja"], "e": ""}, {"t": 4, "q": "Šta je društvo?", "c": "Cjelina ljudskih odnosa, interakcija i institucija", "w": ["Samo zbir ljudi na jednom mjestu", "Samo država", "Samo porodica"], "e": ""}, {"t": 4, "q": "Kako Hegel vidi građansko društvo?", "c": "Kao sferu ekonomskih odnosa i pojedinačnih potreba, korak ka državi", "w": ["Kao klasni sukob", "Kao moralnu zajednicu s kolektivnom sviješću", "Kao smisleno djelovanje pojedinaca"], "e": ""}, {"t": 4, "q": "Kako Weber definiše društvo?", "c": "Kroz smisleno djelovanje pojedinaca", "w": ["Kroz klasnu borbu", "Kroz kolektivnu svijest", "Kroz biološko srodstvo"], "e": ""}, {"t": 4, "q": "Kako Durkheim vidi društvo?", "c": "Kao moralnu zajednicu povezanu kolektivnom sviješću", "w": ["Kao klasni sukob", "Kao zbir pojedinaca", "Kao tržište"], "e": ""}, {"t": 4, "q": "Kako Marx definiše društvo?", "c": "Kroz ekonomske odnose i klasnu borbu", "w": ["Kroz kolektivnu svijest", "Kroz smisleno djelovanje", "Kroz religiju"], "e": ""}, {"t": 4, "q": "Na čemu se temelje krvnosrodnička društva?", "c": "Na biološkom srodstvu", "w": ["Na mjestu stanovanja", "Na novcu", "Na zanimanju"], "e": "Horde i plemena."}, {"t": 4, "q": "Kako se organizuju teritorijalna društva?", "c": "Prema mjestu stanovanja", "w": ["Prema srodstvu", "Prema religiji", "Prema zanimanju"], "e": "Nastaju sela i gradovi."}, {"t": 4, "q": "Kakva su bila besklasna društva?", "c": "Zajedničko vlasništvo, bez privatne svojine i klasa", "w": ["Podijeljena na bogate i siromašne", "Vođena kraljevima", "Zasnovana na fabrikama"], "e": "To su prvobitne zajednice."}, {"t": 4, "q": "Kada nastaju klasna društva?", "c": "Pojavom privatne svojine", "w": ["Pojavom interneta", "Pojavom pisma", "Pojavom fabrika"], "e": ""}, {"t": 4, "q": "Na čemu se zasnivalo predindustrijsko društvo?", "c": "Na sakupljanju hrane i poljoprivredi", "w": ["Na fabrikama", "Na informacijama", "Na internetu"], "e": ""}, {"t": 4, "q": "Šta je obilježje industrijskog društva?", "c": "Mašinska proizvodnja, fabrike i urbanizacija", "w": ["Sakupljanje hrane", "Usluge i informacije", "Nomadski život"], "e": "Nastaje industrijskom revolucijom."}, {"t": 4, "q": "Šta je ključni resurs postindustrijskog društva?", "c": "Znanje i informacije", "w": ["Zemlja", "Ugalj", "Ručni rad"], "e": ""}, {"t": 4, "q": "Kako Bauman opisuje prelazak iz čvrste u fluidnu modernu?", "c": "Od stabilnog društva ka društvu stalne neizvjesnosti", "w": ["Od grada ka selu", "Od klasnog ka besklasnom", "Od industrije ka poljoprivredi"], "e": ""}, {"t": 4, "q": "Šta je čvrsta moderna?", "c": "Društvo stabilnih pravila i trajnih veza", "w": ["Društvo stalne neizvjesnosti", "Digitalno društvo", "Prvobitna zajednica"], "e": ""}, {"t": 4, "q": "Šta je fluidna moderna?", "c": "Društvo u kojem je sve privremeno i nesigurno", "w": ["Društvo jasnih pravila", "Krvnosrodničko društvo", "Feudalno društvo"], "e": ""}, {"t": 4, "q": "Šta u digitalnom društvu postaje novi oblik kapitala?", "c": "Popularnost na društvenim mrežama", "w": ["Zemlja", "Plemićka titula", "Broj djece"], "e": "Influenceri pažnju pratilaca pretvaraju u uticaj."}, {"t": 4, "q": "Šta rade algoritmi društvenih mreža?", "c": "Prilagođavaju sadržaj i zatvaraju nas u informacione mjehure", "w": ["Brišu lažne vijesti", "Plaćaju korisnike", "Zabranjuju reklame"], "e": ""}, {"t": 4, "q": "Šta je digitalni jaz?", "c": "Nejednak pristup internetu i tehnologiji", "w": ["Kvar na mreži", "Vrsta društvene mreže", "Brzina interneta"], "e": ""}, {"t": 4, "q": "Šta je društvena stratifikacija?", "c": "Hijerarhijska podjela društva na slojeve", "w": ["Selidba iz sela u grad", "Vrsta ankete", "Zajedničko vlasništvo"], "e": "Prema bogatstvu, moći i ugledu."}, {"t": 4, "q": "Šta je klasa?", "c": "Društveni sloj određen mjestom u proizvodnji i ekonomskim položajem", "w": ["Grupa po krvnom srodstvu", "Zatvoren doživotni sloj", "Vjerska zajednica"], "e": ""}, {"t": 4, "q": "Šta je društvena pokretljivost?", "c": "Promjena društvenog položaja pojedinca ili grupe", "w": ["Selidba u drugu državu", "Promjena hobija", "Putovanje na odmor"], "e": ""}, {"t": 4, "q": "Pomak na društvenoj ljestvici gore ili dolje je…", "c": "Vertikalna pokretljivost", "w": ["Horizontalna pokretljivost", "Diferencijacija", "Anomija"], "e": ""}, {"t": 4, "q": "Promjena položaja unutar istog sloja je…", "c": "Horizontalna pokretljivost", "w": ["Vertikalna pokretljivost", "Međugeneracijska pokretljivost", "Stratifikacija"], "e": ""}, {"t": 4, "q": "Šta je međugeneracijska pokretljivost?", "c": "Promjena položaja djece u odnosu na roditelje", "w": ["Promjena položaja tokom života jedne osobe", "Selidba u grad", "Promjena posla u istoj firmi"], "e": ""}, {"t": 4, "q": "Šta je generacijska (unutargeneracijska) pokretljivost?", "c": "Promjena položaja jedne osobe tokom njenog života", "w": ["Promjena položaja djece u odnosu na roditelje", "Promjena države", "Promjena religije"], "e": ""}, {"t": 4, "q": "Šta je društveni položaj?", "c": "Mjesto koje pojedinac zauzima u društvu", "w": ["Mjesto stanovanja", "Politička stranka", "Vrsta ankete"], "e": ""}, {"t": 4, "q": "Pol i etnička pripadnost su…", "c": "Pripisani položaji", "w": ["Stečeni položaji", "Društvene klase", "Društvene institucije"], "e": "Dobijamo ih rođenjem."}, {"t": 4, "q": "Zanimanje stečeno obrazovanjem je…", "c": "Stečeni položaj", "w": ["Pripisani položaj", "Kasta", "Stalež"], "e": ""}, {"t": 4, "q": "Šta je društvena uloga?", "c": "Očekivano ponašanje povezano s položajem", "w": ["Mjesto stanovanja", "Zakon države", "Vrsta grupe"], "e": ""}];
 const DOPUNA=[];
 
@@ -331,7 +347,7 @@ function menu(){
   $("#homeBtn").style.display="none";
   app.innerHTML = `<div class="screen">
    <h1>Društvo, ljudi <span>i ideje</span>: spremni za modul?</h1>
-   <p class="lead">${T.length} pojmova, ${TF.length} izjava i ${Q.length} pitanja za modul iz sociologije. Prvo nauči u Pojmovniku, pa igraj i vježbaj.</p>
+   <p class="lead">${Q.length} pitanja za modul, ${T.length} pojmova i ${TF.length} izjava iz sociologije. Vježbaj, skupljaj bodove i penji se na rang listi.</p>
    <div class="modes">
      <button class="mode" data-m="modul"><div class="ic">📝</div><b>Primjer testa</b><p>20 pitanja kao na modulu. Poslije svakog vidiš tačan odgovor, a na kraju rezultat po lekcijama.</p><div class="best">Najbolje: ${best("modul")}%</div></button>
      <button class="mode" data-m="kviz"><div class="ic">🎯</div><b>Kviz</b><p>15 pitanja, 20 sekundi po pitanju. Brži odgovor i serija tačnih = više bodova.</p><div class="best">Rekord: ${best("kviz")}</div></button>
@@ -339,9 +355,11 @@ function menu(){
      <button class="mode" data-m="tn"><div class="ic">⚖️</div><b>Tačno ili netačno</b><p>15 izjava (od ${TF.length}). Odluči brzo, a poslije svake pročitaj objašnjenje.</p><div class="best">Rekord: ${best("tn")}</div></button>
      <button class="mode" data-m="lista"><div class="ic">📋</div><b>Sva pitanja za modul</b><p>Spisak svih ${Q.length} pitanja koja se mogu pojaviti na modulu. Odgovore možeš uključiti jednim klikom.</p></button>
      <button class="mode" data-m="pojmovnik"><div class="ic">📖</div><b>Pojmovnik</b><p>Svi pojmovi s objašnjenjima i pretragom. Prvo nauči, pa igraj.</p></button>
+     <button class="mode" data-m="rang"><div class="ic">🏆</div><b>Rang lista</b><p>Ko je najbolje uradio i ko je najviše vremena proveo učeći sociologiju.</p></button>
    </div>
+   <div class="guest" id="guestBox" hidden><span>Za rang listu se moraš <b>prijaviti</b> (ime, prezime, odjeljenje). Isti račun kao u ostalim igrama.</span><button class="btn" id="guestLogin">Prijavi se</button></div>
    <div class="cats" id="cats"></div>
-   <p class="small">Lekcije za Pitanja za modul, Kviz i Spoji parove. <button class="link" id="svaBtn">Sva pitanja s odgovorima (za nastavnika)</button></p>
+   <p class="small">Lekcije za Primjer testa, Kviz i Spoji parove. <button class="link" id="svaBtn">Sva pitanja s odgovorima (za nastavnika)</button></p>
   </div>`;
   const cw=$("#cats");
   CATS.forEach((c,i)=>{
@@ -349,17 +367,64 @@ function menu(){
     b.onclick=()=>{ if(activeCats.has(i)&&activeCats.size>1) activeCats.delete(i); else activeCats.add(i); b.classList.toggle("on",activeCats.has(i)); };
     cw.appendChild(b);
   });
-  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>({modul,lista,kviz,spoji,tn,pojmovnik})[b.dataset.m]());
+  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>({modul,lista,kviz,spoji,tn,pojmovnik,rang})[b.dataset.m]());
+  $("#guestLogin").onclick=()=>window.DLP&&DLP.login();
   $("#svaBtn").onclick=sva;
+  guestBox();
 }
+function guestBox(){ const g=$("#guestBox"); if(g) g.hidden=!(window.DLP && !DLP.ready()); }
+document.addEventListener("dlp-auth",guestBox);
 function toast(t){ const e=$("#toast"); e.textContent=t; e.classList.add("show"); clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove("show"),3200); }
 window.toast=toast;
 
-function saved(){}
+/* rezultat → rang lista (online.js) */
+function saved(m,score){
+  const el=$("#saveMsg"); if(!el) return;
+  if(!window.DLP){ el.textContent="Rang lista trenutno nije dostupna (nema veze sa serverom)."; return; }
+  if(!DLP.ready()){ el.innerHTML='Rezultat se ne računa jer nisi prijavljen/a. <button class="link" id="slog">Prijavi se</button> pa igraj ponovo.'; $("#slog").onclick=()=>DLP.login(); return; }
+  el.textContent="Spremam rezultat…";
+  DLP.submit(m,score).then(r=>{
+    if(!document.body.contains(el)) return;
+    if(!r.ok) { el.textContent=r.why==="end"?"Rang lista trenutno ne prima rezultate.":r.why==="net"?"Rezultat nije spremljen – provjeri internet.":"Prijavi se da bi se rezultat računao."; return; }
+    el.textContent=(r.better?"🏆 Novi lični rekord u ovoj igri – upisan na rang listu! ":"Rezultat spremljen (na rang listi ostaje tvoj bolji rezultat). ")+"Ukupno: "+r.total+" bodova.";
+  });
+}
+
+/* ===================== RANG LISTA ===================== */
+let rangFilter="IV", rangSort="b";
+const fmtT=x=>{x=x||0;const h=Math.floor(x/3600),m=Math.floor(x%3600/60);return h?h+" h "+m+" min":m+" min";};
+async function rang(){
+  $("#homeBtn").style.display="";
+  app.innerHTML=`<div class="screen"><h1 style="font-size:32px">🏆 Rang lista</h1>
+    <p class="small" style="margin:6px 0 14px">Prikazuju se samo prijavljeni učenici. <b>Bodovi</b> = najbolji Kviz + Spoji parove + Tačno/netačno + Primjer testa (svaki % = 20 bodova). <b>Vrijeme</b> = koliko je ko proveo učeći u ovoj igri.</p>
+    <div class="cats" id="rs" style="margin-top:0"><button class="chip${rangSort==="b"?" on":""}" data-s="b">🏅 Najbolji rezultat</button><button class="chip${rangSort==="v"?" on":""}" data-s="v">⏱️ Najviše vremena</button></div>
+    <div class="cats" id="rf" style="margin-top:0"></div><div id="lbw"><p class="small">Učitavam…</p></div>
+    <div class="btns"><button class="btn alt" id="rl">↻ Osvježi</button>${window.DLP&&!DLP.ready()?'<button class="btn" id="rlog">Prijavi se</button>':""}</div></div>`;
+  $("#rl").onclick=rang; if($("#rlog")) $("#rlog").onclick=()=>DLP.login();
+  $("#rs").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{rangSort=b.dataset.s;rang();});
+  if(!window.DLP){ $("#lbw").innerHTML='<p class="small">Rang lista nije dostupna – nema veze sa serverom.</p>'; return; }
+  let rows;
+  try{ rows=await DLP.board(); }catch(e){ console.warn(e); $("#lbw").innerHTML='<p class="small">Rang lista se nije učitala – provjeri internet.</p>'; return; }
+  const odjs=[...new Set(rows.filter(r=>r.o).map(r=>r.o))].sort();
+  const fs=["IV",...odjs.filter(o=>o.startsWith("IV-")),"SVI"];
+  if(!fs.includes(rangFilter)) rangFilter="IV";
+  $("#rf").innerHTML=fs.map(f=>`<button class="chip${f===rangFilter?" on":""}" data-f="${f}">${f==="IV"?"Svi četvrti razredi":f==="SVI"?"Svi razredi":f}</button>`).join("");
+  $("#rf").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{rangFilter=b.dataset.f;rang();});
+  let list=rows.filter(r=>rangFilter==="SVI"?true:rangFilter==="IV"?(r.o||"").startsWith("IV-"):r.o===rangFilter);
+  const key=rangSort==="v"?(r=>r.tm):(r=>r.tot);
+  list=list.filter(r=>key(r)>0).sort((a,b)=>key(b)-key(a));
+  if(!list.length){ $("#lbw").innerHTML='<p class="small">Još nema rezultata. Budi prvi/a! 🚀</p>'; return; }
+  let rank=0, prev=null;
+  $("#lbw").innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Učenik</th>${rangSort==="v"?'<th>Vrijeme</th><th class="sub">Bodovi</th>':'<th class="sub">Test</th><th class="sub">Kviz</th><th class="sub">Parovi</th><th class="sub">T/N</th><th>Ukupno</th>'}</tr></thead><tbody>${
+    list.map((r,i)=>{ const k=key(r); if(k!==prev){rank=i+1;prev=k;} const md=rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank;
+      return `<tr class="${r.me?"me":""}"><td>${md}</td><td>${esc(r.n||"?")}<span class="o">${esc(r.o||"")}</span></td>${rangSort==="v"?`<td>${fmtT(r.tm)}</td><td class="sub">${r.tot}</td>`:`<td class="sub">${r.m}%</td><td class="sub">${r.k}</td><td class="sub">${r.s}</td><td class="sub">${r.t}</td><td>${r.tot}</td>`}</tr>`; }).join("")
+  }</tbody></table>`;
+}
 
 /* ===================== KVIZ ===================== */
 function kviz(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('soc','kviz');
   const P = pool();
   const qs = shuffle(P).slice(0,15).map(item=>{
     const dir = Math.random()<.55 ? "d2t" : "t2d";
@@ -422,6 +487,7 @@ function kviz(){
 /* ===================== SPOJI PAROVE ===================== */
 function spoji(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('soc','spoji');
   const set=shuffle(pool()).slice(0,6);
   const L=shuffle(set), R=shuffle(set);
   let sel=null, done=0, errors=0; const t0=performance.now(); let iv;
@@ -466,6 +532,7 @@ function spoji(){
 /* ===================== TAČNO / NETAČNO ===================== */
 function tn(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('soc','tn');
   const qs=shuffle(TF).slice(0,15);
   let i=0, score=0, streak=0, correct=0; const miss=[];
   function show(){
@@ -520,6 +587,7 @@ function pojmovnik(){
 function qpool(){ const p=Q.filter(x=>activeCats.has(x.t)); return p.length>=10?p:Q; }
 function modul(){
   $("#homeBtn").style.display="";
+  window.cscStat&&cscStat('soc','modul');
   const qs=shuffle(qpool()).slice(0,20).map(q=>({q,opts:shuffle([q.c,...q.w])}));
   let i=0, correct=0; const res=[];
   function show(){
@@ -546,10 +614,11 @@ function modul(){
     const msg=pc>=90?"Odlično, spreman/na si za modul!":pc>=70?"Vrlo dobro, još malo ponavljanja.":pc>=50?"Dobro je, ali ponovi lekcije ispod.":"Treba još učiti: kreni od Pojmovnika.";
     const by=CATS.map((c,ci)=>{const r=res.filter(z=>z.q.t===ci);return{c,n:r.length,k:r.filter(z=>z.ok).length}}).filter(z=>z.n);
     const miss=res.filter(z=>!z.ok);
-    setBest("modul",pc);
+    setBest("modul",pc); setTimeout(()=>saved("m",pc),0);
     app.innerHTML=`<div class="screen end">
       <div class="small">Primjer testa</div><div class="big">${pc}%</div>
       <p>Tačno ${correct} od ${qs.length} · ${msg}</p>
+      <p class="saveMsg" id="saveMsg"></p>
       <div class="review"><div class="small">Po lekcijama:</div>${by.map(b=>`<div>${esc(b.c)}: <b>${b.k}/${b.n}</b></div>`).join("")}</div>
       <div class="btns"><button class="btn" id="again">Novih 20 pitanja</button><button class="btn alt" id="back">Meni</button></div>
       ${miss.length?`<div class="review"><div class="small">Gdje si pogriješio/la:</div>${miss.map(m=>`<div>${esc(m.q.q)}<br>Tvoj odgovor: ${esc(m.v)}<br><b>Tačno: ${esc(m.q.c)}</b></div>`).join("")}</div>`:""}
@@ -565,7 +634,7 @@ function sva(){
   app.innerHTML=`<div class="screen"><h1 style="font-size:30px">Sva pitanja</h1>
     <p class="small" style="margin:6px 0 14px">${Q.length} pitanja za modul i ${TF.length} izjava tačno/netačno. Tačan odgovor je označen.</p>
     <div class="btns" style="margin:0 0 10px"><button class="btn alt" id="cp">Kopiraj sve</button></div>
-    <div class="gl">${CATS.map((c,ci)=>`<div><span>${ci+1}. lekcija</span><b>${esc(c)}</b>${DOPUNA.includes(ci)?'<p style="color:var(--or2)">Za ovu lekciju nema prezentacije u materijalima; pitanja su po standardnom gradivu. Provjeri ih.</p>':""}${Q.filter(q=>q.t===ci).map((q,k)=>`<p>${k+1}. ${esc(q.q)}<br><b style="color:var(--ok)">${esc(q.c)}</b> <i style="color:var(--mut);font-size:13px">· ${q.w.map(esc).join(" · ")}</i></p>`).join("")}</div>`).join("")}
+    <div class="gl">${CATS.map((c,ci)=>`<div><span>${ci+1}. lekcija</span><b>${esc(c)}</b>${DOPUNA.includes(ci)?'<p style="color:var(--or2)">Za ovu lekciju nema prezentacije u materijalima; pitanja su po standardnom gradivu. Provjeri ih.</p>':""}${Q.filter(q=>q.t===ci).map((q,k)=>`<p>${k+1}. ${esc(q.q)}<br><b style="color:var(--ok)">${esc(q.c)}</b> <span class="small">· ${q.w.map(esc).join(" · ")}</span></p>`).join("")}</div>`).join("")}
     <div><span>Tačno ili netačno</span><b>Izjave</b>${TF.map((f,k)=>`<p>${k+1}. ${esc(f.s)} <b style="color:${f.a?"var(--ok)":"var(--bad)"}">${f.a?"Tačno":"Netačno"}</b></p>`).join("")}</div></div></div>`;
   $("#cp").onclick=async e=>{
     const txt=CATS.map((c,ci)=>(ci+1)+". "+c+"\n"+Q.filter(q=>q.t===ci).map((q,k)=>"  "+(k+1)+") "+q.q+"\n     Tačno: "+q.c+"\n     Netačno: "+q.w.join("; ")).join("\n")).join("\n\n")+"\n\nTAČNO/NETAČNO\n"+TF.map((f,k)=>"  "+(k+1)+") "+f.s+" – "+(f.a?"Tačno":"Netačno")).join("\n");
@@ -592,5 +661,6 @@ function lista(){
 
 menu();
 </script>
+<script type="module" src="online.js"></script>
 </body>
 </html>
