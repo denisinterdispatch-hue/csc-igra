@@ -65,6 +65,16 @@ h1 em{font-style:normal;color:var(--gold)}
 .gcard .ic{font-size:28px;line-height:1}
 .gcard small{font-weight:600;font-size:11.5px;color:var(--muted)}
 .gcard.on{border-color:var(--gold);background:#2A2414}
+.games .sep2:not(:first-child){margin-top:10px}
+.gcard.big{grid-column:1/-1;grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;padding:14px 16px;font-size:16px;column-gap:12px}
+.gcard.big .ic{grid-row:1/3;font-size:34px}
+.gcard.big small{color:var(--gold);font-size:12.5px}
+#covjece{scroll-margin-top:12px}
+.games .sep2.edu{color:#7FD8E8}
+.gcard.edu{background:#13283A;border-color:rgba(127,216,232,.45)}
+.gcard.edu small{color:#9CCFDB}
+.pulseIn{animation:pulseIn 1.4s ease-out 1}
+@keyframes pulseIn{0%{box-shadow:0 0 0 0 rgba(224,168,46,.9);border-radius:16px}100%{box-shadow:0 0 0 22px rgba(224,168,46,0);border-radius:16px}}
 .credit{color:var(--muted);font-size:12.5px;line-height:1.5}
 .credit a{color:var(--gold2)}
 
@@ -230,13 +240,23 @@ select{font:800 14px var(--body);background:var(--night);color:var(--ink);border
     <img class="vk" src="vk_logo.png" alt="Agencija VK – logo">
   </div>
   <nav class="games" aria-label="Izaberi igru">
-    <div class="sep2">IZABERI IGRU</div>
-    <a class="gcard on" href="#intro" aria-current="page"><span class="ic">🎲</span>Čovječe, ne ljuti se<small>CSC kamp</small></a>
+    <div class="sep2">🎲 DRUŠTVENE IGRE</div>
+    <a class="gcard on big" href="#covjece" id="covjeceCard"><span class="ic">🎲</span>Čovječe, ne ljuti se<small>CSC kamp · ▶ klikni i igraj</small></a>
     <a class="gcard" href="rijeci/"><span class="ic">⛰️</span>Od rijeke do vrha<small>nove riječi svaki dan</small></a>
     <a class="gcard" href="brzinac/"><span class="ic">⚡</span>Brzinac<small>60 sekundi · rang lista</small></a>
-    <a class="gcard" href="https://denisinterdispatch-hue.github.io/demokratija-igra/"><span class="ic">🗳️</span>Demokratija i ljudska prava<small>igra pojmova</small></a>
+    <div class="sep2 edu">📚 OBRAZOVANJE · UČI KROZ IGRU</div>
+    <a class="gcard edu" href="https://denisinterdispatch-hue.github.io/demokratija-igra/"><span class="ic">🗳️</span>Demokratija i ljudska prava<small>igra pojmova</small></a>
+    <a class="gcard edu" href="sociologija/"><span class="ic">🧠</span>Sociologija<small>priprema za modul</small></a>
   </nav>
-  <h1>Ne ljuti se<br><em>CSC kamp</em></h1>
+  <script>
+  document.getElementById('covjeceCard').addEventListener('click',function(e){
+    e.preventDefault();
+    var t=document.getElementById('covjece'); if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+    var b=document.getElementById('onlineBox'); if(!b||b.hidden) b=document.querySelector('.introBtns');
+    if(b){b.classList.remove('pulseIn'); void b.offsetWidth; b.classList.add('pulseIn');}
+  });
+  </script>
+  <h1 id="covjece">Ne ljuti se<br><em>CSC kamp</em></h1>
   <p class="lead">Igrica <b>Agencije VK</b> i <b>Children's Summer Campa</b> iz Velike Kladuše. Vodi svoj tim stazom kroz Bosnu i Hercegovinu – preko Une, Kozare, Kravica i Lukomira – i prvi stigni do logorske vatre!</p>
   <div class="onlineBox" id="onlineBox" hidden>
     <b>🌍 Igraj online – svako sa svog mobitela</b>
