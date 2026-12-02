@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Šah – CSC igre</title>
+<style>
+:root{--bg:#141a24;--bg2:#1d2533;--card:#263043;--line:#33405a;--txt:#eef2f8;--mut:#9fb0c8;--or:#f5b544;--or2:#ffd27a;--light:#f0d9b5;--dark:#b58863}
+*{box-sizing:border-box;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#2a3550,var(--bg));color:var(--txt);min-height:100vh;padding:12px 12px 40px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(22px,4vw,30px)}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back{color:var(--txt);opacity:.8;text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.authLine{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.authLine b{color:var(--txt)}
+.loginBtn{padding:8px 14px;border-radius:999px;background:var(--or);color:#1b1206;font-weight:800;font-size:14px}
+.link{color:var(--or2);text-decoration:underline;font-size:13.5px;padding:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+select,.btn{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 12px;cursor:pointer}
+.btn:hover{border-color:var(--or)}
+.btn.main{background:var(--or);color:#1b1206;border-color:var(--or);font-weight:800}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:840px){.game{grid-template-columns:1fr}}
+.bwrap{width:min(100%,620px);margin:0 auto}
+.player{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;padding:6px 4px}
+.player .cap{font-size:13px;font-weight:400;color:var(--mut);display:flex;align-items:center;gap:1px;min-height:22px}
+.player .cap i{width:20px;height:20px;background-size:cover;display:inline-block}
+.player .adv{margin-left:4px;color:var(--mut)}
+.board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 12px 36px #0009;user-select:none;touch-action:manipulation}
+.sq{position:relative;cursor:pointer}
+.sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.sq.last.l{background:#cdd26a}.sq.last.d{background:#aaa23a}
+.sq.sel.l,.sq.sel.d{background:#7fa650}
+.sq.hint.l,.sq.hint.d{background:#6fb7d6}
+.sq.chk{background:radial-gradient(circle,#ff0000 0%,#e70000 25%,#a9000000 89%)!important}
+.sq .dot{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:#14551e66;z-index:3;pointer-events:none}
+.sq .ring{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px #14551e77;z-index:3;pointer-events:none}
+.co{position:absolute;font-size:11px;font-weight:700;pointer-events:none;z-index:1}
+.co.f{right:3px;bottom:1px}.co.r{left:3px;top:2px}
+.sq.l .co{color:var(--dark)}.sq.d .co{color:var(--light)}
+.pc{position:absolute;inset:0;background-size:100%;background-repeat:no-repeat;z-index:2;pointer-events:none}
+.flt{position:absolute;z-index:10;pointer-events:none;transition:transform .2s ease-out}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.status{font-size:18px;font-weight:800;display:flex;gap:8px;align-items:center}
+.turnDot{width:20px;height:20px;border-radius:50%;border:2px solid #888;flex:none}
+.sub{font-size:14px;color:var(--mut);margin:4px 0 10px;min-height:20px}
+.moves{max-height:170px;overflow:auto;font-size:14px;background:var(--bg);border-radius:10px;padding:8px;display:grid;grid-template-columns:34px 1fr 1fr;row-gap:2px;font-family:Consolas,monospace}
+.moves b{color:var(--mut);font-weight:400}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pts{margin-top:12px;font-size:13px;color:var(--mut);line-height:1.5;background:var(--bg);border-radius:10px;padding:10px}
+.pts b{color:var(--or2)}
+.me{margin-top:10px;font-size:14px;background:#2b2412;border:1px solid #6b5220;border-radius:10px;padding:10px;line-height:1.5}
+.guest{margin-top:10px;font-size:14px;background:#3a2a17;border:1px solid var(--or);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+h2.sec{font-size:20px;margin:24px 0 10px}
+.tabs2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tabs2 button{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.tabs2 button.on{background:var(--or);color:#1b1206;border-color:var(--or)}
+.lb{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:15px}
+.lb th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:0 10px;font-weight:600}
+.lb td{background:var(--bg2);padding:10px;text-align:right}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb td:first-child{border-radius:10px 0 0 10px;width:44px;text-align:center;font-weight:800}
+.lb td:last-child{border-radius:0 10px 10px 0;font-weight:800;color:var(--or2)}
+.lb tr.mine td{background:#3a3016}
+.small{font-size:13px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:#050b15cc;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+[hidden]{display:none!important}
+.box{position:relative;width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left}
+.box h2{font-size:22px}
+.box .x{position:absolute;right:12px;top:10px;font-size:18px;color:var(--mut);padding:6px}
+.box label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.box input:not([type=checkbox]){display:block;width:100%;margin-top:5px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--txt);font-size:16px;outline:none}
+.box input:focus{border-color:var(--or)}
+.box .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .chk{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.box .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--or)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--bg);padding:4px;border-radius:12px}
+.tabs button{padding:10px;border-radius:9px;font-weight:700;color:var(--mut);font-size:14.5px}
+.tabs button.on{background:var(--card);color:var(--txt)}
+.btn.wide{width:100%;margin-top:6px;padding:14px;font-size:16px;background:var(--or);color:#1b1206;font-weight:800;border:0}
+.formMsg{margin-top:10px;font-size:14px;min-height:1em}.formMsg.err{color:#ff8f92}.formMsg.ok{color:#7be0a8}
+.end{text-align:center}
+.end h2{font-size:28px;margin-bottom:6px}.end p{color:var(--mut);margin-bottom:6px}
+.end .gain{font-size:20px;font-weight:800;color:var(--or2);margin:10px 0 14px}
+.promo{display:flex;gap:8px;justify-content:center}
+.promo button{width:70px;height:70px;border-radius:12px;background:var(--light);position:relative}
+.promo button:hover{background:#ffe9c4}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--card);border:1px solid var(--or);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.credit{margin-top:24px;font-size:11px;color:#6b7a92;text-align:center}
+.pc.wp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.wb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}
+.pc.wn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.wr{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.wq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}
+.pc.wk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.bp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.bb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}
+.pc.bn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}
+.pc.br{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.bq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}
+.pc.bk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>♟️ Šah</h1>
+  <div class="hdrR"><div id="authLine" class="authLine"><span class="small">…</span></div><a class="back" href="../">← sve igre</a></div>
+</header>
+<div class="row">
+  <select id="mode"><option value="ai">Protiv računara</option><option value="2p">Dva igrača (isti uređaj)</option></select>
+  <select id="level"><option value="1">Lako</option><option value="2" selected>Srednje</option><option value="3">Teško</option></select>
+  <select id="side"><option value="w">Igram bijelim</option><option value="b">Igram crnim</option></select>
+  <button class="btn main" id="newBtn">▶ Nova igra</button>
+</div>
+<div class="game">
+  <div class="bwrap">
+    <div class="player" id="pTop"></div>
+    <div class="board" id="board"></div>
+    <div class="player" id="pBot"></div>
+  </div>
+  <div class="panel">
+    <div class="status"><span class="turnDot" id="turnDot"></span><span id="status"></span></div>
+    <div class="sub" id="sub"></div>
+    <div class="moves" id="moves"></div>
+    <div class="btns">
+      <button class="btn" id="undoBtn">↩ Vrati potez</button>
+      <button class="btn" id="flipBtn">🔄 Okreni ploču</button>
+      <button class="btn" id="hintBtn">💡 Pomoć</button>
+      <button class="btn" id="resignBtn">🏳️ Predaj</button>
+    </div>
+    <div class="pts"><b>Bodovanje</b> (samo protiv računara, kad si prijavljen/a):<br>
+      Pobjeda: Lako <b>10</b> · Srednje <b>25</b> · Teško <b>50</b><br>Remi: <b>5</b> · Poraz: 0<br>
+      Ako koristiš ↩ ili 💡, pobjeda donosi pola bodova.</div>
+    <div class="me" id="meBox" hidden></div>
+    <div class="guest" id="guestBox" hidden><span>Prijavi se da ti se pamte pobjede i bodovi. Isti račun kao u ostalim igrama.</span><button class="btn main" id="guestLogin">Prijavi se</button></div>
+  </div>
+</div>
+
+<h2 class="sec">🏆 Rang lista</h2>
+<div class="tabs2"><button id="tbPts" class="on">⭐ Bodovi</button><button id="tbW">🥇 Pobjede</button><button id="tbRef">↻ Osvježi</button></div>
+<div id="lbBox"><p class="small">Učitavam…</p></div>
+<p class="credit">Figure: Colin M. L. Burnett (CC BY-SA 3.0)</p>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="promoM" hidden><div class="box end"><h2>Pješak je stigao do kraja!</h2><p>U šta da se pretvori?</p><div class="promo" id="promoBox"></div></div></div>
+<div class="modal" id="endM" hidden><div class="box end"><h2 id="endT"></h2><p id="endP"></p><div class="gain" id="endG"></div><button class="btn main" id="endNew">▶ Nova igra</button> <button class="btn" id="endClose">Pogledaj ploču</button></div></div>
+
+<div class="modal" id="loginModal" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <button type="button" class="x" id="lgClose" aria-label="Zatvori">✕</button>
+    <h2>Prijava za rang listu</h2>
+    <p class="small" style="margin:4px 0 14px">Isti račun kao u Čovječe ne ljuti se, Brzincu i ostalim igrama.</p>
+    <div class="tabs" id="lgTabs"><button type="button" id="lgNewTab">Novi račun</button><button type="button" id="lgOldTab">Već imam račun</button></div>
+    <div class="r2 lgNewOnly"><label>Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label><label>Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label></div>
+    <label>Email<input id="lgEmail" type="email" autocomplete="email" inputmode="email"></label>
+    <label>Lozinka (bar 6 znakova)<input id="lgPass" type="password"></label>
+    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena i bodovi prikazuju na rang listi.</label>
+    <button class="btn wide" id="lgSend" type="submit">Registruj se</button>
+    <button type="button" class="link" id="lgForgot" hidden>Zaboravio/la sam lozinku</button>
+    <p class="formMsg" id="lgMsg"></p>
+  </form>
+</div>
+
+<script>window.cscStat=function(g,m){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify({g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}}),keepalive:true}).catch(function(){})}catch(e){}};</script>
+<script id="engine">
+const KN=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],KG=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+const DIAG=[[-1,-1],[-1,1],[1,-1],[1,1]],ORTH=[[-1,0],[1,0],[0,-1],[0,1]];
+const inB=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
+function initial(){const b=Array(64).fill(null),back='rnbqkbnr';
+ for(let c=0;c<8;c++){b[c]={t:back[c],c:'b'};b[8+c]={t:'p',c:'b'};b[48+c]={t:'p',c:'w'};b[56+c]={t:back[c],c:'w'};}
+ return {b,turn:'w',cas:{wK:1,wQ:1,bK:1,bQ:1},ep:-1,half:0};}
+function attacked(b,sq,by){const r=sq>>3,c=sq&7;const pr=by==='w'?r+1:r-1;
+ for(const dc of[-1,1]){const cc=c+dc;if(inB(pr,cc)){const p=b[pr*8+cc];if(p&&p.c===by&&p.t==='p')return true;}}
+ for(const[dr,dc]of KN){const rr=r+dr,cc=c+dc;if(inB(rr,cc)){const p=b[rr*8+cc];if(p&&p.c===by&&p.t==='n')return true;}}
+ for(const[dr,dc]of KG){const rr=r+dr,cc=c+dc;if(inB(rr,cc)){const p=b[rr*8+cc];if(p&&p.c===by&&p.t==='k')return true;}}
+ for(const[dr,dc]of DIAG){let rr=r+dr,cc=c+dc;while(inB(rr,cc)){const p=b[rr*8+cc];if(p){if(p.c===by&&(p.t==='b'||p.t==='q'))return true;break;}rr+=dr;cc+=dc;}}
+ for(const[dr,dc]of ORTH){let rr=r+dr,cc=c+dc;while(inB(rr,cc)){const p=b[rr*8+cc];if(p){if(p.c===by&&(p.t==='r'||p.t==='q'))return true;break;}rr+=dr;cc+=dc;}}
+ return false;}
+function kingSq(b,col){for(let i=0;i<64;i++){const p=b[i];if(p&&p.t==='k'&&p.c===col)return i;}return -1;}
+const opp=c=>c==='w'?'b':'w';
+function inCheck(s,col){return attacked(s.b,kingSq(s.b,col),opp(col));}
+function pseudo(s){const M=[],b=s.b,me=s.turn,op=opp(me);
+ const push=(f,t,promo)=>{if(promo){for(const pr of['q','r','b','n'])M.push({f,t,pr});}else M.push({f,t});};
+ for(let i=0;i<64;i++){const p=b[i];if(!p||p.c!==me)continue;const r=i>>3,c=i&7;
+  if(p.t==='p'){const d=me==='w'?-1:1,start=me==='w'?6:1,last=me==='w'?0:7,r1=r+d;
+   if(inB(r1,c)&&!b[r1*8+c]){push(i,r1*8+c,r1===last);if(r===start&&!b[(r+2*d)*8+c])M.push({f:i,t:(r+2*d)*8+c,dbl:1});}
+   for(const dc of[-1,1]){const cc=c+dc;if(!inB(r1,cc))continue;const t=r1*8+cc;
+    if(b[t]&&b[t].c===op)push(i,t,r1===last);else if(t===s.ep)M.push({f:i,t,ep:1});}
+  }else if(p.t==='n'||p.t==='k'){for(const[dr,dc]of(p.t==='n'?KN:KG)){const rr=r+dr,cc=c+dc;if(!inB(rr,cc))continue;const t=rr*8+cc;if(!b[t]||b[t].c===op)M.push({f:i,t});}
+   if(p.t==='k'){const home=me==='w'?60:4;
+    if(i===home&&!attacked(b,i,op)){const ks=me==='w'?'wK':'bK',qs=me==='w'?'wQ':'bQ';const rk=b[home+3],rq=b[home-4];
+     if(s.cas[ks]&&rk&&rk.t==='r'&&rk.c===me&&!b[home+1]&&!b[home+2]&&!attacked(b,home+1,op)&&!attacked(b,home+2,op))M.push({f:i,t:home+2,castle:1});
+     if(s.cas[qs]&&rq&&rq.t==='r'&&rq.c===me&&!b[home-1]&&!b[home-2]&&!b[home-3]&&!attacked(b,home-1,op)&&!attacked(b,home-2,op))M.push({f:i,t:home-2,castle:1});}}
+  }else{const dirs=p.t==='b'?DIAG:p.t==='r'?ORTH:DIAG.concat(ORTH);
+   for(const[dr,dc]of dirs){let rr=r+dr,cc=c+dc;while(inB(rr,cc)){const t=rr*8+cc;if(b[t]){if(b[t].c===op)M.push({f:i,t});break;}M.push({f:i,t});rr+=dr;cc+=dc;}}}}
+ return M;}
+function make(s,m){const b=s.b.slice(),p=b[m.f];const ns={b,turn:opp(s.turn),cas:{...s.cas},ep:-1,half:s.half+1};
+ if(p.t==='p'||b[m.t]||m.ep)ns.half=0;
+ b[m.t]=m.pr?{t:m.pr,c:p.c}:p;b[m.f]=null;
+ if(m.ep)b[m.t+(p.c==='w'?8:-8)]=null;
+ if(m.dbl)ns.ep=(m.f+m.t)/2;
+ if(m.castle){if(m.t===62){b[61]=b[63];b[63]=null}else if(m.t===58){b[59]=b[56];b[56]=null}else if(m.t===6){b[5]=b[7];b[7]=null}else if(m.t===2){b[3]=b[0];b[0]=null}}
+ if(p.t==='k'){if(p.c==='w'){ns.cas.wK=0;ns.cas.wQ=0}else{ns.cas.bK=0;ns.cas.bQ=0}}
+ if(m.f===63||m.t===63)ns.cas.wK=0;if(m.f===56||m.t===56)ns.cas.wQ=0;if(m.f===7||m.t===7)ns.cas.bK=0;if(m.f===0||m.t===0)ns.cas.bQ=0;
+ return ns;}
+function legal(s){return pseudo(s).filter(m=>{const ns=make(s,m);return !attacked(ns.b,kingSq(ns.b,s.turn),ns.turn);});}
+function insufficient(b){const ps=b.filter(Boolean).filter(p=>p.t!=='k');if(!ps.length)return true;if(ps.length===1&&(ps[0].t==='n'||ps[0].t==='b'))return true;return false;}
+const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
+function evalB(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const r=i>>3,c=i&7;let v=VAL[p.t];
+ const cen=(3.5-Math.abs(3.5-c))+(3.5-Math.abs(3.5-r));
+ if(p.t==='n'||p.t==='b')v+=cen*6;else if(p.t==='p'){const adv=p.c==='w'?6-r:r-1;v+=adv*adv*3+(c>=2&&c<=5?cen*2:0);}
+ else if(p.t==='q')v+=cen*2;else if(p.t==='k'){const back=p.c==='w'?7:0;v+=(r===back?18:-12)+((c<=2||c>=6)&&r===back?10:0);}
+ s+=p.c==='w'?v:-v;}return s;}
+function order(s,ms){return ms.map(m=>{const cap=s.b[m.t];m.o=(cap?10*VAL[cap.t]-VAL[s.b[m.f].t]+1000:0)+(m.pr?800:0);return m;}).sort((a,b)=>b.o-a.o);}
+function qs(s,a,bt,d){const stand=(s.turn==='w'?1:-1)*evalB(s.b);if(stand>=bt)return stand;if(stand>a)a=stand;if(d<=0)return stand;
+ const caps=order(s,legal(s).filter(m=>s.b[m.t]||m.pr));for(const m of caps){const v=-qs(make(s,m),-bt,-a,d-1);if(v>=bt)return v;if(v>a)a=v;}return a;}
+function search(s,d,a,bt,ply){const ms=legal(s);if(!ms.length)return inCheck(s,s.turn)?-100000+ply:0;
+ if(d===0)return qs(s,a,bt,3);
+ let best=-Infinity;for(const m of order(s,ms)){const v=-search(make(s,m),d-1,-bt,-a,ply+1);if(v>best)best=v;if(v>a)a=v;if(a>=bt)break;}return best;}
+function bestMove(s,depth,noise){const ms=order(s,legal(s));let best=null,bv=-Infinity;
+ for(const m of ms){let v=-search(make(s,m),depth-1,-Infinity,Infinity,1);v+=Math.random()*noise;if(v>bv){bv=v;best=m;}}return best;}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+window.toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);};
+let worker=null;
+try{worker=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+'\nonmessage=e=>{const{s,lv}=e.data;postMessage(lv===1?bestMove(s,1,140):lv===2?bestMove(s,2,25):lv===3?bestMove(s,3,4):bestMove(s,2,0));};'],{type:'text/javascript'})));}catch(e){}
+function think(s,lv){return new Promise(res=>{if(worker){worker.onmessage=e=>res(e.data);worker.postMessage({s,lv});}else setTimeout(()=>res(lv===1?bestMove(s,1,140):lv===2?bestMove(s,2,25):lv===3?bestMove(s,3,4):bestMove(s,2,0)),30);});}
+
+const PTS={1:10,2:25,3:50};
+const LET={k:'K',q:'D',r:'T',b:'L',n:'S',p:''}; // bosanska notacija: Kralj, Dama, Top, Lovac, Skakač
+const VALS={p:1,n:3,b:3,r:5,q:9,k:0};
+let S,hist,sel=-1,targets=[],lastMv=null,flip=false,over=false,busy=false,log=[],hintMv=null,helped=false,started=false,gameLv=2,gameMode='ai';
+const sqName=i=>'abcdefgh'[i&7]+(8-(i>>3));
+const st=()=>({mode:$('mode').value,level:+$('level').value,side:$('side').value});
+const aiColor=()=>gameMode==='ai'?opp(st().side):null;
+
+function newGame(){S=initial();hist=[];sel=-1;targets=[];lastMv=null;over=false;busy=false;log=[];hintMv=null;helped=false;started=false;
+ gameMode=st().mode;gameLv=st().level;flip=gameMode==='ai'&&st().side==='b';$('endM').hidden=true;render();maybeAI();}
+
+function capturedBy(col){const start={p:8,n:2,b:2,r:2,q:1};const left={p:0,n:0,b:0,r:0,q:0};const oc=opp(col);
+ S.b.forEach(p=>{if(p&&p.c===oc&&p.t!=='k')left[p.t]++;});const out=[];
+ for(const t of['q','r','b','n','p'])for(let k=left[t];k<start[t];k++)out.push(t);return out;}
+function material(col){return S.b.reduce((a,p)=>a+(p&&p.c===col?VALS[p.t]:0),0);}
+function playerRow(col){const name=gameMode==='ai'?(col===aiColor()?'🤖 Računar ('+['','lako','srednje','teško'][gameLv]+')':'🙂 Ti'):(col==='w'?'Bijeli':'Crni');
+ const caps=capturedBy(col).map(t=>`<i class="pc ${opp(col)}${t}" style="position:static"></i>`).join('');
+ const adv=material(col)-material(opp(col));
+ return `<span>${col==='w'?'⚪':'⚫'} ${name}</span><span class="cap">${caps}${adv>0?'<span class="adv">+'+adv+'</span>':''}</span>`;}
+
+function render(){let h='';const ck=inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
+ for(let k=0;k<64;k++){const i=flip?63-k:k,r=i>>3,c=i&7,p=S.b[i];
+  const cl=['sq',(r+c)%2?'d':'l'];if(lastMv&&(i===lastMv.f||i===lastMv.t))cl.push('last');if(i===sel)cl.push('sel');if(hintMv&&(i===hintMv.f||i===hintMv.t))cl.push('hint');if(i===ck)cl.push('chk');
+  let inn=p?`<div class="pc ${p.c}${p.t}"></div>`:'';
+  if(targets.some(m=>m.t===i))inn+=(p||targets.some(m=>m.t===i&&m.ep))?'<span class="ring"></span>':'<span class="dot"></span>';
+  if((k&7)===0)inn+=`<span class="co r">${8-r}</span>`;if((k>>3)===7)inn+=`<span class="co f">${'abcdefgh'[c]}</span>`;
+  h+=`<div class="${cl.join(' ')}" data-i="${i}">${inn}</div>`;}
+ $('board').innerHTML=h;
+ const top=flip?'w':'b';$('pTop').innerHTML=playerRow(top);$('pBot').innerHTML=playerRow(opp(top));
+ $('turnDot').style.background=S.turn==='w'?'#fff':'#111';
+ if(!over){$('status').textContent='Na potezu: '+(S.turn==='w'?'bijeli':'crni');
+  $('sub').textContent=busy&&aiColor()===S.turn?'🤔 Računar razmišlja…':ck>=0?'⚠️ ŠAH! Spasi kralja.':gameMode==='ai'?'Tvoj potez.':'';}
+ let mh='';for(let n=0;n<log.length;n+=2)mh+=`<b>${n/2+1}.</b><span>${log[n]}</span><span>${log[n+1]||''}</span>`;
+ $('moves').innerHTML=mh||'<span style="grid-column:1/-1;color:var(--mut)">Još nema poteza.</span>';$('moves').scrollTop=1e5;}
+
+function san(s,m,after){const p=s.b[m.f];let t;
+ if(m.castle)t=(m.t&7)===6?'O-O':'O-O-O';
+ else{const cap=s.b[m.t]||m.ep;t=LET[p.t];
+  if(p.t!=='p'&&p.t!=='k'){const others=legal(s).filter(o=>o.t===m.t&&o.f!==m.f&&s.b[o.f].t===p.t);
+   if(others.length){if(others.every(o=>(o.f&7)!==(m.f&7)))t+='abcdefgh'[m.f&7];else if(others.every(o=>(o.f>>3)!==(m.f>>3)))t+=8-(m.f>>3);else t+=sqName(m.f);}}
+  if(p.t==='p'&&cap)t+='abcdefgh'[m.f&7];
+  t+=(cap?'x':'')+sqName(m.t);if(m.pr)t+='='+LET[m.pr];}
+ const ms=legal(after);if(inCheck(after,after.turn))t+=ms.length?'+':'#';return t;}
+
+let AC;function beep(type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;
+ o.frequency.value={move:330,cap:180,chk:760}[type]||330;o.type=type==='cap'?'triangle':'sine';g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.start(t);o.stop(t+.16);}catch(e){}}
+
+function sqEl(i){return $('board').querySelector(`[data-i="${i}"]`);}
+function slide(m){return new Promise(res=>{const bd=$('board'),fe=sqEl(m.f),te=sqEl(m.t);const pc=fe&&fe.querySelector('.pc');if(!pc)return res();
+ const br=bd.getBoundingClientRect(),fr=fe.getBoundingClientRect(),tr=te.getBoundingClientRect();
+ const fl=document.createElement('div');fl.className='flt';fl.style.cssText=`left:${fr.left-br.left}px;top:${fr.top-br.top}px;width:${fr.width}px;height:${fr.height}px`;
+ fl.innerHTML=pc.outerHTML;pc.style.visibility='hidden';bd.appendChild(fl);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.transform=`translate(${tr.left-fr.left}px,${tr.top-fr.top}px)`;}));setTimeout(res,210);});}
+
+async function doMove(m){busy=true;sel=-1;targets=[];hintMv=null;
+ if(!started){started=true;window.cscStat&&cscStat('sah',gameMode==='ai'?'ai'+gameLv:'2p');}
+ render();await slide(m);
+ const cap=S.b[m.t]||m.ep;const after=make(S,m);const note=san(S,m,after);
+ hist.push({S,lastMv,log:log.slice()});S=after;lastMv=m;log.push(note);busy=false;render();
+ const ms=legal(S),chk=inCheck(S,S.turn);beep(chk?'chk':cap?'cap':'move');
+ if(!ms.length)return finish(chk?(S.turn==='w'?'b':'w'):'d',chk?'Šah-mat!':'Pat – igrač na potezu nema dozvoljen potez.');
+ if(insufficient(S.b))return finish('d','Nema dovoljno figura za mat.');
+ if(S.half>=100)return finish('d','50 poteza bez uzimanja i bez poteza pješakom.');
+ const key=JSON.stringify([S.b.map(p=>p?p.c+p.t:'.').join(''),S.turn,S.cas,S.ep]);const rep=hist.filter(h=>JSON.stringify([h.S.b.map(p=>p?p.c+p.t:'.').join(''),h.S.turn,h.S.cas,h.S.ep])===key).length;
+ if(rep>=2)return finish('d','Ista pozicija se ponovila tri puta.');
+ maybeAI();}
+async function maybeAI(){const ac=aiColor();if(over||!ac||S.turn!==ac)return;busy=true;render();const s0=S,t0=performance.now();
+ const m=await think(S,gameLv);setTimeout(()=>{if(S!==s0||over)return;busy=false;if(m)doMove(m);},Math.max(0,350-(performance.now()-t0)));}
+
+async function finish(winner,why){over=true;busy=false;const ac=aiColor();let title,res=null,pts=0;
+ if(winner==='d'){title='🤝 Remi';res='d';pts=5;}
+ else if(!ac){title='🏆 Pobijedio je '+(winner==='w'?'bijeli':'crni');}
+ else if(winner===ac){title='😅 Računar je pobijedio';res='l';}
+ else{title='🏆 POBIJEDIO/LA SI!';res='w';pts=PTS[gameLv];if(helped)pts=Math.floor(pts/2);}
+ $('status').textContent=title;$('sub').textContent=why;$('endT').textContent=title;$('endP').textContent=why;$('endG').textContent='';
+ setTimeout(()=>$('endM').hidden=false,600);
+ if(ac&&res){if(window.SAH&&SAH.ready()){$('endG').textContent='Spremam…';const r=await SAH.submit(res,pts);
+   $('endG').textContent=r.ok?(pts?'+'+pts+' bodova! Ukupno: '+(r.me.pts||0):'Partija je upisana.'):'Nije spremljeno (nema interneta?)';if(r.ok){showMe(r.me);loadBoard();}}
+  else $('endG').textContent=pts?'Da si prijavljen/a, dobio/la bi '+pts+' bodova.':'';}}
+
+$('board').addEventListener('click',e=>{const el=e.target.closest('.sq');if(!el||over||busy)return;const i=+el.dataset.i;
+ if(aiColor()&&S.turn===aiColor())return;
+ const mv=targets.filter(m=>m.t===i);
+ if(sel>=0&&mv.length){if(mv.length>1)return askPromo(mv);return doMove(mv[0]);}
+ const p=S.b[i];hintMv=null;
+ if(p&&p.c===S.turn&&sel!==i){sel=i;targets=legal(S).filter(m=>m.f===i);}else{sel=-1;targets=[];}
+ render();});
+function askPromo(mv){const c=S.b[mv[0].f].c;$('promoBox').innerHTML=['q','r','b','n'].map(t=>`<button data-p="${t}"><div class="pc ${c}${t}"></div></button>`).join('');$('promoM').hidden=false;
+ $('promoBox').onclick=e=>{const d=e.target.closest('[data-p]');if(!d)return;$('promoM').hidden=true;doMove(mv.find(m=>m.pr===d.dataset.p));};}
+$('newBtn').onclick=newGame;$('endNew').onclick=newGame;$('endClose').onclick=()=>$('endM').hidden=true;
+$('mode').onchange=()=>{$('level').hidden=$('side').hidden=$('mode').value!=='ai';newGame();};
+$('side').onchange=newGame;$('level').onchange=()=>{if(!started)newGame();else toast('Novi nivo važi od sljedeće igre.');};
+$('flipBtn').onclick=()=>{flip=!flip;render();};
+$('undoBtn').onclick=()=>{if(busy||!hist.length)return;const pop=()=>{const h=hist.pop();S=h.S;lastMv=h.lastMv;log=h.log;};
+ if(over&&aiColor())return toast('Igra je gotova – pokreni novu.');
+ pop();while(aiColor()&&S.turn===aiColor()&&hist.length)pop();helped=true;over=false;sel=-1;targets=[];hintMv=null;render();maybeAI();};
+$('hintBtn').onclick=async()=>{if(busy||over)return;if(aiColor()&&S.turn===aiColor())return;$('sub').textContent='💡 Tražim dobar potez…';
+ const s0=S;const m=await think(S,4);if(S!==s0)return;hintMv=m;helped=true;sel=-1;targets=[];render();if(m)$('sub').textContent='💡 Probaj: '+san(S,m,make(S,m));};
+$('resignBtn').onclick=()=>{if(over||!started)return;if(!confirmResign())return;const ac=aiColor();finish(ac?ac:opp(S.turn),'Predaja.');};
+function confirmResign(){const b=$('resignBtn');if(b.dataset.c){delete b.dataset.c;b.textContent='🏳️ Predaj';return true;}b.dataset.c=1;b.textContent='Sigurno? Klikni opet';setTimeout(()=>{delete b.dataset.c;b.textContent='🏳️ Predaj';},3000);return false;}
+
+/* rang lista */
+let lbMode='pts',lbData=null;
+async function loadBoard(){if(!window.SAH){$('lbBox').innerHTML='<p class="small">Učitavam…</p>';return;}
+ try{lbData=await SAH.board();drawBoard();}catch(e){$('lbBox').innerHTML='<p class="small">Rang lista se ne može učitati.</p>';}}
+function drawBoard(){if(!lbData)return;const rows=lbData.slice().sort((a,b)=>lbMode==='pts'?b.pts-a.pts||b.w-a.w:b.w-a.w||b.pts-a.pts).slice(0,50);
+ if(!rows.length){$('lbBox').innerHTML='<p class="small">Još nema rezultata. Budi prvi/a! 🚀</p>';return;}
+ const med=['🥇','🥈','🥉'];
+ $('lbBox').innerHTML='<table class="lb"><tr><th>#</th><th>Igrač</th><th>Partije</th><th>Pobjede</th><th>Remi</th><th>Porazi</th><th>'+(lbMode==='pts'?'Bodovi':'Pobjede')+'</th></tr>'+
+  rows.map((r,k)=>`<tr class="${r.me?'mine':''}"><td>${med[k]||k+1}</td><td>${esc(r.n)}${r.me?' (ti)':''}</td><td>${r.g}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${lbMode==='pts'?r.pts:r.w}</td></tr>`).join('')+'</table>';}
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+$('tbPts').onclick=()=>{lbMode='pts';$('tbPts').classList.add('on');$('tbW').classList.remove('on');drawBoard();};
+$('tbW').onclick=()=>{lbMode='w';$('tbW').classList.add('on');$('tbPts').classList.remove('on');drawBoard();};
+$('tbRef').onclick=loadBoard;
+function showMe(me){const b=$('meBox');if(!me||!window.SAH||!SAH.ready()){b.hidden=true;return;}
+ b.hidden=false;b.innerHTML=`<b>Moji rezultati</b><br>⭐ ${me.pts||0} bodova · 🥇 ${me.w||0} pobjeda · 🤝 ${me.d||0} remi · ${me.l||0} poraza`;}
+async function onAuth(){const ok=window.SAH&&SAH.ready();$('guestBox').hidden=!!ok||!window.SAH;if(ok){try{showMe(await SAH.mine());}catch(e){}}else $('meBox').hidden=true;loadBoard();}
+document.addEventListener('sah-auth',onAuth);
+$('guestLogin').onclick=()=>window.SAH&&SAH.login();
+window.__chess={initial,legal,make};
+newGame();
+</script>
+<script type="module" src="online.js"></script>
+</body>
+</html>
