@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>⚡ Duel – CSC igre</title>
+<style>
+:root{--bg:#120f2a;--bg2:#1d1940;--card:#2a2558;--line:#3d3778;--txt:#f3f1ff;--mut:#aaa5d6;--or:#ffcc33;--or2:#ffe28a;--gr:#3ddc84;--rd:#ff5c6c;--bl:#4dabff;--pu:#b67cff}
+*{box-sizing:border-box;margin:0;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(900px 600px at 80% -10%,#3b2a7a,var(--bg));color:var(--txt);min-height:100vh;padding:12px 12px 40px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:820px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:clamp(24px,5vw,34px);letter-spacing:.5px}h1 span{color:var(--or)}
+.hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back{color:var(--txt);opacity:.85;text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.btn{font-size:15px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:12px 16px;font-weight:700}
+.btn:hover{border-color:var(--or)}
+.btn.main{background:linear-gradient(135deg,#ffd84d,#ff9f1c);color:#2a1600;border:0;font-weight:900}
+.btn.green{background:var(--gr);color:#062b16;border:0;font-weight:900}
+.big{display:block;width:100%;padding:18px;font-size:20px;border-radius:16px;margin-bottom:10px}
+.mecard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#3a2f7a,#251f52);border:1px solid #5a4fb0;border-radius:18px;padding:14px 16px;margin-bottom:14px}
+.mecard .r{font-size:34px;font-weight:900;color:var(--or2);line-height:1}
+.mecard .t{font-size:13px;color:var(--mut)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.cats span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:13px}
+.lobby{display:grid;gap:8px;margin-top:8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.wait{background:#1d3a2a;border:1px solid var(--gr);border-radius:16px;padding:16px;margin:12px 0;text-align:center}
+.wait h3{font-size:20px;margin-bottom:6px}
+.wait input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:13px;margin:8px 0}
+h3.sec{margin:18px 0 6px;font-size:17px}
+.lb{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:15px}
+.lb th{font-size:12px;color:var(--mut);text-transform:uppercase;text-align:right;padding:0 10px;font-weight:600}
+.lb td{background:var(--bg2);padding:10px;text-align:right}
+.lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
+.lb td:first-child{border-radius:10px 0 0 10px;width:44px;text-align:center;font-weight:800}
+.lb td:last-child{border-radius:0 10px 10px 0;font-weight:900;color:var(--or2);font-size:17px}
+.lb tr.mine td{background:#3a2f7a}
+/* igra */
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px}
+.pl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl.r{text-align:right}
+.pl b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small{color:var(--mut);font-size:12px}
+.pts{font-size:38px;font-weight:900;letter-spacing:2px}
+.pts .a{color:var(--bl)}.pts .b{color:var(--rd)}
+.rnd{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--card);border:1px solid var(--line)}
+.dots i.a{background:var(--bl)}.dots i.b{background:var(--rd)}.dots i.n{background:#666}.dots i.cur{outline:2px solid var(--or)}
+.stage{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:18px;min-height:380px;overflow:hidden}
+.cat{display:inline-block;background:var(--card);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px;margin-bottom:10px}
+.timer{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--or),var(--rd));width:100%;transform-origin:left;transition:transform .1s linear}
+.q{font-size:clamp(22px,5vw,30px);font-weight:900;text-align:center;margin:8px 0 16px;line-height:1.2}
+.flagimg{display:block;margin:0 auto 14px;height:clamp(110px,26vw,170px);max-width:100%;border-radius:10px;box-shadow:0 6px 20px #0008;background:#fff}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:18px 10px;border-radius:16px;font-size:clamp(16px,4vw,20px);font-weight:800;background:var(--card);border:2px solid var(--line);min-height:70px;transition:.15s}
+.opt:hover{border-color:var(--or)}
+.opt.sel{border-color:var(--or);background:#4a3f8a}
+.opt.ok{background:var(--gr);color:#062b16;border-color:var(--gr)}
+.opt.bad{background:var(--rd);color:#fff;border-color:var(--rd)}
+.opt:disabled{cursor:default}
+.react{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(28px,7vw,46px);font-weight:900;cursor:pointer;user-select:none;text-align:center;padding:20px}
+.react.wait{background:#b3263a}.react.go{background:#18a957}.react.done{background:#2a2558}
+.react small{font-size:16px;font-weight:600;opacity:.9;margin-top:10px}
+.overlay{position:absolute;inset:0;background:#120f2aee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.overlay .w{font-size:clamp(26px,6vw,40px);font-weight:900}
+.overlay .c{font-size:17px;color:var(--mut)}
+.count{font-size:110px;font-weight:900;color:var(--or);animation:pop .9s infinite}
+@keyframes pop{0%{transform:scale(1.4);opacity:0}30%{transform:scale(1);opacity:1}}
+.mine{font-size:14px;color:var(--mut);text-align:center;margin-top:10px;min-height:20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--card);border:1px solid var(--or);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.endbox{text-align:center}
+.endbox h2{font-size:34px;margin-bottom:6px}
+.endbox .gain{font-size:22px;font-weight:900;color:var(--or2);margin:10px 0 16px}
+.conf{position:fixed;top:-40px;z-index:70;font-size:26px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.authLine{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}.authLine b{color:var(--txt)}
+.loginBtn{padding:8px 14px;border-radius:999px;background:var(--or);color:#1b1206;font-weight:800;font-size:14px}
+.link{color:var(--or2);text-decoration:underline;font-size:13.5px;padding:4px}
+.small{font-size:13px;color:var(--mut)}
+.tabsM{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabsM button{flex:1;min-width:150px;padding:14px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:16px}
+.tabsM button.on{border-color:var(--or);background:#3a3020}
+.box2{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+[hidden]{display:none!important}
+.box{position:relative;width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left}
+.box h2{font-size:22px}
+.box .x{position:absolute;right:12px;top:10px;font-size:18px;color:var(--mut);padding:6px}
+.box label{display:block;font-size:13.5px;color:var(--mut);margin-bottom:10px}
+.box input:not([type=checkbox]){display:block;width:100%;margin-top:5px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--txt);font-size:16px;outline:none}
+.box input:focus{border-color:var(--or)}
+.box .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box .chk{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.box .chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--or)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;background:var(--bg);padding:4px;border-radius:12px}
+.tabs button{padding:10px;border-radius:9px;font-weight:700;color:var(--mut);font-size:14.5px}
+.tabs button.on{background:var(--card);color:var(--txt)}
+.btn.wide{width:100%;margin-top:6px;padding:14px;font-size:16px;background:var(--or);color:#1b1206;font-weight:800;border:0}
+.formMsg{margin-top:10px;font-size:14px;min-height:1em}.formMsg.err{color:#ff8f92}.formMsg.ok{color:#7be0a8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>⚡ <span>Duel</span></h1><div class="hdrR"><div id="authLine" class="authLine"><span class="small">…</span></div><a class="back" href="../">← sve igre</a></div></header>
+
+<section id="menu">
+  <div class="mecard" id="meCard"></div>
+  <p class="small">Dvoboj 1 na 1, svako sa svog telefona. 7 brzih rundi – ko prvi tačno odgovori, uzima rundu!</p>
+  <div class="cats"><span>🏳️ Zastave svijeta</span><span>🏙️ Glavni gradovi</span><span>🌍 Kontinenti</span><span>🧠 Opće znanje</span><span>➗ Brza matematika</span><span>⚡ Reakcija</span></div>
+  <div id="onBox">
+    <button class="btn main big" id="quickBtn">⚡ Nađi protivnika</button>
+    <button class="btn big" id="createBtn">🔗 Pozovi druga (pošalji link)</button>
+  </div>
+  <div class="wait" id="waitBox" hidden><h3>⏳ Čekam protivnika…</h3><div class="small">Pošalji link drugu ili sačekaj da te neko nađe.</div>
+    <input id="waitLink" readonly><button class="btn green" id="shareBtn">📤 Pošalji link</button> <button class="btn" id="copyBtn">📋 Kopiraj</button> <button class="btn" id="cancelBtn">✖ Otkaži</button></div>
+  <button class="btn big" id="botBtn">🤖 Vježbaj protiv bota</button>
+  <h3 class="sec">🟢 Čekaju protivnika</h3><div class="lobby" id="lobby"><p class="small">Prijavi se da vidiš ko čeka.</p></div>
+  <h3 class="sec">🏆 Rang lista</h3><div id="lbBox"><p class="small">Učitavam…</p></div>
+</section>
+
+<section id="game" hidden>
+  <div class="score"><div class="pl"><b id="nA"></b><small id="rA"></small></div><div class="pts"><span class="a" id="sA">0</span>:<span class="b" id="sB">0</span></div><div class="pl r"><b id="nB"></b><small id="rB"></small></div></div>
+  <div class="rnd"><span id="rndTxt"></span><span class="dots" id="dots"></span></div>
+  <div class="stage" id="stage"></div>
+  <div class="mine" id="mine"></div>
+  <div style="text-align:center;margin-top:12px"><button class="btn" id="leaveBtn">← Izađi</button></div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="endM" hidden><div class="box endbox"><h2 id="endT"></h2><p id="endP" class="small"></p><div class="gain" id="endG"></div><button class="btn main" id="againBtn">⚡ Opet</button> <button class="btn" id="menuBtn">Meni</button></div></div>
+<div class="modal" id="loginModal" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <button type="button" class="x" id="lgClose" aria-label="Zatvori">✕</button>
+    <h2>Prijava</h2>
+    <p class="small" style="margin:4px 0 14px">Isti račun kao u Čovječe ne ljuti se, Brzincu i ostalim igrama.</p>
+    <div class="tabs" id="lgTabs"><button type="button" id="lgNewTab">Novi račun</button><button type="button" id="lgOldTab">Već imam račun</button></div>
+    <div class="r2 lgNewOnly"><label>Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label><label>Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label></div>
+    <label>Email<input id="lgEmail" type="email" autocomplete="email" inputmode="email"></label>
+    <label>Lozinka (bar 6 znakova)<input id="lgPass" type="password"></label>
+    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena i rezultati prikazuju na rang listi.</label>
+    <button class="btn wide" id="lgSend" type="submit">Registruj se</button>
+    <button type="button" class="link" id="lgForgot" hidden>Zaboravio/la sam lozinku</button>
+    <p class="formMsg" id="lgMsg"></p>
+  </form>
+</div>
+
+<script>window.cscStat=function(g,m){try{var d=localStorage.getItem('csc_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('csc_dev',d)}fetch('https://csc-igra-default-rtdb.europe-west1.firebasedatabase.app/stats.json',{method:'POST',body:JSON.stringify({g:g,m:String(m||'p').slice(0,8),d:d,ts:{'.sv':'timestamp'}}),keepalive:true}).catch(function(){})}catch(e){}};</script>
+<script>
+const $=id=>document.getElementById(id);
+window.toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);};
+/* ====== PODACI ====== */
+// [kod zastave, država, glavni grad, kontinent]
+const C=`ba,Bosna i Hercegovina,Sarajevo,Evropa|hr,Hrvatska,Zagreb,Evropa|rs,Srbija,Beograd,Evropa|me,Crna Gora,Podgorica,Evropa|si,Slovenija,Ljubljana,Evropa|mk,Sjeverna Makedonija,Skoplje,Evropa|al,Albanija,Tirana,Evropa|de,Njemačka,Berlin,Evropa|at,Austrija,Beč,Evropa|ch,Švicarska,Bern,Evropa|fr,Francuska,Pariz,Evropa|it,Italija,Rim,Evropa|es,Španija,Madrid,Evropa|pt,Portugal,Lisabon,Evropa|gb,Velika Britanija,London,Evropa|ie,Irska,Dablin,Evropa|nl,Holandija,Amsterdam,Evropa|be,Belgija,Brisel,Evropa|dk,Danska,Kopenhagen,Evropa|se,Švedska,Stockholm,Evropa|no,Norveška,Oslo,Evropa|fi,Finska,Helsinki,Evropa|is,Island,Reykjavik,Evropa|pl,Poljska,Varšava,Evropa|cz,Češka,Prag,Evropa|sk,Slovačka,Bratislava,Evropa|hu,Mađarska,Budimpešta,Evropa|ro,Rumunija,Bukurešt,Evropa|bg,Bugarska,Sofija,Evropa|gr,Grčka,Atina,Evropa|ua,Ukrajina,Kijev,Evropa|ee,Estonija,Talin,Evropa|lv,Latvija,Riga,Evropa|lt,Litvanija,Vilnius,Evropa|mt,Malta,Valletta,Evropa|tr,Turska,Ankara,Azija|us,SAD,Washington,Sjeverna Amerika|ca,Kanada,Ottawa,Sjeverna Amerika|mx,Meksiko,Meksiko Siti,Sjeverna Amerika|cu,Kuba,Havana,Sjeverna Amerika|jm,Jamajka,Kingston,Sjeverna Amerika|br,Brazil,Brazilija,Južna Amerika|ar,Argentina,Buenos Aires,Južna Amerika|cl,Čile,Santiago,Južna Amerika|co,Kolumbija,Bogota,Južna Amerika|pe,Peru,Lima,Južna Amerika|uy,Urugvaj,Montevideo,Južna Amerika|ve,Venecuela,Karakas,Južna Amerika|jp,Japan,Tokio,Azija|cn,Kina,Peking,Azija|kr,Južna Koreja,Seul,Azija|in,Indija,New Delhi,Azija|pk,Pakistan,Islamabad,Azija|id,Indonezija,Džakarta,Azija|th,Tajland,Bangkok,Azija|vn,Vijetnam,Hanoj,Azija|ph,Filipini,Manila,Azija|sa,Saudijska Arabija,Rijad,Azija|ae,Ujedinjeni Arapski Emirati,Abu Dhabi,Azija|qa,Katar,Doha,Azija|ir,Iran,Teheran,Azija|iq,Irak,Bagdad,Azija|jo,Jordan,Aman,Azija|af,Afganistan,Kabul,Azija|kz,Kazahstan,Astana,Azija|mn,Mongolija,Ulan Bator,Azija|ge,Gruzija,Tbilisi,Azija|am,Armenija,Jerevan,Azija|az,Azerbejdžan,Baku,Azija|eg,Egipat,Kairo,Afrika|ma,Maroko,Rabat,Afrika|dz,Alžir,Alžir,Afrika|tn,Tunis,Tunis,Afrika|ng,Nigerija,Abuja,Afrika|ke,Kenija,Nairobi,Afrika|et,Etiopija,Adis Abeba,Afrika|gh,Gana,Akra,Afrika|sn,Senegal,Dakar,Afrika|au,Australija,Canberra,Okeanija|nz,Novi Zeland,Wellington,Okeanija`.split('|').map(x=>x.split(','));
+const CONT=['Evropa','Azija','Afrika','Sjeverna Amerika','Južna Amerika','Okeanija'];
+// [pitanje, tačan, netačan, netačan, netačan]
+const T=`Koja je najveća planeta Sunčevog sistema?|Jupiter|Saturn|Zemlja|Neptun
+Koji je najveći okean na svijetu?|Tihi okean|Atlantski okean|Indijski okean|Arktički okean
+Koja je hemijska formula vode?|H₂O|CO₂|O₂|NaCl
+Koliko nogu ima pauk?|8|6|10|4
+Ko je naslikao Mona Lizu?|Leonardo da Vinci|Pablo Picasso|Vincent van Gogh|Michelangelo
+Koja je najviša planina na svijetu?|Mount Everest|K2|Mont Blanc|Kilimandžaro
+Koji je najviši vrh Bosne i Hercegovine?|Maglić|Bjelašnica|Vranica|Prenj
+Koliko igrača jedne ekipe je na terenu u fudbalu?|11|10|9|12
+Koja je najbrža kopnena životinja?|Gepard|Lav|Konj|Antilopa
+Koja je najmanja planeta Sunčevog sistema?|Merkur|Mars|Venera|Zemlja
+Koji gas biljke uzimaju iz zraka?|Ugljen-dioksid|Kiseonik|Azot|Vodik
+Koliko dana ima prestupna godina?|366|365|364|360
+Koja država ima oblik čizme?|Italija|Grčka|Španija|Portugal
+Kojim jezikom se govori u Brazilu?|Portugalskim|Španskim|Engleskim|Francuskim
+Koja je najveća država svijeta po površini?|Rusija|Kanada|Kina|SAD
+U kojem gradu je Ajfelov toranj?|Pariz|London|Rim|Berlin
+Ko je napisao roman „Na Drini ćuprija“?|Ivo Andrić|Meša Selimović|Branko Ćopić|Mak Dizdar
+Ko je napisao roman „Derviš i smrt“?|Meša Selimović|Ivo Andrić|Branko Ćopić|Skender Kulenović
+Koliko srca ima hobotnica?|3|1|2|4
+Koji je najveći organ ljudskog tijela?|Koža|Jetra|Mozak|Pluća
+Koliko kostiju ima odrasla osoba?|206|186|226|306
+Koja planeta se zove „crvena planeta“?|Mars|Jupiter|Venera|Merkur
+Na koliko stepeni ključa voda na nivou mora?|100 °C|90 °C|120 °C|80 °C
+Koji instrument ima 88 tipki?|Klavir|Gitara|Harmonika|Violina
+Koliko minuta traje regularna fudbalska utakmica?|90|80|60|100
+Koja je najveća životinja na svijetu?|Plavi kit|Slon|Žirafa|Bijela ajkula
+U kojem nacionalnom parku je Štrbački buk?|NP Una|NP Sutjeska|NP Kozara|NP Drina
+Koja rijeka teče kroz Mostar?|Neretva|Bosna|Una|Drina
+Koja rijeka teče kroz Sarajevo?|Miljacka|Neretva|Vrbas|Sana
+Koja je valuta Japana?|Jen|Juan|Won|Rupija
+Koja je valuta Bosne i Hercegovine?|Konvertibilna marka|Euro|Kuna|Dinar
+Koliko stranica ima šestougao?|6|5|7|8
+Koja ptica ne može letjeti?|Pingvin|Orao|Golub|Lastavica
+Ko je prvi čovjek koji je hodao po Mjesecu?|Neil Armstrong|Jurij Gagarin|Buzz Aldrin|Yuri Lonchakov
+Koje godine je počeo Prvi svjetski rat?|1914|1918|1939|1905
+Koje godine je završio Drugi svjetski rat?|1945|1939|1944|1950
+Koja je najduža kost u ljudskom tijelu?|Butna kost|Rebro|Lobanja|Kičma
+Koji metal je tečan na sobnoj temperaturi?|Živa|Željezo|Zlato|Bakar
+Koliko nogu ima insekt?|6|8|4|10
+Ko je postavio teoriju relativnosti?|Albert Einstein|Isaac Newton|Nikola Tesla|Charles Darwin
+Koliko kontinenata se najčešće uči u školi?|7|5|6|8
+Koja je najveća pustinja s pijeskom na svijetu?|Sahara|Gobi|Kalahari|Atacama
+Na kojem kontinentu je Egipat?|Afrika|Azija|Evropa|Okeanija
+Koji okean je između Evrope i Amerike?|Atlantski|Tihi|Indijski|Arktički
+Koliko poena vrijedi koš iza linije za tri u košarci?|3|2|1|4
+Koja je glavna boja hlorofila u listovima?|Zelena|Crvena|Žuta|Plava
+Koje je najveće more koje dodiruje BiH?|Jadransko|Crno|Sredozemno|Egejsko
+Koliko sati ima jedan dan?|24|12|20|36
+Koliko sekundi ima jedan sat?|3600|360|6000|1200
+Šta pravi pčela?|Med|Mlijeko|Svilu|Vosak za svijeće
+Koji grad se zove „Grad na sedam brežuljaka“?|Rim|Pariz|Atina|Madrid
+Koja planina je najviša u Africi?|Kilimandžaro|Atlas|Kenija|Mont Blanc
+Gdje se nalaze piramide u Gizi?|Egipat|Meksiko|Peru|Irak
+Koja država je domovina pizze?|Italija|SAD|Francuska|Grčka
+Koliko boja ima duga?|7|5|6|8`.split('\n').map(l=>l.split('|'));
+const CATS={flag:{n:'🏳️ Čija je ovo zastava?'},cap:{n:'🏙️ Glavni grad'},cont:{n:'🌍 Kontinent'},triv:{n:'🧠 Opće znanje'},math:{n:'➗ Brza matematika'},react:{n:'⚡ Reakcija'}};
+const ROUNDS=7,WIN=9000,SHOW=3000,STEP=WIN+SHOW,COUNT=4000;
+/* ====== GENERATOR ====== */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function shuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function buildMatch(seed){const r=rng(seed);
+ const order=shuf(['flag','cap','triv','math','react','flag','cont'],r);
+ const cs=shuf(C,r),ts=shuf(T,r);let ci=0,ti=0;const Q=[];
+ for(let i=0;i<ROUNDS;i++){const k=order[i];let q={k};
+  if(k==='flag'||k==='cap'){const c=cs[ci++];const others=shuf(C.filter(x=>x!==c&&(k==='flag'||x[2]!==c[2])),r).slice(0,3);
+   if(k==='flag'){q.img=c[0];q.t='Čija je ovo zastava?';q.o=shuf([c[1],...others.map(x=>x[1])],r);q.a=c[1];}
+   else{q.t='Glavni grad: '+c[1]+'?';q.o=shuf([c[2],...others.map(x=>x[2])],r);q.a=c[2];}}
+  else if(k==='cont'){const c=cs[ci++];q.img=c[0];q.t='Na kojem kontinentu je '+c[1]+'?';q.o=shuf([c[3],...shuf(CONT.filter(x=>x!==c[3]),r).slice(0,3)],r);q.a=c[3];}
+  else if(k==='triv'){const t=ts[ti++];q.t=t[0];q.o=shuf(t.slice(1),r);q.a=t[1];}
+  else if(k==='math'){const op=['+','−','×'][Math.floor(r()*3)];let a,b,res;
+   if(op==='+'){a=15+Math.floor(r()*70);b=15+Math.floor(r()*70);res=a+b;}
+   else if(op==='−'){a=40+Math.floor(r()*60);b=10+Math.floor(r()*(a-12));res=a-b;}
+   else{a=3+Math.floor(r()*10);b=3+Math.floor(r()*10);res=a*b;}
+   const set=new Set([res]);const d=[1,2,10,-1,-2,-10,op==='×'?a:3,op==='×'?-b:-3];for(const x of shuf(d,r)){if(set.size>=4)break;if(res+x>0)set.add(res+x);}let k=3;while(set.size<4)set.add(res+(k++));
+   q.t=a+' '+op+' '+b+' = ?';q.o=shuf([...set].map(String),r);q.a=String(res);}
+  else{q.t='Klikni čim postane ZELENO!';q.g=1500+Math.floor(r()*3500);}
+  Q.push(q);}
+ return Q;}
+/* ====== STANJE ====== */
+let M=null; // {mode:'online'|'bot', id, side, g, Q, base, ans:{i:{a:{c,t},b:{c,t}}}, done}
+let tick=null,AC;
+function beep(f,d=.12){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.02);}catch(e){}}
+const now=()=>M&&M.mode==='online'&&window.DUEL?DUEL.now():Date.now();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function show(v){$('menu').hidden=v!=='menu';$('game').hidden=v!=='game';window.scrollTo(0,0);}
+function title(r){return r<700?'🐣 Početnik':r<850?'⚡ Brzić':r<1000?'🎯 Snajper':r<1150?'🧠 Mozak':'👑 Šampion';}
+
+// pobjednik runde: 'a'|'b'|null
+function roundWin(i){const q=M.Q[i],A=(M.ans[i]||{}),rs=M.base+i*STEP;let best=null,bt=Infinity;
+ for(const s of ['a','b']){const x=A[s];if(!x||!x.t)continue;
+  let ok;if(q.k==='react')ok=x.t>=rs+q.g&&x.t<=rs+WIN;else ok=q.o[x.c]===q.a&&x.t<=rs+WIN+1500;
+  if(ok&&x.t<bt){bt=x.t;best=s;}}
+ return best;}
+function scores(upto){let a=0,b=0;for(let i=0;i<upto;i++){const w=roundWin(i);if(w==='a')a++;else if(w==='b')b++;}return{a,b};}
+
+function startLoop(){clearInterval(tick);M.cur=-2;M.phase='';tick=setInterval(frame,80);frame();}
+function frame(){if(!M)return;const t=now();
+ if(!M.base){render('wait');return;}
+ if(t<M.base){const s=Math.ceil((M.base-t)/1000);if(M.phase!=='cd'+s){M.phase='cd'+s;$('stage').innerHTML=`<div class="overlay"><div class="c">Igra počinje za</div><div class="count">${s}</div><div class="c">Pripremi se! 7 rundi.</div></div>`;beep(500);}header(-1);return;}
+ const i=Math.floor((t-M.base)/STEP);
+ if(i>=ROUNDS){finish();return;}
+ const rs=M.base+i*STEP,el=t-rs;
+ if(i!==M.cur){M.cur=i;M.phase='';M.picked=null;drawRound(i);}
+ header(i);
+ const q=M.Q[i];const A=M.ans[i]||{};const both=A.a&&A.b;
+ if(el<WIN&&!both){
+  const bar=document.querySelector('.timer i');if(bar)bar.style.transform=`scaleX(${1-el/WIN})`;
+  if(q.k==='react'){const r=document.querySelector('.react');if(r&&!A[M.side]){if(el>=q.g&&!r.classList.contains('go')){r.className='react go';r.innerHTML='KLIKNI!';beep(880,.08);} }}
+  if(M.mode==='bot')botAct(i,el);
+ }else if(M.phase!=='res'){M.phase='res';reveal(i);}
+}
+function header(i){const s=scores(i<0?0:(M.phase==='res'?i+1:i));$('sA').textContent=s.a;$('sB').textContent=s.b;
+ $('rndTxt').textContent=i<0?'Priprema…':'Runda '+(i+1)+' / '+ROUNDS;
+ $('dots').innerHTML=Array.from({length:ROUNDS},(_,k)=>{let c='';if(k<i||(k===i&&M.phase==='res')){const w=roundWin(k);c=w?w:'n';}if(k===i)c+=' cur';return `<i class="${c}"></i>`}).join('');}
+function drawRound(i){const q=M.Q[i];let h=`<span class="cat">${CATS[q.k].n}</span><div class="timer"><i></i></div>`;
+ if(q.k==='react'){$('stage').innerHTML=h+`<div class="react wait" id="rx">ČEKAJ…<small>Ne klikći dok je crveno!</small></div>`;$('rx').onpointerdown=()=>pick(0);}
+ else{if(q.img)h+=`<img class="flagimg" src="https://flagcdn.com/w320/${q.img}.png" alt="zastava">`;
+  h+=`<div class="q">${esc(q.k==='flag'?'':q.t)}</div><div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+  $('stage').innerHTML=h;document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.k));}
+ $('mine').textContent='';}
+function pick(k){const i=M.cur;if(i<0||M.phase==='res'||M.picked!=null)return;const A=M.ans[i]||{};if(A[M.side])return;
+ M.picked=k;const t=now();
+ if(M.mode==='online'){DUEL.answer(M.id,i,M.side,k).catch(()=>toast('Odgovor nije poslan – internet?'));}
+ else{(M.ans[i]=M.ans[i]||{})[M.side]={c:k,t};}
+ const q=M.Q[i];
+ if(q.k==='react'){const rs=M.base+i*STEP;const r=$('rx');if(t<rs+q.g){r.className='react done';r.innerHTML='🙈 PRERANO!<small>Ova runda ti je propala.</small>';beep(180,.3);}else{r.className='react done';r.innerHTML=`✅ ${t-rs-q.g} ms<small>Čekamo protivnika…</small>`;beep(660);}}
+ else{document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===k)b.classList.add('sel');});$('mine').textContent='Odgovorio/la si – čekamo…';beep(520,.06);}}
+function reveal(i){const q=M.Q[i],w=roundWin(i),A=M.ans[i]||{};
+ if(q.k!=='react')document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const o=q.o[+b.dataset.k];if(o===q.a)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('bad');});
+ const me=M.side,op=me==='a'?'b':'a';let txt;
+ if(w===me){txt='🎉 Tvoja runda!';beep(880,.15);}else if(w===op){txt='😬 Runda protivniku';beep(220,.2);}else{txt='🤷 Niko nije uzeo rundu';}
+ let det='';if(q.k==='react'){const rs=M.base+i*STEP;const f=x=>!x?'nije kliknuo':x.t<rs+q.g?'prerano':(x.t-rs-q.g)+' ms';det=`Ti: ${f(A[me])} · Protivnik: ${f(A[op])}`;}
+ else det='Tačno: <b>'+esc(q.a)+'</b>';
+ const ov=document.createElement('div');ov.className='overlay';ov.innerHTML=`<div class="w">${txt}</div><div class="c">${det}</div>`;$('stage').appendChild(ov);$('mine').textContent='';}
+function render(){}
+function names(){const g=M.g||{};const me=M.side,op=me==='a'?'b':'a';
+ $('nA').textContent=(g.an||'?')+(me==='a'?' (ti)':'');$('rA').textContent=g.ar?'⭐ '+g.ar:'';
+ $('nB').textContent=(g.bn||'čeka se…')+(me==='b'?' (ti)':'');$('rB').textContent=g.br?'⭐ '+g.br:'';}
+
+/* ====== BOT ====== */
+function startBot(){const seed=Math.floor(Math.random()*2e9);M={mode:'bot',side:'a',Q:buildMatch(seed),ans:{},base:Date.now()+COUNT,g:{an:meName(),ar:'',bn:'🤖 Bot Brzić',br:''},bot:{}};
+ show('game');names();startLoop();window.cscStat&&cscStat('duel','bot');}
+function meName(){return window.__me?__me.n:'Ti';}
+function botAct(i,el){const b=M.bot;if(!b[i]){const q=M.Q[i];b[i]=q.k==='react'?{at:q.g+230+Math.random()*350,c:0}:{at:1800+Math.random()*5200,c:Math.random()<.68?q.o.indexOf(q.a):Math.floor(Math.random()*4)};}
+ const A=(M.ans[i]=M.ans[i]||{});if(!A.b&&el>=b[i].at){A.b={c:b[i].c,t:M.base+i*STEP+b[i].at};}}
+
+/* ====== ONLINE ====== */
+let waitId=null;
+async function enter(id){M={mode:'online',id,side:'a',Q:null,ans:{},base:0,g:null};show('game');$('stage').innerHTML='<div class="overlay"><div class="c">Spajam…</div></div>';
+ history.replaceState(null,'',location.pathname+'?d='+id);
+ DUEL.watchGame(id,g=>{if(!M||M.id!==id)return;if(!g){toast('Igra je otkazana.');return back();}
+  M.g=g;M.side=g.b===DUEL.uid()?'b':'a';if(!M.Q)M.Q=buildMatch(g.seed);
+  M.ans={};if(g.r)for(const k in g.r)M.ans[k]=g.r[k];
+  if(g.st===1&&g.start&&!M.base){M.base=g.start+COUNT;}
+  names();
+  if(!M.base)$('stage').innerHTML='<div class="overlay"><div class="w">⏳ Čekamo protivnika…</div><div class="c">Čim uđe, počinje odbrojavanje.</div></div>';
+ });startLoop();window.cscStat&&cscStat('duel','online');}
+$('quickBtn').onclick=async()=>{if(!needLogin())return;const b=$('quickBtn');b.disabled=true;try{const r=await DUEL.quick();if(r.joined)enter(r.id);else{waitFor(r.id);}}catch(e){toast('Nije uspjelo – internet?');}b.disabled=false;};
+$('createBtn').onclick=async()=>{if(!needLogin())return;try{waitFor(await DUEL.createGame());}catch(e){toast('Nije uspjelo – internet?');}};
+function waitFor(id){waitId=id;$('waitLink').value=location.origin+location.pathname+'?d='+id;$('waitBox').hidden=false;$('onBox').hidden=true;
+ DUEL.watchGame(id,g=>{if(g&&g.st===1&&waitId===id){waitId=null;$('waitBox').hidden=true;$('onBox').hidden=false;enter(id);}});}
+$('cancelBtn').onclick=async()=>{if(waitId){DUEL.unwatch();await DUEL.cancelGame(waitId);waitId=null;}$('waitBox').hidden=true;$('onBox').hidden=false;};
+$('shareBtn').onclick=async()=>{const u=$('waitLink').value;if(navigator.share){try{await navigator.share({title:'⚡ Duel',text:'Izazivam te na duel! ⚡',url:u});return;}catch(e){}}copy();};
+$('copyBtn').onclick=copy;function copy(){const i=$('waitLink');i.select();try{navigator.clipboard.writeText(i.value);}catch(e){document.execCommand('copy');}toast('Link kopiran – pošalji ga drugu!');}
+$('lobby').onclick=async e=>{const b=e.target.closest('[data-j]');if(!b||!needLogin())return;b.disabled=true;const r=await DUEL.joinGame(b.dataset.j);if(r.ok)enter(b.dataset.j);else{toast(r.why);b.disabled=false;}};
+$('botBtn').onclick=startBot;
+function needLogin(){if(!window.DUEL){toast('Učitavam…');return false;}if(!DUEL.ready()){DUEL.login();return false;}return true;}
+
+async function finish(){if(M.done)return;M.done=true;clearInterval(tick);const s=scores(ROUNDS);const me=M.side,op=me==='a'?'b':'a';
+ const score=s[me]>s[op]?1:s[me]<s[op]?0:.5;
+ $('endT').textContent=score===1?'🏆 POBJEDA!':score===0?'😔 Poraz':'🤝 Neriješeno';$('endP').textContent=`Rezultat ${s[me]} : ${s[op]}`;$('endG').textContent='';
+ $('endM').hidden=false;if(score===1){confetti();beep(660,.2);setTimeout(()=>beep(880,.3),180);}
+ if(M.mode==='online'&&M.g&&!(M.g.f&&M.g.f[me])){$('endG').textContent='Računam rejting…';try{await DUEL.flag(M.id,me);}catch(e){}
+  const x=await DUEL.rate(M.g[op+'r']||800,score);if(x.ok){const d=x.r-x.old;$('endG').textContent=`Rejting: ${x.old} → ${x.r} (${d>=0?'+':''}${d})`;refreshMe();}else $('endG').textContent='';}
+ else if(M.mode==='bot')$('endG').textContent='Vježba – rejting se ne mijenja.';}
+function confetti(){const ic=['🎉','⚡','⭐','🏆','✨'];for(let n=0;n<36;n++){const c=document.createElement('div');c.className='conf';c.textContent=ic[n%ic.length];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*2.5)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5000);}}
+function back(){clearInterval(tick);if(M&&M.mode==='online')DUEL.unwatch();M=null;$('endM').hidden=true;history.replaceState(null,'',location.pathname);show('menu');refreshMe();loadBoard();lobby();}
+$('leaveBtn').onclick=back;$('menuBtn').onclick=back;
+$('againBtn').onclick=()=>{const wasBot=M&&M.mode==='bot';back();if(wasBot)startBot();else $('quickBtn').click();};
+
+/* ====== MENI ====== */
+async function refreshMe(){const c=$('meCard');if(!window.DUEL){c.innerHTML='<span class="small">Učitavam…</span>';return;}
+ if(!DUEL.ready()){window.__me=null;c.innerHTML='<div style="flex:1"><b>Igraš kao gost.</b><div class="t">Prijavi se za online duele, rejting i rang listu. Isti račun kao u ostalim igrama.</div></div><button class="btn main" onclick="DUEL.login()">Prijavi se</button>';return;}
+ try{const m=await DUEL.me();window.__me=m;c.innerHTML=`<div><div class="t">Tvoj rejting</div><div class="r">${m.r}</div></div><div style="flex:1"><b>${esc(m.n)}</b> · ${title(m.r)}<div class="t">${m.g} duela · ${m.w} pobjeda · ${m.d} neriješeno · ${m.l} poraza</div></div>`;}catch(e){}}
+function lobby(){if(!window.DUEL||!DUEL.ready())return;DUEL.watchLobby(list=>{const rows=list.filter(g=>g.a!==DUEL.uid()).sort((a,b)=>b.ts-a.ts);
+ $('lobby').innerHTML=rows.length?rows.map(g=>`<div class="lrow"><span><b>${esc(g.an)}</b> <span class="small">⭐ ${g.ar||''}</span></span><button class="btn green" data-j="${g.id}">Prihvati ⚡</button></div>`).join(''):'<p class="small">Trenutno niko ne čeka. Klikni „Nađi protivnika“ i čekaj ti!</p>';});}
+async function loadBoard(){if(!window.DUEL)return;try{const rows=(await DUEL.board()).filter(r=>r.g>0).sort((a,b)=>b.r-a.r||b.w-a.w).slice(0,50);
+ if(!rows.length){$('lbBox').innerHTML='<p class="small">Još nema odigranih duela. Budi prvi/a! 🚀</p>';return;}const med=['🥇','🥈','🥉'];
+ $('lbBox').innerHTML='<table class="lb"><tr><th>#</th><th>Igrač</th><th>Duela</th><th>P / N / I</th><th>Rejting</th></tr>'+rows.map((r,k)=>`<tr class="${r.me?'mine':''}"><td>${med[k]||k+1}</td><td>${esc(r.n)}${r.me?' (ti)':''}</td><td>${r.g}</td><td>${r.w} / ${r.d} / ${r.l}</td><td>${r.r}</td></tr>`).join('')+'</table>';}catch(e){$('lbBox').innerHTML='<p class="small">Rang lista se ne može učitati.</p>';}}
+let pending=new URLSearchParams(location.search).get('d');
+document.addEventListener('duel-auth',async()=>{await refreshMe();loadBoard();lobby();
+ if(pending&&window.DUEL){if(!DUEL.ready()){if(DUEL.known()){toast('Prijavi se da prihvatiš duel.');DUEL.login();}return;}
+  const id=pending;pending=null;const r=await DUEL.joinGame(id);if(r.ok)enter(id);else{toast(r.why);history.replaceState(null,'',location.pathname);}}});
+refreshMe();show('menu');
+window.__dbg={buildMatch,C,T};
+</script>
+<script type="module" src="online.js"></script>
+</body>
+</html>
