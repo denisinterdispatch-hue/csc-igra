@@ -5,68 +5,85 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Šah – CSC igre</title>
 <style>
-:root{--bg:#141a24;--bg2:#1d2533;--card:#263043;--line:#33405a;--txt:#eef2f8;--mut:#9fb0c8;--or:#f5b544;--or2:#ffd27a;--light:#f0d9b5;--dark:#b58863}
+:root{--bg:#161512;--bg2:#211f1c;--card:#2c2a26;--line:#3d3a35;--txt:#efece6;--mut:#a8a29a;--or:#f5b544;--or2:#ffd27a;--gr:#7fb446;--light:#f0d9b5;--dark:#b58863}
 *{box-sizing:border-box;margin:0;padding:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#2a3550,var(--bg));color:var(--txt);min-height:100vh;padding:12px 12px 40px;-webkit-tap-highlight-color:transparent}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,#38322a,var(--bg));color:var(--txt);min-height:100vh;padding:12px 12px 40px;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:1080px;margin:0 auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 h1{font-size:clamp(22px,4vw,30px)}
 .hdrR{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.back{color:var(--txt);opacity:.8;text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-.authLine{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
-.authLine b{color:var(--txt)}
+.back{color:var(--txt);opacity:.85;text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.authLine{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}.authLine b{color:var(--txt)}
 .loginBtn{padding:8px 14px;border-radius:999px;background:var(--or);color:#1b1206;font-weight:800;font-size:14px}
 .link{color:var(--or2);text-decoration:underline;font-size:13.5px;padding:4px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-select,.btn{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 12px;cursor:pointer}
+.btn{font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-weight:600}
 .btn:hover{border-color:var(--or)}
 .btn.main{background:var(--or);color:#1b1206;border-color:var(--or);font-weight:800}
+.btn.green{background:var(--gr);color:#10200a;border-color:var(--gr);font-weight:800}
+select{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:9px 10px}
+.small{font-size:13px;color:var(--mut)}
+.mecard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#3a3020,#2a261f);border:1px solid #6b5220;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.mecard .big{font-size:34px;font-weight:900;color:var(--or2);line-height:1}
+.mecard .t{font-size:13px;color:var(--mut)}
+.tabsM{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabsM button{flex:1;min-width:150px;padding:14px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:16px}
+.tabsM button.on{border-color:var(--or);background:#3a3020}
+.bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.bot{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;text-align:left;position:relative}
+.bot:hover{border-color:var(--or);transform:translateY(-1px)}
+.bot .e{font-size:34px;width:46px;text-align:center}
+.bot b{display:block;font-size:16px}
+.bot .r{font-size:13px;color:var(--or2);font-weight:700}
+.bot .ok{position:absolute;right:10px;top:8px;font-size:13px;color:var(--gr);font-weight:800}
+.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.lobby{display:grid;gap:8px;margin-top:12px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.wait{background:#24301b;border:1px solid var(--gr);border-radius:14px;padding:16px;margin-top:12px;text-align:center}
+.wait h3{font-size:19px;margin-bottom:6px}
+.wait input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font-size:13px;margin:8px 0}
+.box2{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px}
 .game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
 @media(max-width:840px){.game{grid-template-columns:1fr}}
 .bwrap{width:min(100%,620px);margin:0 auto}
-.player{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:700;padding:6px 4px}
-.player .cap{font-size:13px;font-weight:400;color:var(--mut);display:flex;align-items:center;gap:1px;min-height:22px}
-.player .cap i{width:20px;height:20px;background-size:cover;display:inline-block}
-.player .adv{margin-left:4px;color:var(--mut)}
+.player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px}
+.player .nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;min-width:0}
+.player .nm small{color:var(--or2);font-weight:700}
+.player .cap{display:flex;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.player .cap i{width:18px;height:18px;background-size:cover;display:inline-block}
+.clock{font:700 20px/1 Consolas,monospace;background:#2b2a27;border-radius:8px;padding:6px 10px;min-width:82px;text-align:center;color:#bbb}
+.clock.run{background:#e8e6e1;color:#111}.clock.low{background:#c0392b;color:#fff}
 .board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 12px 36px #0009;user-select:none;touch-action:manipulation}
 .sq{position:relative;cursor:pointer}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
 .sq.last.l{background:#cdd26a}.sq.last.d{background:#aaa23a}
-.sq.sel.l,.sq.sel.d{background:#7fa650}
+.sq.sel.l,.sq.sel.d{background:#829769}
 .sq.hint.l,.sq.hint.d{background:#6fb7d6}
 .sq.chk{background:radial-gradient(circle,#ff0000 0%,#e70000 25%,#a9000000 89%)!important}
-.sq .dot{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:#14551e66;z-index:3;pointer-events:none}
-.sq .ring{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px #14551e77;z-index:3;pointer-events:none}
+.sq .dot{position:absolute;left:50%;top:50%;width:30%;height:30%;margin:-15% 0 0 -15%;border-radius:50%;background:#14551e55;z-index:3;pointer-events:none}
+.sq .ring{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 5px #14551e66;z-index:3;pointer-events:none}
 .co{position:absolute;font-size:11px;font-weight:700;pointer-events:none;z-index:1}
 .co.f{right:3px;bottom:1px}.co.r{left:3px;top:2px}
 .sq.l .co{color:var(--dark)}.sq.d .co{color:var(--light)}
-.pc{position:absolute;inset:0;background-size:100%;background-repeat:no-repeat;z-index:2;pointer-events:none}
+.pc{position:absolute;inset:4%;background-size:100%;background-repeat:no-repeat;z-index:2;pointer-events:none}
 .flt{position:absolute;z-index:10;pointer-events:none;transition:transform .2s ease-out}
 .panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px}
-.status{font-size:18px;font-weight:800;display:flex;gap:8px;align-items:center}
-.turnDot{width:20px;height:20px;border-radius:50%;border:2px solid #888;flex:none}
+.status{font-size:18px;font-weight:800}
 .sub{font-size:14px;color:var(--mut);margin:4px 0 10px;min-height:20px}
-.moves{max-height:170px;overflow:auto;font-size:14px;background:var(--bg);border-radius:10px;padding:8px;display:grid;grid-template-columns:34px 1fr 1fr;row-gap:2px;font-family:Consolas,monospace}
+.moves{max-height:200px;overflow:auto;font-size:14px;background:var(--bg);border-radius:10px;padding:8px;display:grid;grid-template-columns:34px 1fr 1fr;row-gap:2px;font-family:Consolas,monospace}
 .moves b{color:var(--mut);font-weight:400}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.pts{margin-top:12px;font-size:13px;color:var(--mut);line-height:1.5;background:var(--bg);border-radius:10px;padding:10px}
-.pts b{color:var(--or2)}
-.me{margin-top:10px;font-size:14px;background:#2b2412;border:1px solid #6b5220;border-radius:10px;padding:10px;line-height:1.5}
-.guest{margin-top:10px;font-size:14px;background:#3a2a17;border:1px solid var(--or);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
-h2.sec{font-size:20px;margin:24px 0 10px}
-.tabs2{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.tabs2 button{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
-.tabs2 button.on{background:var(--or);color:#1b1206;border-color:var(--or)}
+.drawBar{margin-top:10px;background:#2b3a4a;border:1px solid #4a7aa8;border-radius:10px;padding:10px;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.note{margin-top:10px;font-size:12.5px;color:var(--mut);line-height:1.45}
 .lb{width:100%;border-collapse:separate;border-spacing:0 5px;font-size:15px}
 .lb th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;text-align:right;padding:0 10px;font-weight:600}
 .lb td{background:var(--bg2);padding:10px;text-align:right}
 .lb th:nth-child(2),.lb td:nth-child(2){text-align:left}
 .lb td:first-child{border-radius:10px 0 0 10px;width:44px;text-align:center;font-weight:800}
-.lb td:last-child{border-radius:0 10px 10px 0;font-weight:800;color:var(--or2)}
+.lb td:last-child{border-radius:0 10px 10px 0;font-weight:900;color:var(--or2);font-size:17px}
 .lb tr.mine td{background:#3a3016}
-.small{font-size:13px;color:var(--mut)}
-.modal{position:fixed;inset:0;background:#050b15cc;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.lb .tt{font-size:12px;color:var(--mut);display:block}
+.modal{position:fixed;inset:0;background:#000c;display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
 [hidden]{display:none!important}
 .box{position:relative;width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left}
 .box h2{font-size:22px}
@@ -82,27 +99,25 @@ h2.sec{font-size:20px;margin:24px 0 10px}
 .tabs button.on{background:var(--card);color:var(--txt)}
 .btn.wide{width:100%;margin-top:6px;padding:14px;font-size:16px;background:var(--or);color:#1b1206;font-weight:800;border:0}
 .formMsg{margin-top:10px;font-size:14px;min-height:1em}.formMsg.err{color:#ff8f92}.formMsg.ok{color:#7be0a8}
-.end{text-align:center}
-.end h2{font-size:28px;margin-bottom:6px}.end p{color:var(--mut);margin-bottom:6px}
-.end .gain{font-size:20px;font-weight:800;color:var(--or2);margin:10px 0 14px}
+.end{text-align:center}.end h2{font-size:28px;margin-bottom:6px}.end p{color:var(--mut);margin-bottom:6px}
+.end .gain{font-size:22px;font-weight:900;color:var(--or2);margin:10px 0 14px}
 .promo{display:flex;gap:8px;justify-content:center}
 .promo button{width:70px;height:70px;border-radius:12px;background:var(--light);position:relative}
-.promo button:hover{background:#ffe9c4}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--card);border:1px solid var(--or);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.credit{margin-top:24px;font-size:11px;color:#6b7a92;text-align:center}
-.pc.wp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
-.pc.wb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}
-.pc.wn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}
-.pc.wr{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
-.pc.wq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}
-.pc.wk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}
-.pc.bp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
-.pc.bb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}
-.pc.bn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}
-.pc.br{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
-.pc.bq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}
-.pc.bk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
+.credit{margin-top:24px;font-size:11px;color:#6b665e;text-align:center}
+.pc.wk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.78030303,0,0,0.78030303,0.99250091,1.3663636)'%3E %3Cpath d='m 27.67,15.225 v -3.544 h 4.44 V 7.252 H 27.175 V 3.36 H 22.81 v 3.893 h -4.934 v 4.43 h 4.44 v 3.543' fill='%23f0f0f0' stroke-linecap='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Crect x='20.299' y='14.215' width='9.3979998' height='2.7869999' ry='1.3940001' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 26.416,14.215 c 0.725,0 1.308,0.621 1.308,1.393 0,0.773 -0.583,1.394 -1.308,1.394 h 1.974 c 0.724,0 1.308,-0.621 1.308,-1.393 0,-0.773 -0.584,-1.394 -1.308,-1.394 z' opacity='0.15' /%3E %3Cpath d='m 21.631,14.842 c -0.402,0 -0.725,0.345 -0.725,0.773 0,0.427 0.323,0.772 0.725,0.772 h 0.874 c -0.402,0 -0.725,-0.345 -0.725,-0.772 0,-0.428 0.323,-0.773 0.725,-0.773 z' fill='%23ffffff' /%3E %3Cpath d='m 33.635,36.986 c 0,0 7.776,-13.318 6.613,-15.916 -1.164,-2.596 -8.48,-4.497 -15.248,-4.497 -6.768,0 -14.084,1.9 -15.248,4.497 -1.164,2.597 6.612,15.916 6.612,15.916 z' fill='%23f0f0f0' stroke-linecap='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 24.996,16.576 c 15.938,2.622 12.573,9.354 6.64,22.543 l 2.028,-1.729 c 0,0 7.747,-13.723 6.584,-16.32 -1.545,-2.833 -7.503,-4.159 -15.252,-4.494 z' opacity='0.15' /%3E %3Cpath d='m 23.765,17.295 c -3.904,-0.184 -14.621,1.801 -13.503,5.017 0.817,3.727 2.754,7.244 4.508,10.504 C 9.083,22.481 8.828,19.042 23.765,17.295 Z M 23.391,3.997 23.375,7.309 h 0.546 l 0.016,-3.312 z m -4.931,3.87 -0.008,3.208 h 0.774 l 0.007,-3.208 z m 4.413,3.213 0.025,2.486 h 0.52 L 23.393,11.08 Z' fill='%23ffffff' /%3E %3Cpath d='m 26.189,3.358 v 3.894 h 0.987 V 3.358 Z m 4.441,3.894 v 4.945 h 1.48 V 7.252 Z m -4.44,4.429 v 2.492 h 1.48 v -2.492 z' opacity='0.15' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 2.56,-1.571 11.691,-1.62 11.691,-1.62 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.025,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.148 25,37.148 Z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.wq{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.81370661,0,0,0.81370661,0.1573347,-0.13679755)'%3E %3Cpath d='m 24.959,5.094 a 2.958,3.316 90 0 0 -3.316,2.958 2.958,3.316 90 0 0 3.316,2.959 2.958,3.316 90 0 0 3.316,-2.959 2.958,3.316 90 0 0 -3.316,-2.958 z' fill='%23f0f0f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='M 24.836,5.732 C 24.46,5.522 21.112,6.538 22.651,9.308 22.416,7.763 23.089,6.105 24.836,5.732 Z' fill='%23ffffff' /%3E %3Cpath d='m 24.959,11.011 c -6.507,0 -9.595,5.884 -9.595,10.358 h 19.263 c 0,-4.474 -3.16,-10.358 -9.668,-10.358 z' fill='%23f0f0f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 18.161,14.977 c 1.042,-1.478 2.92,-3.22 6.84,-3.38 -0.31,0.277 -4.788,1.138 -6.84,3.38 z' fill='%23ffffff' /%3E %3Cpath d='m 24.836,5.007 c 0,0 0.046,0.238 0,0 2.48,1.129 2.05,3.847 0.817,5.547 7.354,3.803 2.213,8.669 2.212,8.668 h 2.701 c 1.762,1.287 7.209,-2.741 -3.835,-8.67 3.528,-3.115 0.097,-5.606 -1.895,-5.546 z' opacity='0.15' /%3E %3Cpath d='m 25,15.225 c -1.971,0 -2.348,2.65 -4.137,2.86 -1.82,0.213 -3.381,-2.312 -5.25,-1.737 -1.495,0.46 -0.778,2.6 -1.805,3.175 -1.402,0.785 -3.185,-1.832 -5.29,-0.298 6.838,8.829 8.085,12.377 7.983,18.819 h 16.998 c -0.103,-6.443 1.144,-9.99 7.983,-18.82 -2.106,-1.533 -3.889,1.084 -5.29,0.3 -1.027,-0.576 -0.311,-2.716 -1.806,-3.176 -1.868,-0.575 -3.429,1.95 -5.25,1.736 -1.789,-0.21 -2.166,-2.86 -4.137,-2.86 z' fill='%23f0f0f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 9.895,19.34 c -0.136,-0.01 -0.331,0.056 -0.458,0.085 3.081,4.1 6.575,9.537 7.099,12.417 -1.407,-4.933 -3.267,-9.562 -6.14,-12.472 z' fill='%23ffffff' /%3E %3Cpath d='M 39.974,18.735 C 30.489,28.738 30.05,36.72 23.033,38.045 h 10.476 c -0.103,-6.443 1.145,-9.99 7.983,-18.819 0,0 -0.688,-0.756 -1.518,-0.491 z' opacity='0.15' /%3E %3Cpath d='m 14.912,18.945 c 0.203,-0.088 1.184,-1.808 1.98,-1.95 -1.42,-0.346 -1.618,-0.046 -1.98,1.95 z m 7.599,-1.069 c 0.953,-0.847 1.633,-2.655 3.238,-1.845 -0.798,-0.23 -2.215,1.04 -3.238,1.845 z m 8.609,0.257 c 0.21,0.07 2.176,-1.642 2.862,-1.218 0,0 -1.43,1.12 -2.862,1.218 z' fill='%23ffffff' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.571 -11.69,-1.62 -11.69,-1.62 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.502,-0.613 0.887,-0.849 2.56,-1.571 11.691,-1.62 11.691,-1.62 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.593,0.532 0.856,0.87 0.026,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.147 25,37.147 Z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.wb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.77573871,0,0,0.77573871,1.1065042,1.5417581)'%3E %3Cpath d='m 25,5.767 c -2.106,0 -3.812,0.879 -3.812,1.963 l 1.517,2.65 C 6.655,24.47 16.998,37.516 16.998,37.516 h 16.005 c 0,0 7.05,-8.672 0.763,-19.51 l -2.99,4.827 c -0.67,1.084 -1.962,1.49 -2.897,0.911 -0.935,-0.578 -1.147,-1.917 -0.477,-3 l 3.887,-6.277 a 35.382,35.382 0 0 0 -3.993,-4.086 l 1.517,-2.65 c 0,-1.085 -1.707,-1.964 -3.812,-1.964 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 25,5.767 c -0.816,0 -1.571,0.134 -2.191,0.358 4.338,0.848 4.976,1.12 2.56,4.351 l 3.246,3.567 c -3.657,8.24 -1.604,7.991 -1.604,7.991 0,0 0.696,-2.648 4.112,-7.768 A 35.696,35.696 0 0 0 27.296,10.38 L 28.812,7.73 C 28.812,6.646 27.106,5.767 25,5.767 Z m 8.765,12.238 -1.009,1.513 c 3.737,8.413 -4.134,17.997 -4.134,17.997 h 4.381 c 0.158,0.034 6.958,-8.844 0.762,-19.51 z' opacity='0.15' /%3E %3Cpath d='M 15.145,31.721 C 14.925,31.69 11.722,21.935 20.899,12.97 18.597,14.865 13.764,26.133 15.145,31.721 Z M 23.292,10.196 21.815,7.602 c 0,0 0.242,-0.722 1.78,-1.048 -1.726,1.35 -0.987,1.663 -0.303,3.642 z' fill='%23ffffff' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.502,-0.613 0.887,-0.85 C 15.869,37.784 25,37.736 25,37.736 c 0,0 9.132,0.048 11.692,1.619 0.391,0.24 0.592,0.532 0.856,0.87 0.026,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.147 25,37.147 Z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.wn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.7833885,0,0,0.78330159,1.0320312,1.1996996)'%3E %3Cpath d='m 25.192,23.015 c -0.165,6.967 -11.758,5.219 -11.516,18.104 l 22.86,0.118 C 34.442,34.795 46.226,16.077 24.605,8.979 v 0 c 0,0 -2.438,-2.6 -5.965,-2.823 l 0.222,3.534 -4.558,4.582 c -2.63,3.145 -8.735,8.378 -7.751,9.611 3.115,5.304 6.33,4.432 6.33,4.432 4.242,-4.544 5.82,-2.09 12.31,-5.3 z' fill='%23f0f0f0' stroke='%231e1e1e' stroke-linejoin='round' stroke-width='1.2' /%3E %3Cpath d='m 19.32,14.694 c -0.776,0.86 -0.69,1.116 -0.814,2.15 0.806,0.123 1.507,0.24 2.249,0.066 2.38,-1.262 0.075,-3.403 -1.435,-2.216 z' opacity='0.35' /%3E %3Cpath d='m 9.192,22.166 c -0.85,0.408 -0.999,0.96 -1.057,1.475 0.729,0.419 1.877,-0.125 2.041,-1.431 z' opacity='0.3' /%3E %3Cpath d='m 8.19,25.15 c 0,0 0.653,1.137 -1.101,-1.641 0.659,-1.977 8.263,-9.08 12.438,-13.534 L 19.343,6.889 c 0,0 1.069,1.69 1.248,3.468 C 16.2,14.747 8.37,21.19 7.767,23.57 c 0.023,0.674 0.24,1.028 0.423,1.58 z' fill='%23ffffff' /%3E %3Cpath d='m 13.26,28.257 c 2.03,-3.337 8.391,-3.224 11.932,-5.242 0.323,0.102 0.13,1.37 0.24,1.23 0.847,-1.09 2.926,-3.28 0.868,-6.875 0.522,5.958 -13.718,5.591 -15.89,10.305 -0.2,0.436 2.182,0.793 2.85,0.582 z' opacity='0.15' /%3E %3Cpath d='M 25.8,23.781 C 24.787,29.594 16.255,29.898 14.812,36.422 17.645,30.016 25.574,30.708 25.8,23.781 Z' fill='%23ffffff' /%3E %3Cpath d='m 18.64,6.156 c 0,0 3.051,0.738 4.904,3.982 20.5,7.154 7.642,27.937 5.789,31.073 l 7.203,0.026 C 34.55,37.994 46.084,15.64 24.606,8.98 22.83,7.91 21.837,6.37 18.64,6.155 Z' opacity='0.15' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%23f0f0f0' stroke='%231e1e1e' stroke-linejoin='round' stroke-width='1.2' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 C 15.87,37.783 25,37.734 25,37.734 c 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.026,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.148 25,37.148 Z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.wr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.84246687,0,0,0.84246687,-1.0662673,-1.4610091)'%3E %3Cpath d='m 17.932,20.414 c 4.906,-0.74 9.579,-0.578 14.136,0 M 14.183,9.662 c -1.06,8.767 1.103,10.677 3.748,10.752 L 14.616,38.573 H 35.383 L 32.067,20.414 c 2.645,-0.074 4.808,-1.985 3.749,-10.752 l -3.608,-0.53 -1.073,3.644 -3.142,-0.1 -0.522,-3.754 h -4.945 l -0.52,3.754 -3.143,0.1 -1.073,-3.643 z' fill='%23f0f0f0' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 17.932,20.414 c 6.828,0 13.118,0.408 14.948,16.572 l 2.319,0.386 -3.131,-16.428 C 32.036,20.636 25.98,19.121 17.932,20.414 Z' opacity='0.15' /%3E %3Cpath d='m 14.777,10.219 2.277,-0.286 c -1.914,0.312 -2.313,5.296 -2.313,5.296 -0.238,-0.177 -0.188,-4.903 0.036,-5.01 z M 25.276,9.55 c -1.648,0 -2.52,2.748 -2.52,2.748 l 0.338,-2.729 z m 7.395,0.266 0.934,0.118 c -0.785,0.5 -1.59,1.989 -1.59,1.989 z m -14.199,11.148 2.62,-0.293 c -2.62,0.293 -4.888,13.113 -4.888,13.113 z' fill='%23ffffff' /%3E %3Cpath d='m 34.013,9.398 c 0.357,6.363 -1.95,10.603 -8.041,10.536 l 4.777,0.563 c 7.523,0.31 5.101,-10.806 5.068,-10.835 z' opacity='0.15' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 25,37.146 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 C 15.87,37.782 25,37.733 25,37.733 c 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.025,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.135 25,37.147 25,37.147 Z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.wp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.82029849,0,0,0.82029849,-0.5120331,-0.50721691)'%3E %3Cpath d='m 21.503,27.594 h 6.994 M 19,17.508 c 0,1.732 0.712,3.387 1.966,4.587 l -3.65,2.1 0.43,3.399 h 4.306 c -0.794,3.559 -2.755,7.33 -5.062,8.617 -2.307,1.287 -5.3,3.097 -4.843,8.189 h 25.706 c 0.457,-5.092 -2.535,-6.902 -4.842,-8.189 -2.307,-1.286 -4.268,-5.058 -5.062,-8.617 h 4.306 l 0.43,-3.4 -3.65,-2.099 a 6.352,6.352 0 0 0 1.966,-4.587 c 0,-3.367 -2.628,-5.912 -6,-5.912 -3.373,0 -6.002,2.545 -6.001,5.912 z' fill='%23f0f0f0' stroke-linejoin='round' stroke-width='1.2' stroke='%231e1e1e' /%3E %3Cpath d='m 24.962,11.537 c 1.17,-0.459 9.527,5.906 0.647,10.773 l 4.512,2.1 -0.562,3.125 h 2.659 l 0.428,-3.399 -3.65,-2.1 c 1.253,-1.2 1.962,-2.58 1.964,-4.312 -0.468,-5.416 -5.998,-6.186 -5.998,-6.186 z m -2.949,15.998 c 4.503,7.934 9.47,9.994 13.074,9.965 L 32.972,36.153 C 30.897,34.663 28.24,31.295 27.91,27.535 Z' opacity='0.15' /%3E %3Cpath d='m 21.983,22.213 -1.647,2.347 -2.356,-0.014 4.013,-2.324 z m 2.324,-9.946 c -2.542,0.138 -5.73,3.173 -4.385,6.918 l 0.199,0.643 c -0.33,-3.489 2.127,-7.116 4.186,-7.561 z m -6.444,25.358 c -3.984,2.305 -5.117,6.14 -5.117,6.14 -0.01,0 -0.548,-4.175 3.956,-6.654 4.504,-2.479 4.822,-6.15 5.86,-8.893 -0.636,3.704 -0.715,7.102 -4.699,9.407 z' fill='%23ffffff' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.bk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.78030303,0,0,0.78030303,0.4879357,1.3663636)'%3E %3Cpath d='m 27.67,15.225 v -3.544 h 4.44 V 7.252 H 27.175 V 3.36 H 22.81 v 3.893 h -4.934 v 4.43 h 4.44 v 3.543' fill='%235f5955' stroke-linecap='round' stroke-width='1.2' stroke='%23010101' /%3E %3Crect x='20.299' y='14.215' width='9.3979998' height='2.7869999' ry='1.3940001' fill='%235f5955' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 26.416,14.215 c 0.725,0 1.308,0.621 1.308,1.393 0,0.773 -0.583,1.394 -1.308,1.394 h 1.974 c 0.724,0 1.308,-0.621 1.308,-1.393 0,-0.773 -0.584,-1.394 -1.308,-1.394 z' opacity='0.18' /%3E %3Cpath d='m 21.631,14.842 c -0.402,0 -0.725,0.345 -0.725,0.773 0,0.427 0.323,0.772 0.725,0.772 h 0.874 c -0.402,0 -0.725,-0.345 -0.725,-0.772 0,-0.428 0.323,-0.773 0.725,-0.773 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 33.635,36.986 c 0,0 7.776,-13.318 6.613,-15.916 -1.164,-2.596 -8.48,-4.497 -15.248,-4.497 -6.768,0 -14.084,1.9 -15.248,4.497 -1.164,2.597 6.612,15.916 6.612,15.916 z' fill='%235f5955' stroke-linecap='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 24.996,16.576 c 15.938,2.622 12.573,9.354 6.64,22.543 l 2.028,-1.729 c 0,0 7.747,-13.723 6.584,-16.32 -1.545,-2.833 -7.503,-4.159 -15.252,-4.494 z' opacity='0.18' /%3E %3Cpath d='m 23.765,17.295 c -3.904,-0.184 -14.621,1.801 -13.503,5.017 0.817,3.727 2.754,7.244 4.508,10.504 C 9.083,22.481 8.828,19.042 23.765,17.295 Z M 23.391,3.997 23.375,7.309 h 0.546 l 0.016,-3.312 z m -4.931,3.87 -0.008,3.208 h 0.774 l 0.007,-3.208 z m 4.413,3.213 0.025,2.486 h 0.52 L 23.393,11.08 Z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 26.189,3.358 v 3.894 h 0.987 V 3.358 Z m 4.441,3.894 v 4.945 h 1.48 V 7.252 Z m -4.44,4.429 v 2.492 h 1.48 v -2.492 z' opacity='0.18' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%235f5955' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 2.56,-1.571 11.691,-1.62 11.691,-1.62 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.025,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.148 25,37.148 Z' fill='%23ffffff' opacity='0.25' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.bq{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.81370661,0,0,0.81370661,-0.34679558,-0.13679747)'%3E %3Cpath d='m 24.959,5.094 a 2.958,3.316 90 0 0 -3.316,2.958 2.958,3.316 90 0 0 3.316,2.959 2.958,3.316 90 0 0 3.316,-2.959 2.958,3.316 90 0 0 -3.316,-2.958 z' fill='%235f5955' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='M 24.836,5.732 C 24.46,5.522 21.112,6.538 22.651,9.308 22.416,7.763 23.089,6.105 24.836,5.732 Z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 24.959,11.011 c -6.507,0 -9.595,5.884 -9.595,10.358 h 19.263 c 0,-4.474 -3.16,-10.358 -9.668,-10.358 z' fill='%235f5955' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 18.161,14.977 c 1.042,-1.478 2.92,-3.22 6.84,-3.38 -0.31,0.277 -4.788,1.138 -6.84,3.38 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 24.836,5.007 c 0,0 0.046,0.238 0,0 2.48,1.129 2.05,3.847 0.817,5.547 7.354,3.803 2.213,8.669 2.212,8.668 h 2.701 c 1.762,1.287 7.209,-2.741 -3.835,-8.67 3.528,-3.115 0.097,-5.606 -1.895,-5.546 z' opacity='0.18' /%3E %3Cpath d='m 25,15.225 c -1.971,0 -2.348,2.65 -4.137,2.86 -1.82,0.213 -3.381,-2.312 -5.25,-1.737 -1.495,0.46 -0.778,2.6 -1.805,3.175 -1.402,0.785 -3.185,-1.832 -5.29,-0.298 6.838,8.829 8.085,12.377 7.983,18.819 h 16.998 c -0.103,-6.443 1.144,-9.99 7.983,-18.82 -2.106,-1.533 -3.889,1.084 -5.29,0.3 -1.027,-0.576 -0.311,-2.716 -1.806,-3.176 -1.868,-0.575 -3.429,1.95 -5.25,1.736 -1.789,-0.21 -2.166,-2.86 -4.137,-2.86 z' fill='%235f5955' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 9.895,19.34 c -0.136,-0.01 -0.331,0.056 -0.458,0.085 3.081,4.1 6.575,9.537 7.099,12.417 -1.407,-4.933 -3.267,-9.562 -6.14,-12.472 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='M 39.974,18.735 C 30.489,28.738 30.05,36.72 23.033,38.045 h 10.476 c -0.103,-6.443 1.145,-9.99 7.983,-18.819 0,0 -0.688,-0.756 -1.518,-0.491 z' opacity='0.18' /%3E %3Cpath d='m 14.912,18.945 c 0.203,-0.088 1.184,-1.808 1.98,-1.95 -1.42,-0.346 -1.618,-0.046 -1.98,1.95 z m 7.599,-1.069 c 0.953,-0.847 1.633,-2.655 3.238,-1.845 -0.798,-0.23 -2.215,1.04 -3.238,1.845 z m 8.609,0.257 c 0.21,0.07 2.176,-1.642 2.862,-1.218 0,0 -1.43,1.12 -2.862,1.218 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.571 -11.69,-1.62 -11.69,-1.62 z' fill='%235f5955' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.502,-0.613 0.887,-0.849 2.56,-1.571 11.691,-1.62 11.691,-1.62 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.593,0.532 0.856,0.87 0.026,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.147 25,37.147 Z' fill='%23ffffff' opacity='0.25' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.bb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.20524753,0,0,0.20524753,-31.754618,-4.5982875)'%3E %3Cpath d='m 252.1347,51.711857 c -7.95969,0 -14.40756,3.322204 -14.40756,7.419212 l 5.73354,10.015748 C 182.79927,122.40036 221.89092,171.70808 221.89092,171.70808 h 60.49134 c 0,0 26.64567,-32.77606 2.88378,-73.738585 l -11.30079,18.243775 c -2.53228,4.09701 -7.41543,5.6315 -10.94929,3.44315 -3.53386,-2.18456 -4.33512,-7.24535 -1.80283,-11.33858 L 275.90415,84.593747 A 133.72725,133.72725 0 0 0 260.8125,69.150597 l 5.73354,-10.015748 c 0,-4.100788 -6.45165,-7.422992 -14.40756,-7.422992 z' fill='%235f5955' stroke-linejoin='round' stroke-width='4.53543' stroke='%23010101' /%3E %3Cpath d='m 252.1347,51.711857 c -3.08409,0 -5.93764,0.506456 -8.28094,1.353071 16.39559,3.205039 18.80692,4.23307 9.67559,16.444724 l 12.26834,13.481575 c -13.82173,31.143303 -6.06236,30.202203 -6.06236,30.202203 0,0 2.63055,-10.00819 15.54142,-29.359368 A 134.91402,134.91402 0 0 0 260.8125,69.146817 l 5.72976,-10.015748 c 0,-4.097008 -6.44787,-7.419212 -14.40756,-7.419212 z m 33.12756,46.253858 -3.81354,5.718425 c 14.12409,31.79717 -15.62457,68.02016 -15.62457,68.02016 h 16.55811 c 0.59716,0.1285 26.29795,-33.42614 2.88,-73.738585 z' opacity='0.18' style='stroke-width:3.77953' /%3E %3Cpath d='m 214.88746,149.80572 c -0.8315,-0.11717 -12.93733,-36.98646 21.7474,-70.869926 -8.70048,7.162205 -26.96693,49.749926 -21.7474,70.869926 z M 245.67927,68.451384 240.0969,58.64729 c 0,0 0.91465,-2.728819 6.72756,-3.960945 -6.52346,5.102362 -3.73039,6.285354 -1.14519,13.765039 z' fill='%23ffffff' opacity='0.25' style='stroke-width:3.77953' /%3E %3Cpath d='m 252.1347,167.70556 c 0,0 -34.50709,0.18142 -44.18646,6.12283 -6.52724,4.0063 -8.06929,13.79528 -7.1811,23.89796 h 102.73512 c 0.88819,-10.0989 -0.65008,-19.89544 -7.1811,-23.90174 -9.67559,-5.93385 -44.18268,-6.11905 -44.18268,-6.11905 z' fill='%235f5955' stroke-linejoin='round' stroke-width='4.53543' stroke='%23010101' /%3E %3Cpath d='m 252.1347,170.31343 c 0,0 -32.92724,-0.51779 -43.93323,6.2967 -1.39842,0.86551 -2.64567,3.1748 -3.60567,5.25354 0.98646,-1.25102 1.89732,-2.31685 3.35244,-3.2126 9.67559,-5.93008 44.18646,-6.1115 44.18646,-6.1115 0,0 34.51465,0.18142 44.19024,6.11906 1.47779,0.90709 2.23748,2.01071 3.23527,3.28819 0.0983,-0.28725 -1.54582,-4.37669 -4.32378,-6.03213 -10.41638,-5.64283 -43.10173,-5.60126 -43.10173,-5.60126 z' fill='%23ffffff' opacity='0.25' style='stroke-width:3.77953' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.bn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.78338919,0,0,0.78338919,0.92902684,1.1976777)'%3E %3Cpath d='m 25.192,23.015 c -0.165,6.967 -11.758,5.219 -11.516,18.104 l 22.86,0.118 C 34.442,34.795 46.226,16.077 24.605,8.979 v 0 c 0,0 -2.438,-2.6 -5.965,-2.823 l 0.222,3.534 -4.558,4.582 c -2.63,3.145 -8.735,8.378 -7.751,9.611 3.115,5.304 6.33,4.432 6.33,4.432 4.242,-4.544 5.82,-2.09 12.31,-5.3 z' fill='%235f5955' stroke='%23010101' stroke-linejoin='round' stroke-width='1.2' /%3E %3Cpath d='m 19.32,14.694 c -0.776,0.86 -0.69,1.116 -0.814,2.15 0.806,0.123 1.507,0.24 2.249,0.066 2.38,-1.262 0.075,-3.403 -1.435,-2.216 z' opacity='0.4' /%3E %3Cpath d='m 9.192,22.166 c -0.85,0.408 -0.999,0.96 -1.057,1.475 0.729,0.419 1.877,-0.125 2.041,-1.431 z' opacity='0.35' /%3E %3Cpath d='m 8.19,25.15 c 0,0 0.653,1.137 -1.101,-1.641 0.659,-1.977 8.263,-9.08 12.438,-13.534 L 19.343,6.889 c 0,0 1.069,1.69 1.248,3.468 C 16.2,14.747 8.37,21.19 7.767,23.57 c 0.023,0.674 0.24,1.028 0.423,1.58 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 13.26,28.257 c 2.03,-3.337 8.391,-3.224 11.932,-5.242 0.323,0.102 0.13,1.37 0.24,1.23 0.847,-1.09 2.926,-3.28 0.868,-6.875 0.522,5.958 -13.718,5.591 -15.89,10.305 -0.2,0.436 2.182,0.793 2.85,0.582 z' opacity='0.18' /%3E %3Cpath d='M 25.8,23.781 C 24.787,29.594 16.255,29.898 14.812,36.422 17.645,30.016 25.574,30.708 25.8,23.781 Z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 18.64,6.156 c 0,0 3.051,0.738 4.904,3.982 20.5,7.154 7.642,27.937 5.789,31.073 l 7.203,0.026 C 34.55,37.994 46.084,15.64 24.606,8.98 22.83,7.91 21.837,6.37 18.64,6.155 Z' opacity='0.18' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%235f5955' stroke='%23010101' stroke-linejoin='round' stroke-width='1.2' /%3E %3Cpath d='m 25,37.147 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 C 15.87,37.783 25,37.734 25,37.734 c 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.026,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.136 25,37.148 25,37.148 Z' fill='%23ffffff' opacity='0.25' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.br{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.84246687,0,0,0.84246687,-1.1177673,-1.4608179)'%3E %3Cpath d='m 17.932,20.414 c 4.906,-0.74 9.579,-0.578 14.136,0 M 14.183,9.662 c -1.06,8.767 1.103,10.677 3.748,10.752 L 14.616,38.573 H 35.383 L 32.067,20.414 c 2.645,-0.074 4.808,-1.985 3.749,-10.752 l -3.608,-0.53 -1.073,3.644 -3.142,-0.1 -0.522,-3.754 h -4.945 l -0.52,3.754 -3.143,0.1 -1.073,-3.643 z' fill='%235f5955' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 17.932,20.414 c 6.828,0 13.118,0.408 14.948,16.572 l 2.319,0.386 -3.131,-16.428 C 32.036,20.636 25.98,19.121 17.932,20.414 Z' opacity='0.18' /%3E %3Cpath d='m 14.777,10.219 2.277,-0.286 c -1.914,0.312 -2.313,5.296 -2.313,5.296 -0.238,-0.177 -0.188,-4.903 0.036,-5.01 z M 25.276,9.55 c -1.648,0 -2.52,2.748 -2.52,2.748 l 0.338,-2.729 z m 7.395,0.266 0.934,0.118 c -0.785,0.5 -1.59,1.989 -1.59,1.989 z m -14.199,11.148 2.62,-0.293 c -2.62,0.293 -4.895,13.053 -4.906,13.113 z' fill='%23ffffff' opacity='0.25' /%3E %3Cpath d='m 34.013,9.398 c 0.357,6.363 -1.95,10.603 -8.041,10.536 l 4.777,0.563 c 7.523,0.31 5.101,-10.806 5.068,-10.835 z' opacity='0.18' /%3E %3Cpath d='m 25,36.457 c 0,0 -9.13,0.048 -11.691,1.62 -1.727,1.06 -2.135,3.65 -1.9,6.323 h 27.182 c 0.235,-2.672 -0.172,-5.264 -1.9,-6.324 -2.56,-1.57 -11.69,-1.619 -11.69,-1.619 z' fill='%235f5955' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 25,37.146 c 0,0 -8.712,-0.137 -11.624,1.666 -0.37,0.229 -0.7,0.84 -0.954,1.39 0.261,-0.331 0.503,-0.613 0.887,-0.849 C 15.87,37.782 25,37.733 25,37.733 c 0,0 9.132,0.049 11.692,1.62 0.391,0.24 0.592,0.532 0.856,0.87 0.025,-0.076 -0.409,-1.158 -1.144,-1.596 C 33.648,37.135 25,37.147 25,37.147 Z' fill='%23ffffff' opacity='0.25' /%3E %3C/g%3E %3C/svg%3E")}
+.pc.bp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='matrix(0.82029849,0,0,0.82029849,-0.5635331,-0.50702576)'%3E %3Cpath d='m 21.503,27.594 h 6.994 M 19,17.508 c 0,1.732 0.712,3.387 1.966,4.587 l -3.65,2.1 0.43,3.399 h 4.306 c -0.794,3.559 -2.755,7.33 -5.062,8.617 -2.307,1.287 -5.3,3.097 -4.843,8.189 h 25.706 c 0.457,-5.092 -2.535,-6.902 -4.842,-8.189 -2.307,-1.286 -4.268,-5.058 -5.062,-8.617 h 4.306 l 0.43,-3.4 -3.65,-2.099 a 6.352,6.352 0 0 0 1.966,-4.587 c 0,-3.367 -2.628,-5.912 -6,-5.912 -3.373,0 -6.002,2.545 -6.001,5.912 z' fill='%235f5955' stroke-linejoin='round' stroke-width='1.2' stroke='%23010101' /%3E %3Cpath d='m 24.962,11.537 c 1.17,-0.459 9.527,5.906 0.647,10.773 l 4.512,2.1 -0.562,3.125 h 2.659 l 0.428,-3.399 -3.65,-2.1 c 1.253,-1.2 1.962,-2.58 1.964,-4.312 -0.468,-5.416 -5.998,-6.186 -5.998,-6.186 z m -2.949,15.998 c 4.503,7.934 9.47,9.994 13.074,9.965 L 32.972,36.153 C 30.897,34.663 28.24,31.295 27.91,27.535 Z' opacity='0.18' /%3E %3Cpath d='m 21.983,22.213 -1.647,2.347 -2.356,-0.014 4.013,-2.324 z m 2.324,-9.946 c -2.542,0.138 -5.73,3.173 -4.385,6.918 l 0.199,0.643 c -0.33,-3.489 2.127,-7.116 4.186,-7.561 z m -6.444,25.358 c -3.984,2.305 -5.117,6.14 -5.117,6.14 -0.01,0 -0.548,-4.175 3.956,-6.654 4.504,-2.479 4.822,-6.15 5.86,-8.893 -0.636,3.704 -0.715,7.102 -4.699,9.407 z' fill='%23ffffff' opacity='0.25' /%3E %3C/g%3E %3C/svg%3E")}
 
 </style>
 </head>
@@ -112,56 +127,83 @@ h2.sec{font-size:20px;margin:24px 0 10px}
   <h1>♟️ Šah</h1>
   <div class="hdrR"><div id="authLine" class="authLine"><span class="small">…</span></div><a class="back" href="../">← sve igre</a></div>
 </header>
-<div class="row">
-  <select id="mode"><option value="ai">Protiv računara</option><option value="2p">Dva igrača (isti uređaj)</option></select>
-  <select id="level"><option value="1">Lako</option><option value="2" selected>Srednje</option><option value="3">Teško</option></select>
-  <select id="side"><option value="w">Igram bijelim</option><option value="b">Igram crnim</option></select>
-  <button class="btn main" id="newBtn">▶ Nova igra</button>
-</div>
-<div class="game">
-  <div class="bwrap">
-    <div class="player" id="pTop"></div>
-    <div class="board" id="board"></div>
-    <div class="player" id="pBot"></div>
-  </div>
-  <div class="panel">
-    <div class="status"><span class="turnDot" id="turnDot"></span><span id="status"></span></div>
-    <div class="sub" id="sub"></div>
-    <div class="moves" id="moves"></div>
-    <div class="btns">
-      <button class="btn" id="undoBtn">↩ Vrati potez</button>
-      <button class="btn" id="flipBtn">🔄 Okreni ploču</button>
-      <button class="btn" id="hintBtn">💡 Pomoć</button>
-      <button class="btn" id="resignBtn">🏳️ Predaj</button>
-    </div>
-    <div class="pts"><b>Bodovanje</b> (samo protiv računara, kad si prijavljen/a):<br>
-      Pobjeda: Lako <b>10</b> · Srednje <b>25</b> · Teško <b>50</b><br>Remi: <b>5</b> · Poraz: 0<br>
-      Ako koristiš ↩ ili 💡, pobjeda donosi pola bodova.</div>
-    <div class="me" id="meBox" hidden></div>
-    <div class="guest" id="guestBox" hidden><span>Prijavi se da ti se pamte pobjede i bodovi. Isti račun kao u ostalim igrama.</span><button class="btn main" id="guestLogin">Prijavi se</button></div>
-  </div>
-</div>
 
-<h2 class="sec">🏆 Rang lista</h2>
-<div class="tabs2"><button id="tbPts" class="on">⭐ Bodovi</button><button id="tbW">🥇 Pobjede</button><button id="tbRef">↻ Osvježi</button></div>
-<div id="lbBox"><p class="small">Učitavam…</p></div>
-<p class="credit">Figure: Colin M. L. Burnett (CC BY-SA 3.0)</p>
+<!-- ============ MENI ============ -->
+<section id="menu">
+  <div class="mecard" id="meCard"></div>
+  <div class="tabsM"><button id="tBots" class="on">🤖 Protiv botova</button><button id="tOnline">🌐 Online · 2 telefona</button><button id="tRank">🏆 Rang lista</button></div>
+
+  <div id="pBots">
+    <div class="opts"><span class="small">Igram:</span><select id="botCol"><option value="w">bijelim</option><option value="b">crnim</option><option value="r">nasumično</option></select>
+      <span class="small">Pobijedi bota da ti rejting skoči. Jači bot = više bodova.</span></div>
+    <div class="bots" id="botList"></div>
+  </div>
+
+  <div id="pOnline" hidden>
+    <div class="box2" id="onLogin" hidden><b>Za online igru se prijavi</b> – tako protivnik vidi tvoje ime i rejting. Isti račun kao u ostalim igrama.<br><br><button class="btn main" id="onLoginBtn">Prijavi se</button></div>
+    <div id="onMain" hidden>
+      <div class="box2">
+        <b>Nova igra</b> – napravi je pa pošalji link drugu, ili sačekaj da je neko uzme iz liste.
+        <div class="opts" style="margin-top:10px"><select id="onTc"><option value="3">3 minute</option><option value="5">5 minuta</option><option value="10" selected>10 minuta</option><option value="15">15 minuta</option><option value="30">30 minuta</option></select>
+          <select id="onCol"><option value="r">nasumična boja</option><option value="w">ja bijelim</option><option value="b">ja crnim</option></select>
+          <button class="btn main" id="onCreate">➕ Napravi igru</button></div>
+        <div id="resumeBox"></div>
+      </div>
+      <div class="wait" id="waitBox" hidden><h3>⏳ Čekam protivnika…</h3><div class="small">Pošalji ovaj link drugu (Viber, WhatsApp…). Kad ga otvori, igra počinje.</div>
+        <input id="waitLink" readonly><button class="btn green" id="shareBtn">📤 Pošalji link</button> <button class="btn" id="copyBtn">📋 Kopiraj</button> <button class="btn" id="cancelBtn">✖ Otkaži</button></div>
+      <h3 style="margin:18px 0 4px">🟢 Igre koje čekaju protivnika</h3>
+      <div class="lobby" id="lobby"><p class="small">Učitavam…</p></div>
+    </div>
+  </div>
+
+  <div id="pRank" hidden>
+    <p class="small" style="margin-bottom:8px">Svi počinju sa 800. Pobjeda protiv jačeg donosi više bodova, poraz od slabijeg oduzima više – kao pravi šahovski (Elo) rejting.</p>
+    <div id="lbBox"><p class="small">Učitavam…</p></div>
+  </div>
+</section>
+
+<!-- ============ PARTIJA ============ -->
+<section id="gameView" hidden>
+  <div class="game">
+    <div class="bwrap">
+      <div class="player" id="pTop"></div>
+      <div class="board" id="board"></div>
+      <div class="player" id="pBot"></div>
+    </div>
+    <div class="panel">
+      <div class="status" id="status"></div>
+      <div class="sub" id="sub"></div>
+      <div class="moves" id="moves"></div>
+      <div class="drawBar" id="drawBar" hidden><span>🤝 Protivnik nudi remi.</span><button class="btn green" id="drawYes">Prihvati</button><button class="btn" id="drawNo">Odbij</button></div>
+      <div class="btns">
+        <button class="btn" id="flipBtn">🔄 Okreni</button>
+        <button class="btn" id="resignBtn">🏳️ Predaj</button>
+        <button class="btn" id="undoBtn">↩ Vrati</button>
+        <button class="btn" id="hintBtn">💡 Pomoć</button>
+        <button class="btn" id="drawBtn">🤝 Ponudi remi</button>
+        <button class="btn" id="exitBtn">← Meni</button>
+      </div>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</section>
+<p class="credit">Figure: Staunty (sadsnake1, lichess) – CC BY-NC-SA 4.0</p>
 </div>
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="promoM" hidden><div class="box end"><h2>Pješak je stigao do kraja!</h2><p>U šta da se pretvori?</p><div class="promo" id="promoBox"></div></div></div>
-<div class="modal" id="endM" hidden><div class="box end"><h2 id="endT"></h2><p id="endP"></p><div class="gain" id="endG"></div><button class="btn main" id="endNew">▶ Nova igra</button> <button class="btn" id="endClose">Pogledaj ploču</button></div></div>
+<div class="modal" id="endM" hidden><div class="box end"><h2 id="endT"></h2><p id="endP"></p><div class="gain" id="endG"></div><button class="btn main" id="endAgain">▶ Opet</button> <button class="btn" id="endMenu">Meni</button> <button class="btn" id="endClose">Pogledaj ploču</button></div></div>
 
 <div class="modal" id="loginModal" hidden>
   <form class="box" id="loginForm" novalidate>
     <button type="button" class="x" id="lgClose" aria-label="Zatvori">✕</button>
-    <h2>Prijava za rang listu</h2>
+    <h2>Prijava</h2>
     <p class="small" style="margin:4px 0 14px">Isti račun kao u Čovječe ne ljuti se, Brzincu i ostalim igrama.</p>
     <div class="tabs" id="lgTabs"><button type="button" id="lgNewTab">Novi račun</button><button type="button" id="lgOldTab">Već imam račun</button></div>
     <div class="r2 lgNewOnly"><label>Ime<input id="lgFirst" maxlength="30" autocomplete="given-name"></label><label>Prezime<input id="lgLast" maxlength="40" autocomplete="family-name"></label></div>
     <label>Email<input id="lgEmail" type="email" autocomplete="email" inputmode="email"></label>
     <label>Lozinka (bar 6 znakova)<input id="lgPass" type="password"></label>
-    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena i bodovi prikazuju na rang listi.</label>
+    <label class="chk lgNewOnly"><input type="checkbox" id="lgOk"> Pristajem da se moje ime, početno slovo prezimena i rejting prikazuju na rang listi.</label>
     <button class="btn wide" id="lgSend" type="submit">Registruj se</button>
     <button type="button" class="link" id="lgForgot" hidden>Zaboravio/la sam lozinku</button>
     <p class="formMsg" id="lgMsg"></p>
@@ -213,47 +255,85 @@ function make(s,m){const b=s.b.slice(),p=b[m.f];const ns={b,turn:opp(s.turn),cas
 function legal(s){return pseudo(s).filter(m=>{const ns=make(s,m);return !attacked(ns.b,kingSq(ns.b,s.turn),ns.turn);});}
 function insufficient(b){const ps=b.filter(Boolean).filter(p=>p.t!=='k');if(!ps.length)return true;if(ps.length===1&&(ps[0].t==='n'||ps[0].t==='b'))return true;return false;}
 const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
-function evalB(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const r=i>>3,c=i&7;let v=VAL[p.t];
- const cen=(3.5-Math.abs(3.5-c))+(3.5-Math.abs(3.5-r));
- if(p.t==='n'||p.t==='b')v+=cen*6;else if(p.t==='p'){const adv=p.c==='w'?6-r:r-1;v+=adv*adv*3+(c>=2&&c<=5?cen*2:0);}
- else if(p.t==='q')v+=cen*2;else if(p.t==='k'){const back=p.c==='w'?7:0;v+=(r===back?18:-12)+((c<=2||c>=6)&&r===back?10:0);}
- s+=p.c==='w'?v:-v;}return s;}
+const PST={
+p:[0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+n:[-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+b:[-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+r:[0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+q:[-20,-10,-10,-5,-5,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,5,5,5,0,-10,-5,0,5,5,5,5,0,-5,0,0,5,5,5,5,0,-5,-10,5,5,5,5,5,0,-10,-10,0,5,0,0,0,0,-10,-20,-10,-10,-5,-5,-10,-10,-20],
+k:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20],
+ke:[-50,-40,-30,-20,-20,-30,-40,-50,-30,-20,-10,0,0,-10,-20,-30,-30,-10,20,30,30,20,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,30,40,40,30,-10,-30,-30,-10,20,30,30,20,-10,-30,-30,-30,0,0,0,0,-30,-30,-50,-30,-30,-30,-30,-30,-30,-50]};
+function evalB(b){let s=0,np=0;for(let i=0;i<64;i++){const p=b[i];if(p&&p.t!=='p'&&p.t!=='k')np+=VAL[p.t];}const end=np<=2600;
+ for(let i=0;i<64;i++){const p=b[i];if(!p)continue;const j=p.c==='w'?i:((7-(i>>3))*8+(i&7));const tb=p.t==='k'&&end?PST.ke:PST[p.t];const v=VAL[p.t]+tb[j];s+=p.c==='w'?v:-v;}return s;}
 function order(s,ms){return ms.map(m=>{const cap=s.b[m.t];m.o=(cap?10*VAL[cap.t]-VAL[s.b[m.f].t]+1000:0)+(m.pr?800:0);return m;}).sort((a,b)=>b.o-a.o);}
 function qs(s,a,bt,d){const stand=(s.turn==='w'?1:-1)*evalB(s.b);if(stand>=bt)return stand;if(stand>a)a=stand;if(d<=0)return stand;
  const caps=order(s,legal(s).filter(m=>s.b[m.t]||m.pr));for(const m of caps){const v=-qs(make(s,m),-bt,-a,d-1);if(v>=bt)return v;if(v>a)a=v;}return a;}
-function search(s,d,a,bt,ply){const ms=legal(s);if(!ms.length)return inCheck(s,s.turn)?-100000+ply:0;
+let DEADLINE=0;
+function search(s,d,a,bt,ply){if(DEADLINE&&performance.now()>DEADLINE)throw 'T';const ms=legal(s);if(!ms.length)return inCheck(s,s.turn)?-100000+ply:0;
  if(d===0)return qs(s,a,bt,3);
  let best=-Infinity;for(const m of order(s,ms)){const v=-search(make(s,m),d-1,-bt,-a,ply+1);if(v>best)best=v;if(v>a)a=v;if(a>=bt)break;}return best;}
 function bestMove(s,depth,noise){const ms=order(s,legal(s));let best=null,bv=-Infinity;
  for(const m of ms){let v=-search(make(s,m),depth-1,-Infinity,Infinity,1);v+=Math.random()*noise;if(v>bv){bv=v;best=m;}}return best;}
+
+function bestMoveTimed(s,ms){DEADLINE=performance.now()+ms;let best=null,order0=null;
+ for(let d=1;d<=7;d++){try{let ms2=order(s,legal(s));if(best){ms2=[ms2.find(m=>m.f===best.f&&m.t===best.t&&m.pr===best.pr)].concat(ms2.filter(m=>!(m.f===best.f&&m.t===best.t&&m.pr===best.pr)));}
+   let bm=null,bv=-Infinity;for(const m of ms2){const v=-search(make(s,m),d-1,-Infinity,-bv,1);if(v>bv){bv=v;bm=m;}}best=bm;if(bv>90000)break;}catch(e){break;}}
+ DEADLINE=0;return best||order(s,legal(s))[0];}
+function botMove(s,b){if(b.t)return bestMoveTimed(s,b.t);return bestMove(s,b.d,b.z);}
 </script>
 <script>
 const $=id=>document.getElementById(id);
-window.toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600);};
+window.toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2800);};
+const BOTS=[
+ {id:1,e:'🐣',n:'Beba Bot',r:400,d:1,z:900,o:'Tek uči kako se figure kreću.'},
+ {id:2,e:'🙂',n:'Pero Početnik',r:600,d:1,z:260,o:'Zna pravila, često griješi.'},
+ {id:3,e:'📚',n:'Sejo Školarac',r:800,d:1,z:70,o:'Uzima sve što stigne.'},
+ {id:4,e:'🎯',n:'Amira',r:1000,d:2,z:60,o:'Pazi na svoje figure.'},
+ {id:5,e:'⚓',n:'Kapetan Kenan',r:1200,d:2,z:12,o:'Rijetko ostavi nešto nebranjeno.'},
+ {id:6,e:'🎓',n:'Profesor Hasan',r:1400,d:3,z:15,o:'Računa tri poteza unaprijed.'},
+ {id:7,e:'🌊',n:'Majstorica Una',r:1600,t:1500,o:'Brza i precizna.'},
+ {id:8,e:'👑',n:'Kralj Kladuše',r:1800,t:3500,o:'Šef. Pobijedi ga ako možeš!'}];
+const title=r=>r<600?'🐣 Početnik':r<800?'♟️ Učenik':r<1000?'🎯 Igrač':r<1200?'⚔️ Iskusni':r<1400?'🛡️ Kandidat':r<1600?'🏅 Majstor':'👑 Velemajstor';
 let worker=null;
-try{worker=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+'\nonmessage=e=>{const{s,lv}=e.data;postMessage(lv===1?bestMove(s,1,140):lv===2?bestMove(s,2,25):lv===3?bestMove(s,3,4):bestMove(s,2,0));};'],{type:'text/javascript'})));}catch(e){}
-function think(s,lv){return new Promise(res=>{if(worker){worker.onmessage=e=>res(e.data);worker.postMessage({s,lv});}else setTimeout(()=>res(lv===1?bestMove(s,1,140):lv===2?bestMove(s,2,25):lv===3?bestMove(s,3,4):bestMove(s,2,0)),30);});}
-
-const PTS={1:10,2:25,3:50};
-const LET={k:'K',q:'D',r:'T',b:'L',n:'S',p:''}; // bosanska notacija: Kralj, Dama, Top, Lovac, Skakač
+try{worker=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+'\nonmessage=e=>{const{s,b}=e.data;postMessage(botMove(s,b));};'],{type:'text/javascript'})));}catch(e){}
+function think(s,b){return new Promise(res=>{if(worker){worker.onmessage=e=>res(e.data);worker.postMessage({s,b});}else setTimeout(()=>res(botMove(s,b)),30);});}
+const LET={k:'K',q:'D',r:'T',b:'L',n:'S',p:''};
 const VALS={p:1,n:3,b:3,r:5,q:9,k:0};
-let S,hist,sel=-1,targets=[],lastMv=null,flip=false,over=false,busy=false,log=[],hintMv=null,helped=false,started=false,gameLv=2,gameMode='ai';
 const sqName=i=>'abcdefgh'[i&7]+(8-(i>>3));
-const st=()=>({mode:$('mode').value,level:+$('level').value,side:$('side').value});
-const aiColor=()=>gameMode==='ai'?opp(st().side):null;
+const sqIdx=s=>(8-+s[1])*8+'abcdefgh'.indexOf(s[0]);
+const uci=m=>sqName(m.f)+sqName(m.t)+(m.pr||'');
+let me=null; // {n,r,g,w,d,l,bb}
 
-function newGame(){S=initial();hist=[];sel=-1;targets=[];lastMv=null;over=false;busy=false;log=[];hintMv=null;helped=false;started=false;
- gameMode=st().mode;gameLv=st().level;flip=gameMode==='ai'&&st().side==='b';$('endM').hidden=true;render();maybeAI();}
+/* ====== stanje partije ====== */
+let G=null; // {kind:'bot'|'online', bot, my:'w'|'b', id, g(data), rated, ended}
+let S,hist=[],sel=-1,targets=[],lastMv=null,flip=false,busy=false,log=[],hintMv=null,plies=[];
 
-function capturedBy(col){const start={p:8,n:2,b:2,r:2,q:1};const left={p:0,n:0,b:0,r:0,q:0};const oc=opp(col);
- S.b.forEach(p=>{if(p&&p.c===oc&&p.t!=='k')left[p.t]++;});const out=[];
- for(const t of['q','r','b','n','p'])for(let k=left[t];k<start[t];k++)out.push(t);return out;}
-function material(col){return S.b.reduce((a,p)=>a+(p&&p.c===col?VALS[p.t]:0),0);}
-function playerRow(col){const name=gameMode==='ai'?(col===aiColor()?'🤖 Računar ('+['','lako','srednje','teško'][gameLv]+')':'🙂 Ti'):(col==='w'?'Bijeli':'Crni');
- const caps=capturedBy(col).map(t=>`<i class="pc ${opp(col)}${t}" style="position:static"></i>`).join('');
+function show(v){$('menu').hidden=v!=='menu';$('gameView').hidden=v!=='game';window.scrollTo(0,0);}
+function setTab(t){['Bots','Online','Rank'].forEach(x=>{$('t'+x).classList.toggle('on',x===t);$('p'+x).hidden=x!==t;});
+ if(t==='Rank')loadBoard();if(t==='Online')onlineView();}
+$('tBots').onclick=()=>setTab('Bots');$('tOnline').onclick=()=>setTab('Online');$('tRank').onclick=()=>setTab('Rank');
+
+function drawMe(){const c=$('meCard');
+ if(!window.SAH){c.innerHTML='<span class="small">Učitavam…</span>';return;}
+ if(!SAH.ready()){c.innerHTML='<div style="flex:1"><b>Igraš kao gost.</b><div class="t">Prijavi se da dobiješ šahovski rejting, igraš online i budeš na rang listi.</div></div><button class="btn main" onclick="SAH.login()">Prijavi se</button>';return;}
+ if(!me){c.innerHTML='<span class="small">Učitavam rejting…</span>';return;}
+ c.innerHTML=`<div><div class="t">Tvoj rejting</div><div class="big">${me.r}</div></div><div style="flex:1"><b>${esc(me.n)}</b> · ${title(me.r)}<div class="t">${me.g} partija · ${me.w} pobjeda · ${me.d} remi · ${me.l} poraza</div></div>`;}
+function drawBots(){const bb=me?me.bb:0;
+ $('botList').innerHTML=BOTS.map(b=>`<button class="bot" data-b="${b.id}"><span class="e">${b.e}</span><span><b>${b.n}</b><span class="r">${b.r} · ${title(b.r).split(' ').slice(1).join(' ')}</span><br><span class="small">${b.o}</span></span>${b.id<=bb?'<span class="ok">✅ pobijeđen</span>':''}</button>`).join('');}
+$('botList').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;startBot(BOTS[+b.dataset.b-1]);};
+
+/* ====== zajednički prikaz ploče ====== */
+function capturedBy(col){const start={p:8,n:2,b:2,r:2,q:1},left={p:0,n:0,b:0,r:0,q:0},oc=opp(col);
+ S.b.forEach(p=>{if(p&&p.c===oc&&p.t!=='k')left[p.t]++;});const out=[];for(const t of['q','r','b','n','p'])for(let k=left[t];k<start[t];k++)out.push(t);return out;}
+const material=col=>S.b.reduce((a,p)=>a+(p&&p.c===col?VALS[p.t]:0),0);
+function pInfo(col){if(G.kind==='bot')return col===G.my?{n:me?me.n:'Ti',r:me?me.r:''}:{n:G.bot.e+' '+G.bot.n,r:G.bot.r};
+ const g=G.g||{};return{n:g[col+'n']||'čeka se…',r:g[col+'r']||''};}
+function fmtClock(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function clockLeft(col){const g=G.g;if(!g)return 0;let t=g[col+'t'];if(g.st===1&&S.turn===col&&g.lm)t-=SAH.now()-g.lm;return t;}
+function playerRow(col){const p=pInfo(col);const caps=capturedBy(col).map(t=>`<i class="pc ${opp(col)}${t}" style="position:static"></i>`).join('');
  const adv=material(col)-material(opp(col));
- return `<span>${col==='w'?'⚪':'⚫'} ${name}</span><span class="cap">${caps}${adv>0?'<span class="adv">+'+adv+'</span>':''}</span>`;}
-
+ let clk='';if(G.kind==='online'&&G.g&&G.g.tc){const left=clockLeft(col);clk=`<span class="clock ${G.g.st===1&&S.turn===col?'run':''} ${left<20000?'low':''}" data-clk="${col}">${fmtClock(left)}</span>`;}
+ return `<span class="nm">${col==='w'?'⚪':'⚫'} ${esc(p.n)} ${p.r?'<small>('+p.r+')</small>':''}</span><span class="cap">${caps}${adv>0?' +'+adv:''}</span>${clk}`;}
 function render(){let h='';const ck=inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
  for(let k=0;k<64;k++){const i=flip?63-k:k,r=i>>3,c=i&7,p=S.b[i];
   const cl=['sq',(r+c)%2?'d':'l'];if(lastMv&&(i===lastMv.f||i===lastMv.t))cl.push('last');if(i===sel)cl.push('sel');if(hintMv&&(i===hintMv.f||i===hintMv.t))cl.push('hint');if(i===ck)cl.push('chk');
@@ -263,98 +343,158 @@ function render(){let h='';const ck=inCheck(S,S.turn)?kingSq(S.b,S.turn):-1;
   h+=`<div class="${cl.join(' ')}" data-i="${i}">${inn}</div>`;}
  $('board').innerHTML=h;
  const top=flip?'w':'b';$('pTop').innerHTML=playerRow(top);$('pBot').innerHTML=playerRow(opp(top));
- $('turnDot').style.background=S.turn==='w'?'#fff':'#111';
- if(!over){$('status').textContent='Na potezu: '+(S.turn==='w'?'bijeli':'crni');
-  $('sub').textContent=busy&&aiColor()===S.turn?'🤔 Računar razmišlja…':ck>=0?'⚠️ ŠAH! Spasi kralja.':gameMode==='ai'?'Tvoj potez.':'';}
  let mh='';for(let n=0;n<log.length;n+=2)mh+=`<b>${n/2+1}.</b><span>${log[n]}</span><span>${log[n+1]||''}</span>`;
- $('moves').innerHTML=mh||'<span style="grid-column:1/-1;color:var(--mut)">Još nema poteza.</span>';$('moves').scrollTop=1e5;}
-
+ $('moves').innerHTML=mh||'<span style="grid-column:1/-1;color:var(--mut)">Još nema poteza.</span>';$('moves').scrollTop=1e5;
+ status();}
+function status(){if(G.ended)return;const ck=inCheck(S,S.turn);const mine=S.turn===G.my;
+ $('status').textContent=(S.turn==='w'?'⚪ Bijeli':'⚫ Crni')+' na potezu';
+ let s='';if(G.kind==='online'&&G.g&&G.g.st===0)s='⏳ Čeka se protivnik…';else if(mine)s=ck?'⚠️ ŠAH! Spasi kralja.':'Tvoj potez.';else s=G.kind==='bot'?'🤔 '+G.bot.n+' razmišlja…':'⏳ Protivnik razmišlja…';
+ $('sub').textContent=s;}
 function san(s,m,after){const p=s.b[m.f];let t;
  if(m.castle)t=(m.t&7)===6?'O-O':'O-O-O';
  else{const cap=s.b[m.t]||m.ep;t=LET[p.t];
   if(p.t!=='p'&&p.t!=='k'){const others=legal(s).filter(o=>o.t===m.t&&o.f!==m.f&&s.b[o.f].t===p.t);
    if(others.length){if(others.every(o=>(o.f&7)!==(m.f&7)))t+='abcdefgh'[m.f&7];else if(others.every(o=>(o.f>>3)!==(m.f>>3)))t+=8-(m.f>>3);else t+=sqName(m.f);}}
-  if(p.t==='p'&&cap)t+='abcdefgh'[m.f&7];
-  t+=(cap?'x':'')+sqName(m.t);if(m.pr)t+='='+LET[m.pr];}
- const ms=legal(after);if(inCheck(after,after.turn))t+=ms.length?'+':'#';return t;}
-
+  if(p.t==='p'&&cap)t+='abcdefgh'[m.f&7];t+=(cap?'x':'')+sqName(m.t);if(m.pr)t+='='+LET[m.pr];}
+ if(inCheck(after,after.turn))t+=legal(after).length?'+':'#';return t;}
 let AC;function beep(type){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;
- o.frequency.value={move:330,cap:180,chk:760}[type]||330;o.type=type==='cap'?'triangle':'sine';g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.start(t);o.stop(t+.16);}catch(e){}}
-
+ o.frequency.value={move:330,cap:180,chk:760,end:520}[type]||330;o.type=type==='cap'?'triangle':'sine';g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.start(t);o.stop(t+.16);}catch(e){}}
 function sqEl(i){return $('board').querySelector(`[data-i="${i}"]`);}
 function slide(m){return new Promise(res=>{const bd=$('board'),fe=sqEl(m.f),te=sqEl(m.t);const pc=fe&&fe.querySelector('.pc');if(!pc)return res();
  const br=bd.getBoundingClientRect(),fr=fe.getBoundingClientRect(),tr=te.getBoundingClientRect();
  const fl=document.createElement('div');fl.className='flt';fl.style.cssText=`left:${fr.left-br.left}px;top:${fr.top-br.top}px;width:${fr.width}px;height:${fr.height}px`;
  fl.innerHTML=pc.outerHTML;pc.style.visibility='hidden';bd.appendChild(fl);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{fl.style.transform=`translate(${tr.left-fr.left}px,${tr.top-fr.top}px)`;}));setTimeout(res,210);});}
-
-async function doMove(m){busy=true;sel=-1;targets=[];hintMv=null;
- if(!started){started=true;window.cscStat&&cscStat('sah',gameMode==='ai'?'ai'+gameLv:'2p');}
- render();await slide(m);
+// primijeni potez na ploču (s animacijom); vraća rezultat ako je partija gotova
+async function applyMove(m,anim=true){if(anim){sel=-1;targets=[];render();await slide(m);}
  const cap=S.b[m.t]||m.ep;const after=make(S,m);const note=san(S,m,after);
- hist.push({S,lastMv,log:log.slice()});S=after;lastMv=m;log.push(note);busy=false;render();
- const ms=legal(S),chk=inCheck(S,S.turn);beep(chk?'chk':cap?'cap':'move');
- if(!ms.length)return finish(chk?(S.turn==='w'?'b':'w'):'d',chk?'Šah-mat!':'Pat – igrač na potezu nema dozvoljen potez.');
- if(insufficient(S.b))return finish('d','Nema dovoljno figura za mat.');
- if(S.half>=100)return finish('d','50 poteza bez uzimanja i bez poteza pješakom.');
- const key=JSON.stringify([S.b.map(p=>p?p.c+p.t:'.').join(''),S.turn,S.cas,S.ep]);const rep=hist.filter(h=>JSON.stringify([h.S.b.map(p=>p?p.c+p.t:'.').join(''),h.S.turn,h.S.cas,h.S.ep])===key).length;
- if(rep>=2)return finish('d','Ista pozicija se ponovila tri puta.');
- maybeAI();}
-async function maybeAI(){const ac=aiColor();if(over||!ac||S.turn!==ac)return;busy=true;render();const s0=S,t0=performance.now();
- const m=await think(S,gameLv);setTimeout(()=>{if(S!==s0||over)return;busy=false;if(m)doMove(m);},Math.max(0,350-(performance.now()-t0)));}
+ hist.push({S,lastMv,log:log.slice(),plies:plies.slice()});S=after;lastMv=m;log.push(note);plies.push(uci(m));hintMv=null;
+ render();const ms=legal(S),chk=inCheck(S,S.turn);if(anim)beep(chk?'chk':cap?'cap':'move');
+ if(!ms.length)return chk?{res:opp(S.turn),why:'Šah-mat!'}:{res:'d',why:'Pat – nema dozvoljenog poteza.'};
+ if(insufficient(S.b))return{res:'d',why:'Nema dovoljno figura za mat.'};
+ if(S.half>=100)return{res:'d',why:'50 poteza bez uzimanja i bez poteza pješakom.'};
+ const key=x=>x.b.map(p=>p?p.c+p.t:'.').join('')+x.turn+JSON.stringify(x.cas)+x.ep;const k0=key(S);
+ if(hist.filter(h=>key(h.S)===k0).length>=2)return{res:'d',why:'Ista pozicija tri puta.'};
+ return null;}
 
-async function finish(winner,why){over=true;busy=false;const ac=aiColor();let title,res=null,pts=0;
- if(winner==='d'){title='🤝 Remi';res='d';pts=5;}
- else if(!ac){title='🏆 Pobijedio je '+(winner==='w'?'bijeli':'crni');}
- else if(winner===ac){title='😅 Računar je pobijedio';res='l';}
- else{title='🏆 POBIJEDIO/LA SI!';res='w';pts=PTS[gameLv];if(helped)pts=Math.floor(pts/2);}
- $('status').textContent=title;$('sub').textContent=why;$('endT').textContent=title;$('endP').textContent=why;$('endG').textContent='';
- setTimeout(()=>$('endM').hidden=false,600);
- if(ac&&res){if(window.SAH&&SAH.ready()){$('endG').textContent='Spremam…';const r=await SAH.submit(res,pts);
-   $('endG').textContent=r.ok?(pts?'+'+pts+' bodova! Ukupno: '+(r.me.pts||0):'Partija je upisana.'):'Nije spremljeno (nema interneta?)';if(r.ok){showMe(r.me);loadBoard();}}
-  else $('endG').textContent=pts?'Da si prijavljen/a, dobio/la bi '+pts+' bodova.':'';}}
-
-$('board').addEventListener('click',e=>{const el=e.target.closest('.sq');if(!el||over||busy)return;const i=+el.dataset.i;
- if(aiColor()&&S.turn===aiColor())return;
+$('board').addEventListener('click',e=>{const el=e.target.closest('.sq');if(!el||!G||G.ended||busy)return;const i=+el.dataset.i;
+ if(S.turn!==G.my)return;if(G.kind==='online'&&(!G.g||G.g.st!==1))return;
  const mv=targets.filter(m=>m.t===i);
- if(sel>=0&&mv.length){if(mv.length>1)return askPromo(mv);return doMove(mv[0]);}
+ if(sel>=0&&mv.length){if(mv.length>1)return askPromo(mv);return userMove(mv[0]);}
  const p=S.b[i];hintMv=null;
  if(p&&p.c===S.turn&&sel!==i){sel=i;targets=legal(S).filter(m=>m.f===i);}else{sel=-1;targets=[];}
  render();});
 function askPromo(mv){const c=S.b[mv[0].f].c;$('promoBox').innerHTML=['q','r','b','n'].map(t=>`<button data-p="${t}"><div class="pc ${c}${t}"></div></button>`).join('');$('promoM').hidden=false;
- $('promoBox').onclick=e=>{const d=e.target.closest('[data-p]');if(!d)return;$('promoM').hidden=true;doMove(mv.find(m=>m.pr===d.dataset.p));};}
-$('newBtn').onclick=newGame;$('endNew').onclick=newGame;$('endClose').onclick=()=>$('endM').hidden=true;
-$('mode').onchange=()=>{$('level').hidden=$('side').hidden=$('mode').value!=='ai';newGame();};
-$('side').onchange=newGame;$('level').onchange=()=>{if(!started)newGame();else toast('Novi nivo važi od sljedeće igre.');};
-$('flipBtn').onclick=()=>{flip=!flip;render();};
-$('undoBtn').onclick=()=>{if(busy||!hist.length)return;const pop=()=>{const h=hist.pop();S=h.S;lastMv=h.lastMv;log=h.log;};
- if(over&&aiColor())return toast('Igra je gotova – pokreni novu.');
- pop();while(aiColor()&&S.turn===aiColor()&&hist.length)pop();helped=true;over=false;sel=-1;targets=[];hintMv=null;render();maybeAI();};
-$('hintBtn').onclick=async()=>{if(busy||over)return;if(aiColor()&&S.turn===aiColor())return;$('sub').textContent='💡 Tražim dobar potez…';
- const s0=S;const m=await think(S,4);if(S!==s0)return;hintMv=m;helped=true;sel=-1;targets=[];render();if(m)$('sub').textContent='💡 Probaj: '+san(S,m,make(S,m));};
-$('resignBtn').onclick=()=>{if(over||!started)return;if(!confirmResign())return;const ac=aiColor();finish(ac?ac:opp(S.turn),'Predaja.');};
-function confirmResign(){const b=$('resignBtn');if(b.dataset.c){delete b.dataset.c;b.textContent='🏳️ Predaj';return true;}b.dataset.c=1;b.textContent='Sigurno? Klikni opet';setTimeout(()=>{delete b.dataset.c;b.textContent='🏳️ Predaj';},3000);return false;}
+ $('promoBox').onclick=e=>{const d=e.target.closest('[data-p]');if(!d)return;$('promoM').hidden=true;userMove(mv.find(m=>m.pr===d.dataset.p));};}
+async function userMove(m){if(G.kind==='bot')return botUserMove(m);return onlineUserMove(m);}
 
-/* rang lista */
-let lbMode='pts',lbData=null;
-async function loadBoard(){if(!window.SAH){$('lbBox').innerHTML='<p class="small">Učitavam…</p>';return;}
- try{lbData=await SAH.board();drawBoard();}catch(e){$('lbBox').innerHTML='<p class="small">Rang lista se ne može učitati.</p>';}}
-function drawBoard(){if(!lbData)return;const rows=lbData.slice().sort((a,b)=>lbMode==='pts'?b.pts-a.pts||b.w-a.w:b.w-a.w||b.pts-a.pts).slice(0,50);
- if(!rows.length){$('lbBox').innerHTML='<p class="small">Još nema rezultata. Budi prvi/a! 🚀</p>';return;}
+function newBoard(){S=initial();hist=[];sel=-1;targets=[];lastMv=null;log=[];hintMv=null;plies=[];busy=false;$('endM').hidden=true;$('drawBar').hidden=true;}
+function setButtons(){const bot=G.kind==='bot';$('undoBtn').hidden=!bot;$('hintBtn').hidden=!bot;$('drawBtn').hidden=bot;
+ $('note').innerHTML=bot?(window.SAH&&SAH.ready()?(G.rated?'⭐ Rangirana partija. Ako koristiš ↩ ili 💡, partija se više ne računa za rejting.':'Trening – ova partija se ne računa za rejting.'):'Igraš kao gost – prijavi se da se partije računaju za rejting.'):'🌐 Online partija – računa se za rejting oboma.';}
+
+/* ====== BOT ====== */
+let lastBot=null,lastBotCol='w';
+function startBot(b){lastBot=b;let c=$('botCol').value;if(c==='r')c=Math.random()<.5?'w':'b';lastBotCol=c;
+ G={kind:'bot',bot:b,my:c,rated:!!(window.SAH&&SAH.ready()),ended:false};newBoard();flip=c==='b';setButtons();show('game');render();
+ window.cscStat&&cscStat('sah','bot'+b.id);botTurn();}
+async function botUserMove(m){busy=true;const r=await applyMove(m);busy=false;if(r)return finishBot(r);botTurn();}
+async function botTurn(){if(G.ended||G.kind!=='bot'||S.turn===G.my)return;busy=true;render();const s0=S,t0=performance.now();
+ const m=await think(S,G.bot);await new Promise(r=>setTimeout(r,Math.max(0,450-(performance.now()-t0))));
+ if(S!==s0||G.ended||G.kind!=='bot'){busy=false;return;}const r=await applyMove(m);busy=false;if(r)finishBot(r);}
+async function finishBot(r){G.ended=true;const score=r.res==='d'?.5:r.res===G.my?1:0;
+ const t=score===1?'🏆 Pobijedio/la si!':score===0?'😅 '+G.bot.n+' je pobijedio':'🤝 Remi';
+ showEnd(t,r.why,'');beep('end');
+ if(G.rated&&SAH.ready()){$('endG').textContent='Računam rejting…';const x=await SAH.rate(G.bot.r,score,G.bot.id);
+  if(x.ok){const d=x.r-x.old;$('endG').textContent=`Rejting: ${x.old} → ${x.r} (${d>=0?'+':''}${d})`;await refreshMe();}else $('endG').textContent='Rejting nije spremljen (internet?).';}
+ else $('endG').textContent=window.SAH&&SAH.ready()?'Trening – rejting se ne mijenja.':'Prijavi se da dobiješ rejting.';}
+$('undoBtn').onclick=()=>{if(!G||G.kind!=='bot'||busy||!hist.length||G.ended)return;
+ const pop=()=>{const h=hist.pop();S=h.S;lastMv=h.lastMv;log=h.log;plies=h.plies;};pop();while(S.turn!==G.my&&hist.length)pop();
+ if(S.turn!==G.my){render();return botTurn();}
+ if(G.rated){G.rated=false;toast('Vratio/la si potez – ova partija se više ne računa za rejting.');setButtons();}sel=-1;targets=[];render();};
+$('hintBtn').onclick=async()=>{if(!G||G.kind!=='bot'||busy||G.ended||S.turn!==G.my)return;$('sub').textContent='💡 Tražim dobar potez…';
+ const s0=S;const m=await think(S,{d:3,z:0});if(S!==s0)return;hintMv=m;if(G.rated){G.rated=false;toast('Koristio/la si pomoć – partija se više ne računa za rejting.');setButtons();}render();if(m)$('sub').textContent='💡 Probaj: '+san(S,m,make(S,m));};
+
+/* ====== ONLINE ====== */
+let waitId=null;
+async function onlineView(){const ok=window.SAH&&SAH.ready();$('onLogin').hidden=!!ok;$('onMain').hidden=!ok;if(!ok)return;
+ SAH.watchLobby(list=>{const mine=SAH.uid();const rows=list.filter(g=>g.cr!==mine).sort((a,b)=>b.ts-a.ts);
+  $('lobby').innerHTML=rows.length?rows.map(g=>{const c=g.w?'w':'b';return `<div class="lrow"><span><b>${esc(g[c+'n'])}</b> <span class="small">(${g[c+'r']}) · ${g.tc/60000} min · on igra ${c==='w'?'bijelim':'crnim'}</span></span><button class="btn green" data-j="${g.id}">Igraj ▶</button></div>`;}).join(''):'<p class="small">Trenutno niko ne čeka. Napravi igru i pošalji link drugu!</p>';});
+ try{const id=await SAH.myActive();$('resumeBox').innerHTML=id?`<div class="drawBar" style="margin-top:12px">Imaš nedovršenu partiju. <button class="btn green" onclick="enterOnline('${id}')">Nastavi ▶</button></div>`:'';}catch(e){}}
+$('lobby').onclick=async e=>{const b=e.target.closest('[data-j]');if(!b)return;b.disabled=true;const r=await SAH.joinGame(b.dataset.j);if(!r.ok){toast(r.why);b.disabled=false;return;}enterOnline(b.dataset.j);};
+$('onLoginBtn').onclick=()=>SAH.login();
+$('onCreate').onclick=async()=>{const b=$('onCreate');b.disabled=true;try{waitId=await SAH.createGame(+$('onTc').value,$('onCol').value);
+  const link=location.origin+location.pathname+'?g='+waitId;$('waitLink').value=link;$('waitBox').hidden=false;
+  SAH.watchGame(waitId,g=>{if(g&&g.st===1){const id=waitId;waitId=null;$('waitBox').hidden=true;enterOnline(id);}});}
+ catch(e){console.warn(e);toast('Nije uspjelo – provjeri internet.');}b.disabled=false;};
+$('shareBtn').onclick=async()=>{const u=$('waitLink').value;if(navigator.share){try{await navigator.share({title:'Šah – CSC igre',text:'Hajde partija šaha!',url:u});return;}catch(e){}}copyLink();};
+$('copyBtn').onclick=copyLink;
+function copyLink(){const i=$('waitLink');i.select();try{navigator.clipboard.writeText(i.value);}catch(e){document.execCommand('copy');}toast('Link je kopiran – pošalji ga drugu.');}
+$('cancelBtn').onclick=async()=>{if(waitId){SAH.unwatch();await SAH.cancelGame(waitId);waitId=null;}$('waitBox').hidden=true;};
+
+let clockTimer=null;
+function enterOnline(id){G={kind:'online',id,g:null,my:'w',ended:false,shownEnd:false};newBoard();setButtons();show('game');render();
+ SAH.watchGame(id,onGame);clearInterval(clockTimer);clockTimer=setInterval(tickClock,250);window.cscStat&&cscStat('sah','online');
+ history.replaceState(null,'',location.pathname+'?g='+id);}
+let gq=Promise.resolve();
+function onGame(g){gq=gq.then(()=>handleGame(g)).catch(e=>console.warn(e));}
+async function handleGame(g){if(!G||G.kind!=='online')return;
+ if(!g){toast('Partija je obrisana.');return backToMenu();}
+ G.g=g;const uid=SAH.uid();G.my=g.b===uid?'b':'w';if(!G.flipSet){flip=G.my==='b';G.flipSet=true;}
+ const list=g.mv?g.mv.trim().split(' '):[];
+ // nadoknadi poteze koje još nemamo
+ if(list.length<plies.length||list.slice(0,plies.length).join(' ')!==plies.join(' ')){newBoard();for(const u of list)await applyMove(findMove(u),false);}
+ else{for(let k=plies.length;k<list.length;k++){const last=k===list.length-1;await applyMove(findMove(list[k]),last);}}
+ $('drawBar').hidden=!(g.st===1&&g.dr&&g.dr!==uid);
+ render();
+ if(g.st===2)onlineEnded(g);}
+function findMove(u){const f=sqIdx(u.slice(0,2)),t=sqIdx(u.slice(2,4)),pr=u[4]||undefined;return legal(S).find(m=>m.f===f&&m.t===t&&(m.pr||undefined)===pr);}
+async function onlineUserMove(m){const g=G.g;busy=true;const r=await applyMove(m);busy=false;
+ const oppUid=G.my==='w'?g.b:g.w;const left=Math.max(0,g[G.my+'t']-(SAH.now()-g.lm));
+ const d={mv:plies.join(' '),c:(g.c||0)+1,tu:oppUid,[G.my+'t']:left,lm:true,dr:null};
+ if(r){d.st=2;d.res=r.res;d.why=r.why;}
+ try{await SAH.send(G.id,d);}catch(e){console.warn(e);toast('Potez nije poslan – provjeri internet.');}}
+function tickClock(){if(!G||G.kind!=='online'||!G.g)return;document.querySelectorAll('[data-clk]').forEach(el=>{const c=el.dataset.clk,left=clockLeft(c);el.textContent=fmtClock(left);el.classList.toggle('low',left<20000);});
+ const g=G.g;if(g.st===1&&g.lm&&clockLeft(S.turn)<=0&&!G.claimed){G.claimed=true;SAH.send(G.id,{st:2,res:opp(S.turn),why:'Isteklo vrijeme ⏰'}).catch(()=>{G.claimed=false;});}}
+async function onlineEnded(g){if(G.shownEnd)return;G.shownEnd=true;G.ended=true;sel=-1;targets=[];render();
+ const score=g.res==='d'?.5:g.res===G.my?1:0;const t=score===1?'🏆 Pobijedio/la si!':score===0?'😔 Izgubio/la si':'🤝 Remi';
+ $('status').textContent=t;$('sub').textContent=g.why||'';showEnd(t,g.why||'','');beep('end');
+ const flag='r'+G.my;if(g[flag]){$('endG').textContent='';return;}
+ $('endG').textContent='Računam rejting…';
+ try{await SAH.send(G.id,{[flag]:true});}catch(e){}
+ const oppR=g[opp(G.my)+'r']||800;const x=await SAH.rate(oppR,score,0);
+ if(x.ok){const d=x.r-x.old;$('endG').textContent=`Rejting: ${x.old} → ${x.r} (${d>=0?'+':''}${d})`;refreshMe();}else $('endG').textContent='';}
+$('drawBtn').onclick=()=>{if(!G||G.kind!=='online'||!G.g||G.g.st!==1)return;SAH.send(G.id,{dr:SAH.uid()});toast('Ponudio/la si remi.');};
+$('drawYes').onclick=()=>SAH.send(G.id,{st:2,res:'d',why:'Dogovoreni remi'});
+$('drawNo').onclick=()=>SAH.send(G.id,{dr:null});
+
+/* ====== zajedničko ====== */
+function showEnd(t,p,gn){$('endT').textContent=t;$('endP').textContent=p;$('endG').textContent=gn;$('status').textContent=t;$('sub').textContent=p;setTimeout(()=>$('endM').hidden=false,500);}
+$('endClose').onclick=()=>$('endM').hidden=true;
+$('endMenu').onclick=backToMenu;$('exitBtn').onclick=()=>{if(G&&G.kind==='online'&&G.g&&G.g.st===1&&!G.ended){if(!confirm2($('exitBtn'),'Izađi? (partija teče dalje)'))return;}backToMenu();};
+$('endAgain').onclick=()=>{if(G.kind==='bot'){$('botCol').value=lastBotCol;startBot(lastBot);}else{backToMenu();setTab('Online');}};
+$('flipBtn').onclick=()=>{flip=!flip;render();};
+$('resignBtn').onclick=()=>{if(!G||G.ended)return;if(!confirm2($('resignBtn'),'Sigurno? Klikni opet'))return;
+ if(G.kind==='bot'){if(!plies.length)return backToMenu();finishBot({res:opp(G.my),why:'Predaja.'});}
+ else if(G.g&&G.g.st===1)SAH.send(G.id,{st:2,res:opp(G.my),why:'Predaja 🏳️'});};
+function confirm2(b,txt){if(b.dataset.c){delete b.dataset.c;b.textContent=b.dataset.t;return true;}b.dataset.t=b.textContent;b.dataset.c=1;b.textContent=txt;setTimeout(()=>{if(b.dataset.c){delete b.dataset.c;b.textContent=b.dataset.t;}},3000);return false;}
+function backToMenu(){if(G&&G.kind==='online')SAH.unwatch();clearInterval(clockTimer);G=null;$('endM').hidden=true;history.replaceState(null,'',location.pathname);show('menu');drawMe();drawBots();}
+
+let lbData=null;
+async function loadBoard(){if(!window.SAH)return;try{lbData=await SAH.board();}catch(e){$('lbBox').innerHTML='<p class="small">Rang lista se ne može učitati.</p>';return;}
+ const rows=lbData.filter(r=>r.g>0).sort((a,b)=>b.r-a.r||b.w-a.w).slice(0,100);
+ if(!rows.length){$('lbBox').innerHTML='<p class="small">Još niko nije odigrao rangiranu partiju. Budi prvi/a! 🚀</p>';return;}
  const med=['🥇','🥈','🥉'];
- $('lbBox').innerHTML='<table class="lb"><tr><th>#</th><th>Igrač</th><th>Partije</th><th>Pobjede</th><th>Remi</th><th>Porazi</th><th>'+(lbMode==='pts'?'Bodovi':'Pobjede')+'</th></tr>'+
-  rows.map((r,k)=>`<tr class="${r.me?'mine':''}"><td>${med[k]||k+1}</td><td>${esc(r.n)}${r.me?' (ti)':''}</td><td>${r.g}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${lbMode==='pts'?r.pts:r.w}</td></tr>`).join('')+'</table>';}
+ $('lbBox').innerHTML='<table class="lb"><tr><th>#</th><th>Igrač</th><th>Partije</th><th>P / R / I</th><th>Rejting</th></tr>'+
+  rows.map((r,k)=>`<tr class="${r.me?'mine':''}"><td>${med[k]||k+1}</td><td>${esc(r.n)}${r.me?' (ti)':''}<span class="tt">${title(r.r)}</span></td><td>${r.g}</td><td>${r.w} / ${r.d} / ${r.l}</td><td>${r.r}</td></tr>`).join('')+'</table>';}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-$('tbPts').onclick=()=>{lbMode='pts';$('tbPts').classList.add('on');$('tbW').classList.remove('on');drawBoard();};
-$('tbW').onclick=()=>{lbMode='w';$('tbW').classList.add('on');$('tbPts').classList.remove('on');drawBoard();};
-$('tbRef').onclick=loadBoard;
-function showMe(me){const b=$('meBox');if(!me||!window.SAH||!SAH.ready()){b.hidden=true;return;}
- b.hidden=false;b.innerHTML=`<b>Moji rezultati</b><br>⭐ ${me.pts||0} bodova · 🥇 ${me.w||0} pobjeda · 🤝 ${me.d||0} remi · ${me.l||0} poraza`;}
-async function onAuth(){const ok=window.SAH&&SAH.ready();$('guestBox').hidden=!!ok||!window.SAH;if(ok){try{showMe(await SAH.mine());}catch(e){}}else $('meBox').hidden=true;loadBoard();}
-document.addEventListener('sah-auth',onAuth);
-$('guestLogin').onclick=()=>window.SAH&&SAH.login();
+async function refreshMe(){try{me=window.SAH&&SAH.ready()?await SAH.me():null;}catch(e){me=null;}drawMe();drawBots();}
+let pendingLink=new URLSearchParams(location.search).get('g');
+document.addEventListener('sah-auth',async()=>{await refreshMe();
+ if(!$('pOnline').hidden)onlineView();
+ if(pendingLink&&window.SAH){if(!SAH.ready()){if(SAH.known()){setTab('Online');toast('Prijavi se da uđeš u partiju.');}return;}
+  const id=pendingLink;pendingLink=null;const r=await SAH.joinGame(id);if(r.ok)enterOnline(id);else{toast(r.why);history.replaceState(null,'',location.pathname);}}});
+drawMe();drawBots();show('menu');
 window.__chess={initial,legal,make};
-newGame();
 </script>
 <script type="module" src="online.js"></script>
 </body>
