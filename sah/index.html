@@ -292,7 +292,7 @@ const BOTS=[
  {id:5,e:'⚓',n:'Kapetan Kenan',r:1200,d:2,z:12,o:'Rijetko ostavi nešto nebranjeno.'},
  {id:6,e:'🎓',n:'Profesor Hasan',r:1400,d:3,z:15,o:'Računa tri poteza unaprijed.'},
  {id:7,e:'🌊',n:'Majstorica Una',r:1600,t:1500,o:'Brza i precizna.'},
- {id:8,e:'👑',n:'Kralj Kladuše',r:1800,t:3500,o:'Šef. Pobijedi ga ako možeš!'}];
+ {id:8,e:'👑',n:'Faris Talić',r:1800,t:3500,o:'Kralj Velike Kladuše. Pobijedi ga ako možeš!'}];
 const title=r=>r<600?'🐣 Početnik':r<800?'♟️ Učenik':r<1000?'🎯 Igrač':r<1200?'⚔️ Iskusni':r<1400?'🛡️ Kandidat':r<1600?'🏅 Majstor':'👑 Velemajstor';
 let worker=null;
 try{worker=new Worker(URL.createObjectURL(new Blob([$('engine').textContent+'\nonmessage=e=>{const{s,b}=e.data;postMessage(botMove(s,b));};'],{type:'text/javascript'})));}catch(e){}
