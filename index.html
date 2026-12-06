@@ -791,6 +791,15 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 #instOv .later{background:none;border:0;color:#AFC0CF;font:700 14px var(--body);text-decoration:underline;cursor:pointer}
 #instOv .arrow{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:42px;animation:instBob 1s ease-in-out infinite}
 @keyframes instBob{50%{transform:translate(-50%,8px)}}
+#instOv .arrow.up{bottom:auto;top:calc(4px + env(safe-area-inset-top,0px));left:auto;right:14px;transform:none;animation:instBobUp 1s ease-in-out infinite}
+@keyframes instBobUp{50%{transform:translateY(-8px)}}
+#instOv .iTop{color:#FFF4DC;font-weight:800;font-size:17px}
+#instOv .iSteps{display:grid;gap:10px;width:100%}
+#instOv .iStep{display:grid;grid-template-columns:28px 52px 1fr;align-items:center;gap:10px;background:rgba(255,244,220,.07);border:1px solid rgba(255,244,220,.15);border-radius:16px;padding:10px 12px;text-align:left;color:#FFF4DC;font-size:16px;line-height:1.25}
+#instOv .iNum{width:28px;height:28px;border-radius:50%;background:#F4A62A;color:#2A1503;font-weight:900;display:grid;place-items:center}
+#instOv .iIco{width:52px;height:52px;border-radius:13px;background:#fff;display:grid;place-items:center}
+#instOv .iTxt{color:#0A84FF;font-weight:800;font-size:15px}
+#instOv .iSm{font-size:13px;color:#AFC0CF;font-weight:600}
 </style>
 <script>
 (function(){
@@ -804,6 +813,9 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
   var iosNotSafari = isIOS && /CriOS|FxiOS|EdgiOS/.test(ua);
   var deferred = null, askedFromLink = /[?&#]instaliraj/.test(location.href);
   var ICON = 'icon-192.png';
+  // look-alikes of the iOS share and "add to home screen" symbols
+  var SHARE_SVG = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9H6.5A1.5 1.5 0 0 0 5 10.5v9A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 17.5 9H16"/><path d="M12 15V3M8.5 6.5 12 3l3.5 3.5"/></svg>';
+  var PLUS_SVG = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#1c1c1e" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
 
   function el(html){ var d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
   function closeOv(){ var o=document.getElementById('instOv'); if(o) o.remove(); }
@@ -814,17 +826,21 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
     if (inApp) {
       steps = '<p>Ovaj link je otvoren unutar aplikacije (Instagram, Facebook, TikTok...). Instalacija radi samo u pravom pregledniku:</p>' +
         '<ol><li>Dodirni <b>⋯</b> ili <b>⋮</b> gore desno</li><li>Izaberi <b>„Otvori u pregledniku”</b> (' + (isIOS ? 'Safari' : 'Chrome') + ')</li><li>Tamo dodirni <b>Instaliraj</b></li></ol>';
-    } else if (isIOS && iosNotSafari) {
-      steps = '<p>Na iPhoneu se aplikacija instalira iz <b>Safarija</b>.</p><ol><li>Kopiraj link i otvori ga u <b>Safariju</b></li><li>Dodirni <b>Dijeli</b> <span style="font-size:20px">⬆️</span></li><li><b>„Dodaj na početni zaslon”</b></li></ol>';
     } else if (isIOS) {
-      steps = '<ol><li>Dodirni <b>Dijeli</b> <span style="font-size:20px">⬆️</span> dolje na ekranu</li><li>Izaberi <b>„Dodaj na početni zaslon”</b></li><li>Dodirni <b>Dodaj</b></li></ol>';
-      arrow = '<div class="arrow">⬇️</div>';
+      var where = iosNotSafari ? 'gore desno, pored adrese' : 'dolje na ekranu <span class="iSm">(ili u meniju ⋯)</span>';
+      steps = '<p class="iTop">Na iPhoneu su to <b>3 dodira</b>:</p><div class="iSteps">' +
+        '<div class="iStep"><span class="iNum">1</span><span class="iIco">'+SHARE_SVG+'</span><span>Dodirni <b>Dijeli</b><br><span class="iSm">'+where+'</span></span></div>' +
+        '<div class="iStep"><span class="iNum">2</span><span class="iIco">'+PLUS_SVG+'</span><span><b>Dodaj na početni zaslon</b><br><span class="iSm">ako ga ne vidiš, povuci listu gore</span></span></div>' +
+        '<div class="iStep"><span class="iNum">3</span><span class="iIco iTxt">Dodaj</span><span>Dodirni <b>Dodaj</b><br><span class="iSm">gore desno – gotovo!</span></span></div></div>' +
+        '<button class="btn big" type="button" id="iPlay">▶ Igraj odmah, bez instalacije</button>';
+      arrow = '<div class="arrow'+(iosNotSafari ? ' up' : '')+'">'+(iosNotSafari ? '⬆️' : '⬇️')+'</div>';
     } else {
       steps = '<ol><li>Dodirni <b>⋮</b> gore desno u Chromeu</li><li>Izaberi <b>„Instaliraj aplikaciju”</b> ili <b>„Dodaj na početni ekran”</b></li></ol>';
     }
     document.body.appendChild(el('<div id="instOv" role="dialog" aria-label="Instaliraj CSC igre"><div class="instCard"><img src="'+ICON+'" alt=""><h2>CSC igre</h2>' + steps +
       '<button class="later" type="button">Zatvori</button></div>' + arrow + '</div>'));
     document.querySelector('#instOv .later').onclick = closeOv;
+    var p = document.getElementById('iPlay'); if (p) p.onclick = closeOv;
   }
 
   function install(){
@@ -857,7 +873,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
   window.addEventListener('appinstalled', function(){ deferred = null; closeOv(); var b=document.getElementById('instBar'); if(b) b.remove(); });
   window.cscInstall = install;
 
-  if (askedFromLink) bigScreen();
+  if (askedFromLink) { if (isIOS && !inApp) guide(); else bigScreen(); }   // iPhone: straight to the 3 steps
   else if (isIOS || inApp) setTimeout(bar, 1200);   // Android shows the bar when Chrome says the app is installable
 })();
 </script>
