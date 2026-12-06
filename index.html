@@ -769,5 +769,97 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
  const b=document.createElement('span');b.className='rwBadge';b.textContent='🔔 '+left+' nova';a.appendChild(b);
 }catch(e){}})();
 </script>
+
+<!-- ===== Instalacija aplikacije "CSC igre" =====
+ Android Chrome: one tap -> system "Install" dialog (beforeinstallprompt).
+ iPhone: Apple allows no install button, so we show a 2-step guide pointing at Share.
+ Link that opens the install screen right away: .../csc-igra/?instaliraj -->
+<style>
+#instBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:10px;background:#123a33;border:1px solid rgba(255,210,122,.45);border-radius:18px;padding:8px 8px 8px 10px;box-shadow:0 10px 30px rgba(0,0,0,.5);width:min(94vw,440px);box-sizing:border-box}
+#instBar img{width:40px;height:40px;border-radius:10px}
+#instBar .t{flex:1;font:800 14px var(--body);line-height:1.2;color:#FFF4DC}
+#instBar .t small{display:block;font-weight:600;color:#AFC0CF}
+#instBar .btn{padding:11px 14px;font-size:15px;border-radius:13px;box-shadow:0 4px 0 #A25C0B}
+#instBar .x{background:none;border:0;color:#AFC0CF;font-size:20px;padding:4px 6px;cursor:pointer}
+#instOv{position:fixed;inset:0;z-index:9999;background:rgba(6,12,18,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;text-align:center}
+#instOv .instCard{max-width:380px;width:100%;height:auto;display:grid;gap:14px;justify-items:center;opacity:1;transform:none;visibility:visible;overflow:visible;position:static}
+#instOv img{width:120px;height:120px;border-radius:28px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+#instOv h2{font:800 30px/1 var(--display);margin:0;color:#FFF4DC}
+#instOv p{margin:0;color:#AFC0CF;line-height:1.45}
+#instOv .big{font-size:21px;padding:18px 26px;width:100%}
+#instOv ol{text-align:left;margin:0;padding-left:22px;color:#FFF4DC;line-height:1.6;font-weight:700}
+#instOv .later{background:none;border:0;color:#AFC0CF;font:700 14px var(--body);text-decoration:underline;cursor:pointer}
+#instOv .arrow{position:fixed;left:50%;bottom:calc(6px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:42px;animation:instBob 1s ease-in-out infinite}
+@keyframes instBob{50%{transform:translate(-50%,8px)}}
+</style>
+<script>
+(function(){
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  if (standalone) return;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var inApp = /FBAN|FBAV|Instagram|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat/.test(ua);
+  var iosNotSafari = isIOS && /CriOS|FxiOS|EdgiOS/.test(ua);
+  var deferred = null, askedFromLink = /[?&#]instaliraj/.test(location.href);
+  var ICON = 'icon-192.png';
+
+  function el(html){ var d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
+  function closeOv(){ var o=document.getElementById('instOv'); if(o) o.remove(); }
+
+  function guide(){
+    closeOv();
+    var steps, arrow = '';
+    if (inApp) {
+      steps = '<p>Ovaj link je otvoren unutar aplikacije (Instagram, Facebook, TikTok...). Instalacija radi samo u pravom pregledniku:</p>' +
+        '<ol><li>Dodirni <b>⋯</b> ili <b>⋮</b> gore desno</li><li>Izaberi <b>„Otvori u pregledniku”</b> (' + (isIOS ? 'Safari' : 'Chrome') + ')</li><li>Tamo dodirni <b>Instaliraj</b></li></ol>';
+    } else if (isIOS && iosNotSafari) {
+      steps = '<p>Na iPhoneu se aplikacija instalira iz <b>Safarija</b>.</p><ol><li>Kopiraj link i otvori ga u <b>Safariju</b></li><li>Dodirni <b>Dijeli</b> <span style="font-size:20px">⬆️</span></li><li><b>„Dodaj na početni zaslon”</b></li></ol>';
+    } else if (isIOS) {
+      steps = '<ol><li>Dodirni <b>Dijeli</b> <span style="font-size:20px">⬆️</span> dolje na ekranu</li><li>Izaberi <b>„Dodaj na početni zaslon”</b></li><li>Dodirni <b>Dodaj</b></li></ol>';
+      arrow = '<div class="arrow">⬇️</div>';
+    } else {
+      steps = '<ol><li>Dodirni <b>⋮</b> gore desno u Chromeu</li><li>Izaberi <b>„Instaliraj aplikaciju”</b> ili <b>„Dodaj na početni ekran”</b></li></ol>';
+    }
+    document.body.appendChild(el('<div id="instOv" role="dialog" aria-label="Instaliraj CSC igre"><div class="instCard"><img src="'+ICON+'" alt=""><h2>CSC igre</h2>' + steps +
+      '<button class="later" type="button">Zatvori</button></div>' + arrow + '</div>'));
+    document.querySelector('#instOv .later').onclick = closeOv;
+  }
+
+  function install(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.finally(function(){ deferred = null; closeOv(); });
+    } else guide();
+  }
+
+  function bigScreen(){
+    closeOv();
+    document.body.appendChild(el('<div id="instOv" role="dialog" aria-label="Instaliraj CSC igre"><div class="instCard"><img src="'+ICON+'" alt="">' +
+      '<h2>CSC igre</h2><p>Sve igre kampa u jednoj aplikaciji. Besplatno, bez Play Storea.</p>' +
+      '<button class="btn big" type="button">📲 Instaliraj</button><button class="later" type="button">Igraj bez instalacije</button></div></div>'));
+    document.querySelector('#instOv .big').onclick = install;
+    document.querySelector('#instOv .later').onclick = closeOv;
+  }
+
+  function bar(){
+    if (document.getElementById('instBar')) return;
+    try { if (sessionStorage.getItem('instBarX')) return; } catch(e){}
+    var b = el('<div id="instBar"><img src="'+ICON+'" alt=""><div class="t">CSC igre na mobitel<small>besplatna aplikacija</small></div>' +
+      '<button class="btn" type="button">Instaliraj</button><button class="x" type="button" aria-label="Zatvori">×</button></div>');
+    document.body.appendChild(b);
+    b.querySelector('.btn').onclick = install;
+    b.querySelector('.x').onclick = function(){ b.remove(); try{sessionStorage.setItem('instBarX','1')}catch(e){} };
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; if (!askedFromLink) bar(); });
+  window.addEventListener('appinstalled', function(){ deferred = null; closeOv(); var b=document.getElementById('instBar'); if(b) b.remove(); });
+  window.cscInstall = install;
+
+  if (askedFromLink) bigScreen();
+  else if (isIOS || inApp) setTimeout(bar, 1200);   // Android shows the bar when Chrome says the app is installable
+})();
+</script>
 </body>
 </html>
