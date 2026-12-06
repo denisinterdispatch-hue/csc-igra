@@ -1,0 +1,18 @@
+{
+  "id": "/csc-igra/",
+  "name": "CSC igre – Children's Summer Camp",
+  "short_name": "CSC igre",
+  "description": "Sve igre CSC kampa na jednom mjestu: Ne ljuti se, Od rijeke do vrha, Brzinac, Šah, Duel, Sociologija, Demokratija.",
+  "start_url": "/csc-igra/?src=app",
+  "scope": "/csc-igra/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123a33",
+  "theme_color": "#123a33",
+  "lang": "bs",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
